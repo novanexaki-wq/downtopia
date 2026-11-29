@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <title>Downtopia</title>
+</head>
+<body>
+
+    <header>
+        <section class="top-header">
+            <div class="interface">
+                <div class="logotipo">
+                    <a href="index.html">
+                        <img src="Imagens/logotipo.png" alt="logotipo">
+                    </a>                    
+                </div> 
+               
+                <div class="btn-social">
+                    <a href="#" aria-label="Instagram"><button><i class="bi bi-instagram"></i></button></a>
+                    <a href="#" aria-label="Facebook"><button><i class="bi bi-facebook"></i></button></a>
+                    <a href="#" aria-label="WhatsApp"><button><i class="bi bi-whatsapp"></i></button></a>
+                </div> 
+            </div>                 
+        </section>
+
+        <section class="botton-header">
+            <div class="interface">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="sobre.html">SOBRE</a></li>
+                        <li class="drop-hover"><a href="#">CATEGORIAS<i class="bi bi-caret-down-fill"></i></a>
+                            <div class="drop">
+                                <a href="programas-apps.html">PROGRAMAS-APPS</a>
+                                <a href="gameteca.html">GAMETECA</a>
+                                <a href="tutoriais.html">TUTORIAIS</a>
+                                <a href="#">BLOG</a>
+                            </div>
+                        </li>
+                        <li><a href="anuncie.html">ANUNCIE</a></li>
+                        <li><a href="contato.html">CONTATOS</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    </header>
+
+    <main class="interface">
+        <div class="conteiner-principal">
+            <aside class="conteiner-esquerdo">
+                <h2>Anuncie aqui!</h2>
+                <p>Área reservada para anúncios</p>
+            </aside>
+
+            <section class="conteiner-central">
+                <h1>Últimas Notícias</h1>
+                <p class="feed-subtitulo">Atualizações da Agência Brasil | Tecnologia, Inovação e Notícias</p>
+
+                <div id="feed-noticias" class="feed-grid">
+                    <!-- As 4 últimas notícias serão carregadas aqui via JavaScript -->
+                    <p>Carregando notícias...</p>
+                </div>
+            </section>
+
+            <aside class="conteiner-direito">
+                <h2>Anuncie aqui!</h2>
+                <p>Área reservada para anúncios</p>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        async function carregarFeedNoticias() {
+            const feedContainer = document.getElementById('feed-noticias');
+            const CACHE_KEY = 'downtopia_feed_cache';
+            const CACHE_TIME_KEY = 'downtopia_feed_time';
+            const SEIS_HORAS = 6 * 60 * 60 * 1000; // 4 vezes ao dia (a cada 6 horas)
+
+            const agora = Date.now();
+            const ultimoUpdate = localStorage.getItem(CACHE_TIME_KEY);
+            const dadosEmCache = localStorage.getItem(CACHE_KEY);
+
+            // Se existir cache com menos de 6 horas, reutiliza sem refazer requisição
+            if (dadosEmCache && ultimoUpdate && (agora - parseInt(ultimoUpdate, 10)) < SEIS_HORAS) {
+                renderizarNoticias(JSON.parse(dadosEmCache));
+                return;
+            }
+
+            try {
+                // Adiciona timestamp para contornar cache estático ao buscar se necessário
+                const resposta = await fetch('feed.xml?t=' + agora);
+                if (!resposta.ok) throw new Error('Não foi possível carregar o feed.xml');
+
+                const textoXml = await resposta.text();
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(textoXml, 'text/xml');
+                const itens = Array.from(xmlDoc.querySelectorAll('item')).slice(0, 4);
+
+                const noticias = itens.map(item => {
+                    const titulo = item.querySelector('title')?.textContent || 'Sem título';
+                    const link = item.querySelector('link')?.textContent || '#';
+                    const pubDateStr = item.querySelector('pubDate')?.textContent || '';
+                    const categoria = item.querySelector('category')?.textContent || 'Geral';
+                    
+                    // Extrai texto limpo da descrição (removendo tags HTML embutidas)
+                    const rawDesc = item.querySelector('description')?.textContent || '';
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = rawDesc;
+                    // Remove eventuais tags ocultas ou spans de tempo do áudio
+                    const audioSpan = tempDiv.querySelector('.hms');
+                    if (audioSpan) audioSpan.remove();
+                    let textoDesc = tempDiv.textContent || tempDiv.innerText || '';
+                    textoDesc = textoDesc.trim();
+                    if (textoDesc.length > 210) {
+                        textoDesc = textoDesc.substring(0, 210) + '...';
+                    }
+
+                    // Formata a data de publicação
+                    let dataFormatada = '';
+                    if (pubDateStr) {
+                        const dataObj = new Date(pubDateStr);
+                        if (!isNaN(dataObj)) {
+                            dataFormatada = dataObj.toLocaleDateString('pt-BR', {
+                                day: '2-digit',
+                                month: '2-digit',
+                                year: 'numeric'
+                            });
+                        }
+                    }
+
+                    return { titulo, link, dataFormatada, categoria, descricao: textoDesc };
+                });
+
+                // Salva no localStorage para respeitar as 4 atualizações diárias
+                localStorage.setItem(CACHE_KEY, JSON.stringify(noticias));
+                localStorage.setItem(CACHE_TIME_KEY, agora.toString());
+
+                renderizarNoticias(noticias);
+            } catch (erro) {
+                console.error('Erro ao ler feed:', erro);
+                if (dadosEmCache) {
+                    renderizarNoticias(JSON.parse(dadosEmCache));
+                } else {
+                    feedContainer.innerHTML = '<p>Não foi possível carregar as notícias no momento.</p>';
+                }
+            }
+        }
+
+        function renderizarNoticias(noticias) {
+            const feedContainer = document.getElementById('feed-noticias');
+            if (!noticias || noticias.length === 0) {
+                feedContainer.innerHTML = '<p>Nenhuma notícia encontrada.</p>';
+                return;
+            }
+
+            feedContainer.innerHTML = noticias.map(noticia => `
+                <article class="feed-card">
+                    <div class="feed-meta">
+                        <span class="feed-categoria">${noticia.categoria}</span>
+                        <span>${noticia.dataFormatada ? `<i class="bi bi-clock"></i> ${noticia.dataFormatada}` : ''}</span>
+                    </div>
+                    <h3><a href="${noticia.link}" target="_blank" rel="noopener noreferrer">${noticia.titulo}</a></h3>
+                    <p>${noticia.descricao}</p>
+                    <a href="${noticia.link}" target="_blank" rel="noopener noreferrer" class="feed-ler-mais">
+                        Ler notícia completa <i class="bi bi-arrow-right"></i>
+                    </a>
+                </article>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', carregarFeedNoticias);
+    </script>
+
+</body>
+</html>
