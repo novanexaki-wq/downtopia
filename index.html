@@ -7,7 +7,7 @@
     
     <link rel="stylesheet" href="style.css">
 
-    <title>Downtopia</title>
+    <title>Downtopia - Inovação, Tecnologia & Cultura Digital</title>
 </head>
 <body>
 
@@ -58,12 +58,34 @@
             </aside>
 
             <section class="conteiner-central">
-                <h1>Últimas Notícias</h1>
-                <p class="feed-subtitulo">Atualizações da Agência Brasil | Tecnologia, Inovação e Notícias</p>
+                <div class="central-header">
+                    <div class="central-titulo-bloco">
+                        <h1>Central de Notícias</h1>
+                        <p id="feed-subtitulo" class="feed-subtitulo">Atualizações em tempo real com fontes de informação gratuitas</p>
+                    </div>
+                    
+                    <!-- Abas de Navegação das Fontes -->
+                    <div class="feed-tabs" role="tablist">
+                        <button class="feed-tab-btn active" data-source="tecnologia" role="tab" aria-selected="true">
+                            <i class="bi bi-cpu"></i> Tecnologia & Inovação
+                        </button>
+                        <button class="feed-tab-btn" data-source="jogos" role="tab" aria-selected="false">
+                            <i class="bi bi-dpad"></i> Tecnologia & Jogos
+                        </button>
+                        <button class="feed-tab-btn" data-source="cultura" role="tab" aria-selected="false">
+                            <i class="bi bi-controller"></i> Cultura & Entretenimento
+                        </button>
+                        <button class="feed-tab-btn" data-source="economia" role="tab" aria-selected="false">
+                            <i class="bi bi-graph-up-arrow"></i> Economia & Mercado
+                        </button>
+                    </div>
+                </div>
 
                 <div id="feed-noticias" class="feed-grid">
-                    <!-- As 4 últimas notícias serão carregadas aqui via JavaScript -->
-                    <p>Carregando notícias...</p>
+                    <div class="feed-loading">
+                        <i class="bi bi-arrow-repeat feed-spinner"></i>
+                        <p>Carregando as últimas notícias...</p>
+                    </div>
                 </div>
             </section>
 
@@ -89,49 +111,116 @@
     </footer>
 
     <script>
-        async function carregarFeedNoticias() {
-            const feedContainer = document.getElementById('feed-noticias');
-            const CACHE_KEY = 'downtopia_feed_cache';
-            const CACHE_TIME_KEY = 'downtopia_feed_time';
-            const SEIS_HORAS = 6 * 60 * 60 * 1000; // 4 vezes ao dia (a cada 6 horas)
-
-            const agora = Date.now();
-            const ultimoUpdate = localStorage.getItem(CACHE_TIME_KEY);
-            const dadosEmCache = localStorage.getItem(CACHE_KEY);
-
-            // Se existir cache com menos de 6 horas, reutiliza sem refazer requisição
-            if (dadosEmCache && ultimoUpdate && (agora - parseInt(ultimoUpdate, 10)) < SEIS_HORAS) {
-                renderizarNoticias(JSON.parse(dadosEmCache));
-                return;
+        // Configuração das fontes de informação gratuitas com suporte a fontes mescladas
+        const FONTES_NOTICIAS = {
+            tecnologia: {
+                nome: "Tecnologia & Inovação",
+                subtitulo: "Pesquisa, inovação científica, IA e ecossistema digital (Mescla: Google Notícias & Agência Brasil)",
+                fontes: [
+                    { arquivo: "feed-google-tech.xml", nomeFonte: "Google Notícias", urlFonte: "https://news.google.com", categoria: "Tecnologia" },
+                    { arquivo: "feed-tecnologia.xml", nomeFonte: "Agência Brasil", urlFonte: "https://agenciabrasil.ebc.com.br", categoria: "Inovação" }
+                ]
+            },
+            jogos: {
+                nome: "Tecnologia & Jogos",
+                subtitulo: "Lançamentos, hardware gamer, consoles e novidades do mundo dos games (IGN Brasil)",
+                fontes: [
+                    { arquivo: "feed-jogos.xml", nomeFonte: "IGN Brasil", urlFonte: "https://br.ign.com", categoria: "Jogos" }
+                ]
+            },
+            cultura: {
+                nome: "Cultura & Entretenimento",
+                subtitulo: "Universo pop, cinema, audiovisual e tendências culturais (Agência Brasil)",
+                fontes: [
+                    { arquivo: "feed-cultura.xml", nomeFonte: "Agência Brasil", urlFonte: "https://agenciabrasil.ebc.com.br", categoria: "Cultura" }
+                ]
+            },
+            economia: {
+                nome: "Economia & Mercado",
+                subtitulo: "Finanças, negócios, investimentos e panorama do mercado (Agência Brasil)",
+                fontes: [
+                    { arquivo: "feed-economia.xml", nomeFonte: "Agência Brasil", urlFonte: "https://agenciabrasil.ebc.com.br", categoria: "Economia" }
+                ]
             }
+        };
 
+        let fonteAtiva = "tecnologia";
+        const LIMITE_NOTICIAS = 6; // Filtrada para exibir as 6 últimas notícias
+        const TRES_HORAS = 3 * 60 * 60 * 1000; // Atualização a cada 3 horas
+
+        // Parseia itens de um arquivo RSS XML
+        async function buscarItensDeFeed(fonteConfig, timestamp) {
             try {
-                // Adiciona timestamp para contornar cache estático ao buscar se necessário
-                const resposta = await fetch('feed.xml?t=' + agora);
-                if (!resposta.ok) throw new Error('Não foi possível carregar o feed.xml');
+                const resposta = await fetch(`${fonteConfig.arquivo}?t=${timestamp}`);
+                if (!resposta.ok) throw new Error(`Falha ao ler ${fonteConfig.arquivo}`);
 
                 const textoXml = await resposta.text();
                 const parser = new DOMParser();
                 const xmlDoc = parser.parseFromString(textoXml, 'text/xml');
-                const itens = Array.from(xmlDoc.querySelectorAll('item')).slice(0, 4);
+                const itens = Array.from(xmlDoc.querySelectorAll('item')).slice(0, 8);
 
-                const noticias = itens.map(item => {
-                    const titulo = item.querySelector('title')?.textContent || 'Sem título';
+                return itens.map(item => {
+                    let titulo = item.querySelector('title')?.textContent || 'Sem título';
                     const link = item.querySelector('link')?.textContent || '#';
                     const pubDateStr = item.querySelector('pubDate')?.textContent || '';
-                    const categoria = item.querySelector('category')?.textContent || 'Geral';
                     
-                    // Extrai texto limpo da descrição (removendo tags HTML embutidas)
+                    // Identifica fonte específica (ex: tag <source> do Google News ou padrão)
+                    let nomeFonte = fonteConfig.nomeFonte;
+                    let urlFonte = fonteConfig.urlFonte;
+                    const sourceTag = item.querySelector('source');
+                    if (sourceTag && sourceTag.textContent) {
+                        nomeFonte = `${fonteConfig.nomeFonte} (${sourceTag.textContent.trim()})`;
+                        if (sourceTag.getAttribute('url')) {
+                            urlFonte = sourceTag.getAttribute('url');
+                        }
+                    }
+
+                    // Limpa sufixo "- NomeDaFonte" que o Google News costuma anexar no título
+                    if (titulo.includes(' - ') && fonteConfig.nomeFonte.includes('Google')) {
+                        const partes = titulo.split(' - ');
+                        if (partes.length > 1) {
+                            partes.pop(); // Remove o último segmento com o nome do veículo
+                            titulo = partes.join(' - ');
+                        }
+                    }
+
+                    let categoria = item.querySelector('category')?.textContent || fonteConfig.categoria;
+
+                    // Extração de imagem de destaque (tags personalizadas e padrão)
+                    let imagem = '';
+                    const imgDestaqueTag = item.getElementsByTagName('imagem-destaque')[0];
+                    if (imgDestaqueTag && imgDestaqueTag.textContent) {
+                        imagem = imgDestaqueTag.textContent.trim();
+                    } else {
+                        const enclosure = item.querySelector('enclosure');
+                        if (enclosure && enclosure.getAttribute('type')?.includes('image')) {
+                            imagem = enclosure.getAttribute('url') || '';
+                        }
+                    }
+
+                    // Se não achou na tag, tenta extrair da descrição HTML
                     const rawDesc = item.querySelector('description')?.textContent || '';
                     const tempDiv = document.createElement('div');
                     tempDiv.innerHTML = rawDesc;
-                    // Remove eventuais tags ocultas ou spans de tempo do áudio
+                    
+                    if (!imagem) {
+                        const imgTag = tempDiv.querySelector('img');
+                        if (imgTag && imgTag.src && !imgTag.src.includes('1px') && !imgTag.src.includes('ebc.png') && !imgTag.src.includes('loading')) {
+                            imagem = imgTag.src;
+                        }
+                    }
+
+                    // Limpa elementos indesejados da descrição
                     const audioSpan = tempDiv.querySelector('.hms');
                     if (audioSpan) audioSpan.remove();
+                    tempDiv.querySelectorAll('img, a').forEach(el => el.remove());
+                    
                     let textoDesc = tempDiv.textContent || tempDiv.innerText || '';
                     textoDesc = textoDesc.trim();
-                    if (textoDesc.length > 210) {
-                        textoDesc = textoDesc.substring(0, 210) + '...';
+                    if (!textoDesc) {
+                        textoDesc = "Acompanhe todos os detalhes e atualizações desta matéria na cobertura completa.";
+                    } else if (textoDesc.length > 175) {
+                        textoDesc = textoDesc.substring(0, 175) + '...';
                     }
 
                     // Formata a data de publicação
@@ -147,20 +236,87 @@
                         }
                     }
 
-                    return { titulo, link, dataFormatada, categoria, descricao: textoDesc };
+                    return { titulo, link, dataFormatada, categoria, imagem, descricao: textoDesc, nomeFonte, urlFonte };
                 });
+            } catch (err) {
+                console.warn(`Erro ao carregar feed ${fonteConfig.arquivo}:`, err);
+                return [];
+            }
+        }
 
-                // Salva no localStorage para respeitar as 4 atualizações diárias
-                localStorage.setItem(CACHE_KEY, JSON.stringify(noticias));
-                localStorage.setItem(CACHE_TIME_KEY, agora.toString());
+        // Mescla duas listas de notícias alternando de 2 em 2 notícias de cada
+        function mesclarDeDoisEmDois(listaA, listaB, totalDesejado = 6) {
+            const resultado = [];
+            let i = 0;
+            let j = 0;
 
-                renderizarNoticias(noticias);
+            while (resultado.length < totalDesejado && (i < listaA.length || j < listaB.length)) {
+                // Pega 2 da lista A
+                for (let k = 0; k < 2 && i < listaA.length && resultado.length < totalDesejado; k++) {
+                    resultado.push(listaA[i++]);
+                }
+                // Pega 2 da lista B
+                for (let k = 0; k < 2 && j < listaB.length && resultado.length < totalDesejado; k++) {
+                    resultado.push(listaB[j++]);
+                }
+            }
+            return resultado;
+        }
+
+        async function carregarFeed(tipoFonte) {
+            fonteAtiva = tipoFonte;
+            const config = FONTES_NOTICIAS[tipoFonte];
+            const feedContainer = document.getElementById('feed-noticias');
+            const feedSubtitulo = document.getElementById('feed-subtitulo');
+            
+            feedSubtitulo.textContent = config.subtitulo;
+
+            const CACHE_KEY = `downtopia_feed_v2_${tipoFonte}`;
+            const CACHE_TIME_KEY = `downtopia_feed_time_v2_${tipoFonte}`;
+
+            const agora = Date.now();
+            const ultimoUpdate = localStorage.getItem(CACHE_TIME_KEY);
+            const dadosEmCache = localStorage.getItem(CACHE_KEY);
+
+            // Reutiliza cache recente (3 horas) se disponível
+            if (dadosEmCache && ultimoUpdate && (agora - parseInt(ultimoUpdate, 10)) < TRES_HORAS) {
+                renderizarNoticias(JSON.parse(dadosEmCache));
+                return;
+            }
+
+            feedContainer.innerHTML = `
+                <div class="feed-loading">
+                    <i class="bi bi-arrow-repeat feed-spinner"></i>
+                    <p>Carregando novidades de ${config.nome}...</p>
+                </div>
+            `;
+
+            try {
+                let noticiasFinais = [];
+
+                if (config.fontes.length > 1) {
+                    // Mescla fontes de 2 em 2 (ex: Google Notícias e Agência Brasil em Tecnologia)
+                    const promessas = config.fontes.map(f => buscarItensDeFeed(f, agora));
+                    const [itensFonte1, itensFonte2] = await Promise.all(promessas);
+                    noticiasFinais = mesclarDeDoisEmDois(itensFonte1, itensFonte2, LIMITE_NOTICIAS);
+                } else {
+                    // Fonte única
+                    const itens = await buscarItensDeFeed(config.fontes[0], agora);
+                    noticiasFinais = itens.slice(0, LIMITE_NOTICIAS);
+                }
+
+                if (noticiasFinais.length > 0) {
+                    localStorage.setItem(CACHE_KEY, JSON.stringify(noticiasFinais));
+                    localStorage.setItem(CACHE_TIME_KEY, agora.toString());
+                }
+
+                renderizarNoticias(noticiasFinais);
             } catch (erro) {
-                console.error('Erro ao ler feed:', erro);
+                console.error(`Erro ao carregar notícias de ${tipoFonte}:`, erro);
                 if (dadosEmCache) {
                     renderizarNoticias(JSON.parse(dadosEmCache));
                 } else {
-                    feedContainer.innerHTML = '<p>Não foi possível carregar as notícias no momento.</p>';
+                    feedContainer.innerHTML = '<p class="feed-erro">Não foi possível carregar as notícias desta seção no momento.</p>';
                 }
             }
         }
@@ -168,26 +324,59 @@
         function renderizarNoticias(noticias) {
             const feedContainer = document.getElementById('feed-noticias');
             if (!noticias || noticias.length === 0) {
-                feedContainer.innerHTML = '<p>Nenhuma notícia encontrada.</p>';
+                feedContainer.innerHTML = '<p class="feed-vazio">Nenhuma notícia encontrada para esta fonte no momento.</p>';
                 return;
             }
 
             feedContainer.innerHTML = noticias.map(noticia => `
                 <article class="feed-card">
-                    <div class="feed-meta">
-                        <span class="feed-categoria">${noticia.categoria}</span>
-                        <span>${noticia.dataFormatada ? `<i class="bi bi-clock"></i> ${noticia.dataFormatada}` : ''}</span>
+                    <div class="feed-card-thumb">
+                        ${noticia.imagem ? 
+                            `<img src="${noticia.imagem}" alt="${noticia.titulo}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'feed-placeholder\\'><i class=\\'bi bi-newspaper\\'></i></div>';">` : 
+                            `<div class="feed-placeholder"><i class="bi bi-newspaper"></i></div>`
+                        }
                     </div>
-                    <h3><a href="${noticia.link}" target="_blank" rel="noopener noreferrer">${noticia.titulo}</a></h3>
-                    <p>${noticia.descricao}</p>
-                    <a href="${noticia.link}" target="_blank" rel="noopener noreferrer" class="feed-ler-mais">
-                        Ler notícia completa <i class="bi bi-arrow-right"></i>
-                    </a>
+                    <div class="feed-card-corpo">
+                        <div class="feed-meta">
+                            <span class="feed-categoria">${noticia.categoria}</span>
+                            <span class="feed-fonte">
+                                <i class="bi bi-broadcast"></i> Fonte: <a href="${noticia.urlFonte}" target="_blank" rel="noopener noreferrer">${noticia.nomeFonte}</a>
+                            </span>
+                            <span>${noticia.dataFormatada ? `<i class="bi bi-calendar3"></i> ${noticia.dataFormatada}` : ''}</span>
+                        </div>
+                        <h3><a href="${noticia.link}" target="_blank" rel="noopener noreferrer">${noticia.titulo}</a></h3>
+                        <p>${noticia.descricao}</p>
+                        <a href="${noticia.link}" target="_blank" rel="noopener noreferrer" class="feed-ler-mais">
+                            Ler matéria completa <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
                 </article>
             `).join('');
         }
 
-        document.addEventListener('DOMContentLoaded', carregarFeedNoticias);
+        // Configuração dos botões das abas
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.feed-tab-btn');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    if (tab.classList.contains('active')) return;
+                    
+                    tabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+                    
+                    const fonteEscolhida = tab.getAttribute('data-source');
+                    carregarFeed(fonteEscolhida);
+                });
+            });
+
+            // Carrega a aba padrão inicial
+            carregarFeed('tecnologia');
+        });
     </script>
 
 </body>
