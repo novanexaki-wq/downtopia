@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Conheça a Gameteca da Downtopia. Jogos, reviews, dicas e novidades do universo gamer.">
+    <meta name="description" content="Conheça a Gameteca da Downtopia. Reviews de jogos, clássicos no navegador, lançamentos e notícias do universo gamer.">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     
     <link rel="stylesheet" href="style.css">
@@ -40,11 +40,10 @@
                                 <a href="programas-apps.html">PROGRAMAS-APPS</a>
                                 <a href="gameteca.html">GAMETECA</a>
                                 <a href="tutoriais.html">TUTORIAIS</a>
-                                <a href="#">BLOG</a>
+                                <a href="vitrine.html">VITRINE</a>
                             </div>
                         </li>
                         <li><a href="anuncie.html">ANUNCIE</a></li>
-                        <li><a href="contato.html">CONTATO</a></li>
                     </ul>
                 </nav>
             </div>
@@ -59,8 +58,84 @@
             </aside>
 
             <section class="conteiner-central">
-                <h1>Gameteca</h1>
-                <p>Área reservada para a nossa biblioteca de jogos, recomendações e conteúdos gamer.</p>
+                <div class="central-header">
+                    <div class="central-titulo-bloco">
+                        <h1>Gameteca Downtopia</h1>
+                        <p class="feed-subtitulo">Reviews aprofundados, curadoria de jogos no navegador e as últimas novidades do mundo dos games.</p>
+                    </div>
+
+                    <!-- Abas de Navegação da Gameteca -->
+                    <div class="feed-tabs" role="tablist">
+                        <button class="feed-tab-btn active" id="tab-reviews" onclick="alternarSecaoGameteca('reviews')">
+                            <i class="bi bi-star-fill"></i> Reviews & Curadoria
+                        </button>
+                        <button class="feed-tab-btn" id="tab-noticias" onclick="alternarSecaoGameteca('noticias')">
+                            <i class="bi bi-controller"></i> Últimas Notícias Gamer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Seção 1: Reviews & Jogos em Destaque -->
+                <div id="secao-reviews" class="gameteca-secao-conteudo">
+                    <div class="gameteca-destaque-banner">
+                        <div class="banner-badge">
+                            <i class="bi bi-award-fill"></i> Review da Semana
+                        </div>
+                        <h2>Heyming OS: O Desktop dos Sonhos para Fãs de Jogos Retrô</h2>
+                        <p>Criado por <strong>Joe Heyming</strong>, o projeto embutiu mais de 50 jogos e aplicativos clássicos (DOOM, emulador de NES, Pac-Man 3D) que rodam instantaneamente direto no seu navegador, sem instalações.</p>
+                        
+                        <div class="banner-meta">
+                            <span><i class="bi bi-person-fill"></i> Joe Heyming</span>
+                            <span><i class="bi bi-check-circle-fill"></i> 100% Gratuito</span>
+                            <span><i class="bi bi-star-fill"></i> Nota: 9.8</span>
+                        </div>
+
+                        <div class="banner-acoes">
+                            <a href="review-heyming-os.html" class="btn-review-completo">
+                                Ler Review Completo <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="https://joeheyming.github.io/" target="_blank" rel="noopener noreferrer" class="btn-jogar-externo">
+                                Jogar Agora <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <h3 class="gameteca-subtitulo-grade">Mais Análises e Clássicos em Breve</h3>
+                    <div class="gameteca-grid-cards">
+                        <article class="gameteca-card-mini">
+                            <div class="mini-thumb-placeholder">
+                                <i class="bi bi-controller"></i>
+                            </div>
+                            <div class="mini-info">
+                                <span class="feed-categoria">Em Breve</span>
+                                <h4>Clássicos dos Fliperamas em WebAssembly</h4>
+                                <p>Uma seleção especial com os arcades que marcaram os anos 80 e 90 para reviver no PC e celular.</p>
+                            </div>
+                        </article>
+
+                        <article class="gameteca-card-mini">
+                            <div class="mini-thumb-placeholder">
+                                <i class="bi bi-joystick"></i>
+                            </div>
+                            <div class="mini-info">
+                                <span class="feed-categoria">Em Breve</span>
+                                <h4>Indie Showcase: Pérolas Gratuitas</h4>
+                                <p>Títulos independentes surpreendentes que merecem a sua atenção neste mês.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Seção 2: Feed Dinâmico de Notícias Gamer -->
+                <div id="secao-noticias" class="gameteca-secao-conteudo" style="display: none;">
+                    <div id="feed-gameteca" class="feed-grid">
+                        <div class="feed-loading">
+                            <i class="bi bi-arrow-repeat feed-spinner"></i>
+                            <p>Carregando as novidades do universo gamer...</p>
+                        </div>
+                    </div>
+                </div>
+
             </section>
 
             <aside class="conteiner-direito">
@@ -83,6 +158,137 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        function alternarSecaoGameteca(secao) {
+            const tabReviews = document.getElementById('tab-reviews');
+            const tabNoticias = document.getElementById('tab-noticias');
+            const secaoReviews = document.getElementById('secao-reviews');
+            const secaoNoticias = document.getElementById('secao-noticias');
+
+            if (secao === 'reviews') {
+                tabReviews.classList.add('active');
+                tabNoticias.classList.remove('active');
+                secaoReviews.style.display = 'block';
+                secaoNoticias.style.display = 'none';
+            } else {
+                tabNoticias.classList.add('active');
+                tabReviews.classList.remove('active');
+                secaoReviews.style.display = 'none';
+                secaoNoticias.style.display = 'block';
+                carregarFeedGameteca();
+            }
+        }
+
+        async function carregarFeedGameteca() {
+            const feedContainer = document.getElementById('feed-gameteca');
+            const CACHE_KEY = 'downtopia_feed_gameteca';
+            const CACHE_TIME_KEY = 'downtopia_feed_time_gameteca';
+            const TRES_HORAS = 3 * 60 * 60 * 1000;
+
+            const agora = Date.now();
+            const ultimoUpdate = localStorage.getItem(CACHE_TIME_KEY);
+            const dadosEmCache = localStorage.getItem(CACHE_KEY);
+
+            if (dadosEmCache && ultimoUpdate && (agora - parseInt(ultimoUpdate, 10)) < TRES_HORAS) {
+                renderizarNoticiasGameteca(JSON.parse(dadosEmCache));
+                return;
+            }
+
+            try {
+                const resposta = await fetch('feed-jogos.xml?t=' + agora);
+                if (!resposta.ok) throw new Error('Não foi possível carregar feed-jogos.xml');
+
+                const textoXml = await resposta.text();
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(textoXml, 'text/xml');
+                const itens = Array.from(xmlDoc.querySelectorAll('item')).slice(0, 6);
+
+                const noticias = itens.map(item => {
+                    const titulo = item.querySelector('title')?.textContent || 'Sem título';
+                    const link = item.querySelector('link')?.textContent || '#';
+                    const pubDateStr = item.querySelector('pubDate')?.textContent || '';
+                    const categoria = "Jogos";
+                    
+                    let imagem = '';
+                    const rawDesc = item.querySelector('description')?.textContent || '';
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = rawDesc;
+                    const imgTag = tempDiv.querySelector('img');
+                    if (imgTag && imgTag.src) {
+                        imagem = imgTag.src;
+                    }
+
+                    tempDiv.querySelectorAll('img, a').forEach(el => el.remove());
+                    let textoDesc = tempDiv.textContent || tempDiv.innerText || '';
+                    textoDesc = textoDesc.trim();
+                    if (!textoDesc) {
+                        textoDesc = "Acompanhe todas as novidades e lançamentos desta cobertura gamer.";
+                    } else if (textoDesc.length > 175) {
+                        textoDesc = textoDesc.substring(0, 175) + '...';
+                    }
+
+                    let dataFormatada = '';
+                    if (pubDateStr) {
+                        const dataObj = new Date(pubDateStr);
+                        if (!isNaN(dataObj)) {
+                            dataFormatada = dataObj.toLocaleDateString('pt-BR', {
+                                day: '2-digit',
+                                month: '2-digit',
+                                year: 'numeric'
+                            });
+                        }
+                    }
+
+                    return { titulo, link, dataFormatada, categoria, imagem, descricao: textoDesc, nomeFonte: "IGN Brasil", urlFonte: "https://br.ign.com" };
+                });
+
+                localStorage.setItem(CACHE_KEY, JSON.stringify(noticias));
+                localStorage.setItem(CACHE_TIME_KEY, agora.toString());
+                renderizarNoticiasGameteca(noticias);
+            } catch (err) {
+                console.error("Erro feed gameteca:", err);
+                if (dadosEmCache) {
+                    renderizarNoticiasGameteca(JSON.parse(dadosEmCache));
+                } else {
+                    feedContainer.innerHTML = '<p class="feed-erro">Não foi possível carregar as notícias de games no momento.</p>';
+                }
+            }
+        }
+
+        function renderizarNoticiasGameteca(noticias) {
+            const feedContainer = document.getElementById('feed-gameteca');
+            if (!noticias || noticias.length === 0) {
+                feedContainer.innerHTML = '<p class="feed-vazio">Nenhuma notícia encontrada.</p>';
+                return;
+            }
+
+            feedContainer.innerHTML = noticias.map(noticia => `
+                <article class="feed-card">
+                    <div class="feed-card-thumb">
+                        ${noticia.imagem ? 
+                            `<img src="${noticia.imagem}" alt="${noticia.titulo}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'feed-placeholder\\'><i class=\\'bi bi-controller\\'></i></div>';">` : 
+                            `<div class="feed-placeholder"><i class="bi bi-controller"></i></div>`
+                        }
+                    </div>
+                    <div class="feed-card-corpo">
+                        <div class="feed-meta">
+                            <span class="feed-categoria">${noticia.categoria}</span>
+                            <span class="feed-fonte">
+                                <i class="bi bi-broadcast"></i> Fonte: <a href="${noticia.urlFonte}" target="_blank" rel="noopener noreferrer">${noticia.nomeFonte}</a>
+                            </span>
+                            <span>${noticia.dataFormatada ? `<i class="bi bi-calendar3"></i> ${noticia.dataFormatada}` : ''}</span>
+                        </div>
+                        <h3><a href="${noticia.link}" target="_blank" rel="noopener noreferrer">${noticia.titulo}</a></h3>
+                        <p>${noticia.descricao}</p>
+                        <a href="${noticia.link}" target="_blank" rel="noopener noreferrer" class="feed-ler-mais">
+                            Ler matéria completa <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+    </script>
 
 </body>
 </html>

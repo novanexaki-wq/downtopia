@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vitrine Downtopia: Os melhores achados em tecnologia, setup gamer, hardware e gadgets do AliExpress e Shopee com as melhores ofertas e cupons.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <title>Vitrine Tech & Gamer - Achados AliExpress e Shopee | Downtopia</title>
+</head>
+<body>
+
+    <header>
+        <section class="top-header">
+            <div class="interface">
+                <div class="logotipo">
+                    <a href="index.html">
+                        <img src="Imagens/logotipo.png" alt="logotipo">
+                    </a>                    
+                </div> 
+               
+                <div class="btn-social">
+                    <a href="#" aria-label="Instagram"><button><i class="bi bi-instagram"></i></button></a>
+                    <a href="#" aria-label="Facebook"><button><i class="bi bi-facebook"></i></button></a>
+                    <a href="#" aria-label="WhatsApp"><button><i class="bi bi-whatsapp"></i></button></a>
+                </div> 
+            </div>                 
+        </section>
+
+        <section class="botton-header">
+            <div class="interface">
+                <nav>
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="sobre.html">SOBRE</a></li>
+                        <li class="drop-hover"><a href="#">CATEGORIAS<i class="bi bi-caret-down-fill"></i></a>
+                            <div class="drop">
+                                <a href="programas-apps.html">PROGRAMAS-APPS</a>
+                                <a href="gameteca.html">GAMETECA</a>
+                                <a href="tutoriais.html">TUTORIAIS</a>
+                                <a href="vitrine.html">VITRINE</a>
+                            </div>
+                        </li>
+                        <li><a href="anuncie.html">ANUNCIE</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    </header>
+
+    <main class="interface">
+        <div class="conteiner-principal">
+            <aside class="conteiner-esquerdo">
+                <h2>Anuncie aqui!</h2>
+                <p>Área reservada para anúncios</p>
+            </aside>
+
+            <section class="conteiner-central vitrine-secao">
+                <div class="central-header">
+                    <div class="central-titulo-bloco">
+                        <h1>Vitrine Downtopia</h1>
+                        <p class="feed-subtitulo">Achados selecionados a dedo no AliExpress e Shopee com foco em custo-benefício, setup gamer e produtividade.</p>
+                    </div>
+
+                    <!-- Abas de Categorias da Vitrine -->
+                    <div class="feed-tabs" role="tablist">
+                        <button class="feed-tab-btn active" data-categoria="todos" onclick="filtrarProdutos('todos', this)">
+                            <i class="bi bi-grid-fill"></i> Todos os Achados
+                        </button>
+                        <button class="feed-tab-btn" data-categoria="gamer" onclick="filtrarProdutos('gamer', this)">
+                            <i class="bi bi-controller"></i> Setup Gamer & Retrô
+                        </button>
+                        <button class="feed-tab-btn" data-categoria="hardware" onclick="filtrarProdutos('hardware', this)">
+                            <i class="bi bi-cpu"></i> Hardware & Periféricos
+                        </button>
+                        <button class="feed-tab-btn" data-categoria="gadgets" onclick="filtrarProdutos('gadgets', this)">
+                            <i class="bi bi-smartwatch"></i> Gadgets & Acessórios
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Aviso de Afiliado e Transparência -->
+                <div class="vitrine-aviso-afiliado">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <span><strong>Transparência Downtopia:</strong> Os links indicados são de afiliados oficiais. Você garante os melhores preços e promoções das plataformas sem pagar nenhum centavo a mais, e ajuda a manter o Downtopia online!</span>
+                </div>
+
+                <!-- Grade de Produtos -->
+                <div class="vitrine-grid" id="grade-produtos">
+
+                    <!-- Produto 1: Gamer / Portátil -->
+                    <article class="produto-card" data-cat="gamer">
+                        <div class="produto-loja-tag shopee">
+                            <i class="bi bi-bag-check-fill"></i> Shopee
+                        </div>
+                        <div class="produto-thumb">
+                            <div class="produto-placeholder-img">
+                                <i class="bi bi-dpad-fill"></i>
+                            </div>
+                        </div>
+                        <div class="produto-info">
+                            <span class="produto-categoria-label">Setup Gamer</span>
+                            <h3>Console Portátil Retrô R36S com 15.000+ Jogos</h3>
+                            <p class="produto-descricao">Tela IPS de 3.5 polegadas, roda PS1, Nintendo 64, GBA, Arcade e muito mais. Bateria de longa duração e sistema atualizado.</p>
+                            <div class="produto-footer-card">
+                                <div class="produto-preco-box">
+                                    <span class="preco-rotulo">Custo-Benefício</span>
+                                    <span class="preco-destaque">Oferta em Destaque</span>
+                                </div>
+                                <a href="#" target="_blank" rel="noopener noreferrer nofollow" class="btn-comprar btn-shopee">
+                                    Ver na Shopee <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produto 2: Gamer / Controle -->
+                    <article class="produto-card" data-cat="gamer">
+                        <div class="produto-loja-tag aliexpress">
+                            <i class="bi bi-cart-check-fill"></i> AliExpress
+                        </div>
+                        <div class="produto-thumb">
+                            <div class="produto-placeholder-img">
+                                <i class="bi bi-controller"></i>
+                            </div>
+                        </div>
+                        <div class="produto-info">
+                            <span class="produto-categoria-label">Setup Gamer</span>
+                            <h3>Controle Sem Fio Bluetooth Multiplataforma (PC, Switch, Android)</h3>
+                            <p class="produto-descricao">Gatilhos analógicos de precisão, função turbo, vibração dupla e zero delay para jogos casuais e competitivos.</p>
+                            <div class="produto-footer-card">
+                                <div class="produto-preco-box">
+                                    <span class="preco-rotulo">Escolha Gamer</span>
+                                    <span class="preco-destaque">Frete Promocional</span>
+                                </div>
+                                <a href="#" target="_blank" rel="noopener noreferrer nofollow" class="btn-comprar btn-aliexpress">
+                                    Ver no AliExpress <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produto 3: Hardware / SSD -->
+                    <article class="produto-card" data-cat="hardware">
+                        <div class="produto-loja-tag aliexpress">
+                            <i class="bi bi-cart-check-fill"></i> AliExpress
+                        </div>
+                        <div class="produto-thumb">
+                            <div class="produto-placeholder-img">
+                                <i class="bi bi-hdd-fill"></i>
+                            </div>
+                        </div>
+                        <div class="produto-info">
+                            <span class="produto-categoria-label">Hardware PC</span>
+                            <h3>SSD NVMe M.2 PCIe 4.0 Alta Velocidade (Até 5000 MB/s)</h3>
+                            <p class="produto-descricao">Ideal para acelerar o carregamento do Windows e jogos pesados. Compatível com PCs, notebooks e PS5.</p>
+                            <div class="produto-footer-card">
+                                <div class="produto-preco-box">
+                                    <span class="preco-rotulo">Upgrade Rápido</span>
+                                    <span class="preco-destaque">Super Desconto</span>
+                                </div>
+                                <a href="#" target="_blank" rel="noopener noreferrer nofollow" class="btn-comprar btn-aliexpress">
+                                    Ver no AliExpress <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produto 4: Hardware / Teclado Mecânico -->
+                    <article class="produto-card" data-cat="hardware">
+                        <div class="produto-loja-tag shopee">
+                            <i class="bi bi-bag-check-fill"></i> Shopee
+                        </div>
+                        <div class="produto-thumb">
+                            <div class="produto-placeholder-img">
+                                <i class="bi bi-keyboard-fill"></i>
+                            </div>
+                        </div>
+                        <div class="produto-info">
+                            <span class="produto-categoria-label">Periféricos</span>
+                            <h3>Teclado Mecânico Compacto RGB Hot-Swappable</h3>
+                            <p class="produto-descricao">Layout 60% que poupa espaço na mesa, switches macios e duráveis com iluminação RGB personalizável.</p>
+                            <div class="produto-footer-card">
+                                <div class="produto-preco-box">
+                                    <span class="preco-rotulo">Envio Nacional</span>
+                                    <span class="preco-destaque">Cupom Aplicável</span>
+                                </div>
+                                <a href="#" target="_blank" rel="noopener noreferrer nofollow" class="btn-comprar btn-shopee">
+                                    Ver na Shopee <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produto 5: Gadgets / Carregador GaN -->
+                    <article class="produto-card" data-cat="gadgets">
+                        <div class="produto-loja-tag aliexpress">
+                            <i class="bi bi-cart-check-fill"></i> AliExpress
+                        </div>
+                        <div class="produto-thumb">
+                            <div class="produto-placeholder-img">
+                                <i class="bi bi-lightning-charge-fill"></i>
+                            </div>
+                        </div>
+                        <div class="produto-info">
+                            <span class="produto-categoria-label">Gadgets</span>
+                            <h3>Carregador Turbo GaN 65W com Múltiplas Saídas USB-C</h3>
+                            <p class="produto-descricao">Compacto e ultrarrápido: carrega celulares, tablets e até notebooks na velocidade máxima com total proteção.</p>
+                            <div class="produto-footer-card">
+                                <div class="produto-preco-box">
+                                    <span class="preco-rotulo">Indispensável</span>
+                                    <span class="preco-destaque">Melhor Avaliado</span>
+                                </div>
+                                <a href="#" target="_blank" rel="noopener noreferrer nofollow" class="btn-comprar btn-aliexpress">
+                                    Ver no AliExpress <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Produto 6: Gadgets / Fone TWS -->
+                    <article class="produto-card" data-cat="gadgets">
+                        <div class="produto-loja-tag shopee">
+                            <i class="bi bi-bag-check-fill"></i> Shopee
+                        </div>
+                        <div class="produto-thumb">
+                            <div class="produto-placeholder-img">
+                                <i class="bi bi-earbuds"></i>
+                            </div>
+                        </div>
+                        <div class="produto-info">
+                            <span class="produto-categoria-label">Áudio & Gadgets</span>
+                            <h3>Fones de Ouvido Sem Fio Bluetooth TWS com Cancelamento de Ruído</h3>
+                            <p class="produto-descricao">Graves potentes, microfone integrado para chamadas e case com indicador digital de bateria.</p>
+                            <div class="produto-footer-card">
+                                <div class="produto-preco-box">
+                                    <span class="preco-rotulo">Mais Vendido</span>
+                                    <span class="preco-destaque">Frete Grátis</span>
+                                </div>
+                                <a href="#" target="_blank" rel="noopener noreferrer nofollow" class="btn-comprar btn-shopee">
+                                    Ver na Shopee <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <aside class="conteiner-direito">
+                <h2>Anuncie aqui!</h2>
+                <p>Área reservada para anúncios</p>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="interface">
+            <div class="footer-conteudo">
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia (CNPJ: 59.946.833/0001-92) em parceria com Antigravity AI.</p>
+                <div class="footer-links">
+                    <a href="index.html">Início</a>
+                    <a href="sobre.html">Sobre Nós</a>
+                    <a href="politica-de-privacidade.html">Política de Privacidade</a>
+                    <a href="contato.html">Contato</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function filtrarProdutos(categoria, botao) {
+            const botoes = document.querySelectorAll('.feed-tab-btn');
+            botoes.forEach(b => b.classList.remove('active'));
+            botao.classList.add('active');
+
+            const produtos = document.querySelectorAll('.produto-card');
+            produtos.forEach(prod => {
+                if (categoria === 'todos' || prod.getAttribute('data-cat') === categoria) {
+                    prod.style.display = 'flex';
+                } else {
+                    prod.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
