@@ -2227,3 +2227,273 @@ footer {
     line-height: 1.6;
     margin: 0;
 }
+
+/* ==========================================================
+   MELHORIAS VITRINE DINÂMICA (ALIEXPRESS / CUPONS / PREÇOS)
+   ========================================================== */
+
+.vitrine-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.vitrine-busca-box {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+}
+
+.vitrine-busca-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888888;
+}
+
+.vitrine-busca-box input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    color: #333333;
+    background-color: #fafafa;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.vitrine-busca-box input:focus {
+    outline: none;
+    border-color: #c12de6;
+    background-color: #ffffff;
+}
+
+.produto-badges-topo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+
+.produto-badges-topo .produto-loja-tag {
+    position: static;
+}
+
+.produto-desconto-tag {
+    background-color: #2b1238;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 0.76rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.produto-brasil-tag {
+    position: absolute;
+    top: 44px;
+    left: 10px;
+    z-index: 2;
+    background-color: #1b8a4b;
+    color: #ffffff;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.produto-thumb {
+    background-color: #ffffff;
+    height: 220px;
+    padding: 16px;
+}
+
+.produto-thumb img {
+    object-fit: contain;
+}
+
+.produto-meta-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.produto-avaliacao {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #d97706;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.produto-titulo-link {
+    color: #222222;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.produto-titulo-link:hover {
+    color: #c12de6;
+}
+
+.produto-vendas {
+    font-size: 0.82rem;
+    color: #666666;
+    margin-bottom: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.produto-vendas i {
+    color: #ef4444;
+}
+
+.produto-cupom-box {
+    background-color: #fff8eb;
+    border: 1px dashed #f59e0b;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.cupom-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cupom-label {
+    font-size: 0.82rem;
+    color: #92400e;
+}
+
+.cupom-detalhe {
+    font-size: 0.74rem;
+    color: #b45309;
+}
+
+.btn-copiar-cupom {
+    background-color: #f59e0b;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: background-color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.btn-copiar-cupom:hover {
+    background-color: #d97706;
+}
+
+.btn-copiar-cupom.copiado {
+    background-color: #16a34a;
+}
+
+.preco-antigo {
+    font-size: 0.8rem;
+    color: #999999;
+    text-decoration: line-through;
+}
+
+.preco-atual {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #2b1238;
+    line-height: 1.15;
+}
+
+/* Ferramentas de Ordenação e Paginação da Vitrine */
+.vitrine-ferramentas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.vitrine-ordem-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #555555;
+    font-weight: 600;
+}
+
+.vitrine-ordem-box i {
+    color: #c12de6;
+}
+
+.vitrine-ordem-box select {
+    padding: 9px 12px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+    color: #333333;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.vitrine-ordem-box select:focus {
+    outline: none;
+    border-color: #c12de6;
+}
+
+.vitrine-paginacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 25px 0;
+}
+
+.vitrine-resumo-contagem {
+    font-size: 0.9rem;
+    color: #666666;
+}
+
+.btn-carregar-mais {
+    background-color: #c12de6;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 24px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-carregar-mais:hover {
+    background-color: #a01ebd;
+    transform: translateY(-2px);
+}
