@@ -3,11 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Downtopia: portal de tecnologia, inovação, jogos, programas essenciais gratuitos, reviews e novidades do universo digital.">
+    <meta property="og:title" content="Downtopia - Inovação, Tecnologia & Cultura Digital">
+    <meta property="og:description" content="Notícias de tecnologia, games, cultura digital, reviews de programas gratuitos e achados selecionados.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.downtopia.com.br/">
+    <link rel="icon" type="image/png" href="Imagens/logotipo.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     
     <link rel="stylesheet" href="style.css">
 
-    <title>Downtopia - Inovação, Tecnologia & Cultura Digital</title>
+    <title>Downtopia - Inovação, Tecnologia &amp; Cultura Digital</title>
 </head>
 <body>
 
@@ -16,14 +23,14 @@
             <div class="interface">
                 <div class="logotipo">
                     <a href="index.html">
-                        <img src="Imagens/logotipo.png" alt="logotipo">
+                        <img src="Imagens/logotipo.png" alt="Logotipo Downtopia" width="165" height="55">
                     </a>                    
                 </div> 
                
                 <div class="btn-social">
-                    <a href="#" aria-label="Instagram"><button><i class="bi bi-instagram"></i></button></a>
-                    <a href="#" aria-label="Facebook"><button><i class="bi bi-facebook"></i></button></a>
-                    <a href="#" aria-label="WhatsApp"><button><i class="bi bi-whatsapp"></i></button></a>
+                    <a href="mailto:novanexaki@gmail.com" aria-label="Enviar E-mail" class="social-btn" title="Fale por E-mail"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+                    <a href="contato.html" aria-label="Página de Contato" class="social-btn" title="Contato"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i></a>
+                    <a href="anuncie.html" aria-label="Anuncie no Downtopia" class="social-btn" title="Anuncie"><i class="bi bi-megaphone-fill" aria-hidden="true"></i></a>
                 </div> 
             </div>                 
         </section>
@@ -34,12 +41,11 @@
                     <ul>
                         <li><a href="index.html">HOME</a></li>
                         <li><a href="sobre.html">SOBRE</a></li>
-                        <li class="drop-hover"><a href="#">CATEGORIAS<i class="bi bi-caret-down-fill"></i></a>
+                        <li class="drop-hover"><a href="programas-apps.html">CATEGORIAS<i class="bi bi-caret-down-fill"></i></a>
                             <div class="drop">
                                 <a href="programas-apps.html">PROGRAMAS-APPS</a>
                                 <a href="gameteca.html">GAMETECA</a>
                                 <a href="tutoriais.html">TUTORIAIS</a>
-                                <a href="vitrine.html">VITRINE</a>
                             </div>
                         </li>
                         <li><a href="anuncie.html">ANUNCIE</a></li>
@@ -50,13 +56,66 @@
     </header>
 
     <main class="interface">
+        <div class="banner-topo-container">
+            <a href="programas-apps.html" class="banner-topo-link" aria-label="Downtopia - Tecnologia, Downloads, Informação e Novidades">
+                <img src="Imagens/Banner-horizontal.png" alt="Banner Downtopia - Tecnologia, Downloads, Informação e Novidades" width="728" height="90" decoding="async">
+            </a>
+        </div>
+
         <div class="conteiner-principal">
             <aside class="conteiner-esquerdo">
-                <h2>Anuncie aqui!</h2>
-                <p>Área reservada para anúncios</p>
+                <div class="sidebar-widget">
+                    <h3><i class="bi bi-star-fill" aria-hidden="true"></i> Destaques</h3>
+                    <ul class="sidebar-links">
+                        <li><a href="review-heyming-os.html">Heyming OS (Jogos)</a></li>
+                        <li><a href="review-7zip.html">Review: 7-Zip</a></li>
+                        <li><a href="review-vlc.html">Review: VLC Player</a></li>
+                        <li><a href="review-obs-studio.html">Review: OBS Studio</a></li>
+                        <li><a href="review-libreoffice.html">Review: LibreOffice</a></li>
+                        <li><a href="tutoriais.html">Guias &amp; Tutoriais</a></li>
+                    </ul>
+                </div>
             </aside>
 
             <section class="conteiner-central">
+                <!-- Seção Editorial Original Downtopia -->
+                <div class="home-destaques-originais">
+                    <div class="home-destaques-topo">
+                        <div>
+                            <span class="feed-categoria">Curadoria Original</span>
+                            <h2 class="home-destaques-titulo">Reviews &amp; Guias em Destaque</h2>
+                        </div>
+                        <a href="programas-apps.html" class="feed-ler-mais">
+                            Ver todos os softwares <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <p class="home-destaques-intro">
+                        No <strong>Downtopia</strong> você encontra análises independentes de softwares gratuitos com links oficiais seguros, jogos retrô no navegador e tutoriais práticos sem complicação.
+                    </p>
+                    <div class="home-destaques-grid">
+                        <a href="review-heyming-os.html" class="home-destaque-item">
+                            <span class="destaque-tag"><i class="bi bi-controller" aria-hidden="true"></i> Gameteca</span>
+                            <h3>Heyming OS: 50+ Jogos e Apps no Navegador</h3>
+                            <p>Review completo da criação de Joe Heyming com DOOM, NES e utilitários retrô.</p>
+                        </a>
+                        <a href="review-7zip.html" class="home-destaque-item">
+                            <span class="destaque-tag"><i class="bi bi-file-earmark-zip-fill" aria-hidden="true"></i> Utilitários</span>
+                            <h3>7-Zip: Desempenho e Leveza 100% Grátis</h3>
+                            <p>Análise do compactador open source indispensável para proteger seus arquivos.</p>
+                        </a>
+                        <a href="review-vlc.html" class="home-destaque-item">
+                            <span class="destaque-tag"><i class="bi bi-cone-striped" aria-hidden="true"></i> Multimídia</span>
+                            <h3>VLC Media Player: Roda Qualquer Vídeo</h3>
+                            <p>Conheça os recursos do player livre mantido por doações da comunidade VideoLAN.</p>
+                        </a>
+                        <a href="tutoriais.html" class="home-destaque-item">
+                            <span class="destaque-tag"><i class="bi bi-journal-check" aria-hidden="true"></i> Tutoriais</span>
+                            <h3>Guias Práticos Passo a Passo</h3>
+                            <p>Aprenda a configurar o OBS Studio, gerar PDF no LibreOffice e limpar o Windows.</p>
+                        </a>
+                    </div>
+                </div>
+
                 <div class="central-header">
                     <div class="central-titulo-bloco">
                         <h1>Central de Notícias</h1>
@@ -65,17 +124,17 @@
                     
                     <!-- Abas de Navegação das Fontes -->
                     <div class="feed-tabs" role="tablist">
-                        <button class="feed-tab-btn active" data-source="tecnologia" role="tab" aria-selected="true">
-                            <i class="bi bi-cpu"></i> Tecnologia & Inovação
+                        <button class="feed-tab-btn active" data-source="jogos" role="tab" aria-selected="true">
+                            <i class="bi bi-dpad"></i> Tecnologia &amp; Jogos
                         </button>
-                        <button class="feed-tab-btn" data-source="jogos" role="tab" aria-selected="false">
-                            <i class="bi bi-dpad"></i> Tecnologia & Jogos
+                        <button class="feed-tab-btn" data-source="tecnologia" role="tab" aria-selected="false">
+                            <i class="bi bi-cpu"></i> Tecnologia &amp; Inovação
                         </button>
                         <button class="feed-tab-btn" data-source="cultura" role="tab" aria-selected="false">
-                            <i class="bi bi-controller"></i> Cultura & Entretenimento
+                            <i class="bi bi-controller"></i> Cultura &amp; Entretenimento
                         </button>
                         <button class="feed-tab-btn" data-source="economia" role="tab" aria-selected="false">
-                            <i class="bi bi-graph-up-arrow"></i> Economia & Mercado
+                            <i class="bi bi-graph-up-arrow"></i> Economia &amp; Mercado
                         </button>
                     </div>
                 </div>
@@ -89,8 +148,14 @@
             </section>
 
             <aside class="conteiner-direito">
-                <h2>Anuncie aqui!</h2>
-                <p>Área reservada para anúncios</p>
+                <div class="sidebar-widget">
+                    <h3><i class="bi bi-megaphone-fill" aria-hidden="true"></i> Divulgue</h3>
+                    <p class="sidebar-desc">Alcance leitores apaixonados por tecnologia e games no Downtopia.</p>
+                    <a href="anuncie.html" class="sidebar-cta">Conhecer Mídia Kit</a>
+                    <a href="anuncie.html" class="banner-vertical-slot" aria-label="Downtopia - Tudo em um só lugar">
+                        <img src="Imagens/Banner-vertical.png" alt="Banner Vertical Downtopia - Tecnologia, Downloads, Informação e Novidades" width="180" height="1456" loading="lazy" decoding="async">
+                    </a>
+                </div>
             </aside>
         </div>
     </main>
@@ -143,7 +208,7 @@
             }
         };
 
-        let fonteAtiva = "tecnologia";
+        let fonteAtiva = "jogos";
         const LIMITE_NOTICIAS = 6; // Filtrada para exibir as 6 últimas notícias
         const TRES_HORAS = 3 * 60 * 60 * 1000; // Atualização a cada 3 horas
 
@@ -197,15 +262,16 @@
                         }
                     }
 
-                    // Se não achou na tag, tenta extrair da descrição HTML
+                    // Se não achou na tag, tenta extrair da descrição HTML sem disparar requisições HTTP fantasmas
                     const rawDesc = item.querySelector('description')?.textContent || '';
-                    const tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = rawDesc;
+                    const descDoc = parser.parseFromString(rawDesc, 'text/html');
+                    const tempDiv = descDoc.body;
                     
                     if (!imagem) {
                         const imgTag = tempDiv.querySelector('img');
-                        if (imgTag && imgTag.src && !imgTag.src.includes('1px') && !imgTag.src.includes('ebc.png') && !imgTag.src.includes('loading')) {
-                            imagem = imgTag.src;
+                        const imgSrc = imgTag?.getAttribute('src') || '';
+                        if (imgSrc.startsWith('http') && !imgSrc.includes('1px') && !imgSrc.includes('ebc.png') && !imgSrc.includes('loading')) {
+                            imagem = imgSrc;
                         }
                     }
 
@@ -214,7 +280,7 @@
                     if (audioSpan) audioSpan.remove();
                     tempDiv.querySelectorAll('img, a').forEach(el => el.remove());
                     
-                    let textoDesc = tempDiv.textContent || tempDiv.innerText || '';
+                    let textoDesc = tempDiv.textContent || '';
                     textoDesc = textoDesc.trim();
                     if (!textoDesc) {
                         textoDesc = "Acompanhe todos os detalhes e atualizações desta matéria na cobertura completa.";
@@ -331,7 +397,7 @@
                 <article class="feed-card">
                     <div class="feed-card-thumb">
                         ${noticia.imagem ? 
-                            `<img src="${noticia.imagem}" alt="${noticia.titulo}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'feed-placeholder\\'><i class=\\'bi bi-newspaper\\'></i></div>';">` : 
+                            `<img src="${noticia.imagem}" alt="${noticia.titulo}" loading="lazy" decoding="async" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'feed-placeholder\\'><i class=\\'bi bi-newspaper\\'></i></div>';">` : 
                             `<div class="feed-placeholder"><i class="bi bi-newspaper"></i></div>`
                         }
                     </div>
@@ -373,8 +439,8 @@
                 });
             });
 
-            // Carrega a aba padrão inicial
-            carregarFeed('tecnologia');
+            // Carrega a aba padrão inicial (Tecnologia & Jogos)
+            carregarFeed('jogos');
         });
     </script>
 
