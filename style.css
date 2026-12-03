@@ -117,39 +117,64 @@ body > header {
     position: relative;
 }
 
+.drop-hover > a i {
+    transition: transform 0.25s ease;
+}
+
+.drop-hover.drop-open > a i {
+    transform: rotate(180deg);
+}
+
 .drop-hover .drop{
     position: absolute;
     top: 100%;
     left: 0;
     background-color: #2b2b2b;
-    min-width: 180px;
-    height: 0;
+    min-width: 200px;
+    max-height: 0;
     overflow: hidden;
     opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
     border-radius: 0 0 8px 8px;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-    z-index: 100;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    transition: opacity 0.25s ease, max-height 0.25s ease, visibility 0.25s ease;
+    z-index: 200;
 }
 
 .drop-hover .drop a{
-    padding: 12px 20px;
+    padding: 13px 20px;
     font-size: 14px;
     color: #f1f1f1;
     display: block;
     transition: background-color 0.2s ease, padding-left 0.2s ease;
 }
 
-.drop-hover .drop a:hover{
+.drop-hover .drop a:hover,
+.drop-hover .drop a:active{
     background-color: #c12de6;
     color: #ffffff;
     padding-left: 26px;
 }
 
-.drop-hover:hover .drop{
-    height: auto;
+/* Mantém aberto no toque/clique em celulares e desktop */
+.drop-hover.drop-open .drop{
+    max-height: 400px;
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     padding: 8px 0;
+}
+
+/* Hover automático apenas em dispositivos com mouse real (evita fechar sozinho em celulares) */
+@media (hover: hover) and (pointer: fine) {
+    .drop-hover:hover .drop{
+        max-height: 400px;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        padding: 8px 0;
+    }
 }
 
 /* Área principal dos containers */
@@ -2496,4 +2521,130 @@ footer {
 .btn-carregar-mais:hover {
     background-color: #a01ebd;
     transform: translateY(-2px);
+}
+
+/* ==========================================================
+   TABELA DE REQUISITOS (VALORANT) & ALERTA DOWNLOAD LIMPO (AUDACITY)
+   ========================================================== */
+
+.tabela-requisitos-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0 30px 0;
+    border-radius: 10px;
+    border: 1px solid #e2e2e2;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.tabela-requisitos {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 560px;
+    background-color: #ffffff;
+    font-size: 0.94rem;
+}
+
+.tabela-requisitos thead tr {
+    background-color: #2b1238;
+    color: #ffffff;
+    text-align: left;
+}
+
+.tabela-requisitos th,
+.tabela-requisitos td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #ececec;
+    line-height: 1.45;
+}
+
+.tabela-requisitos tbody tr:nth-child(even) {
+    background-color: #faf7fc;
+}
+
+.tabela-requisitos tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.review-alerta-download {
+    background: linear-gradient(135deg, #fff9eb 0%, #fff2d6 100%);
+    border: 1px solid #f5c26b;
+    border-left: 5px solid #d97706;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 24px 0 28px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    text-align: left;
+}
+
+.alerta-icone {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background-color: rgba(217, 119, 6, 0.15);
+    color: #b45309;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.alerta-conteudo h3 {
+    font-size: 1.18rem;
+    color: #78350f;
+    margin: 0 0 8px 0;
+}
+
+.alerta-conteudo p {
+    font-size: 0.96rem;
+    color: #5c3a11;
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.alerta-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.btn-download-limpo {
+    background-color: #16a34a;
+    color: #ffffff;
+    padding: 11px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-download-limpo:hover {
+    background-color: #15803d;
+    transform: translateY(-2px);
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .drop-hover .drop {
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 210px;
+    }
+
+    .drop-hover .drop a {
+        padding: 15px 20px;
+        font-size: 15px;
+        text-align: center;
+    }
+
+    .review-alerta-download {
+        flex-direction: column;
+    }
 }
