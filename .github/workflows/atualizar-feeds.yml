@@ -1,0 +1,59 @@
+name: Atualizar Feeds de Noticias
+
+on:
+  schedule:
+    # Executa automaticamente a cada 3 horas (00h, 03h, 06h, 09h, 12h, 15h, 18h, 21h UTC)
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar-feeds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Baixar e validar os 5 feeds RSS
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+          baixar_feed() {
+            local destino="$1"
+            local url="$2"
+            local fallback="$3"
+            local tmp="${destino}.tmp"
+
+            if curl -fsSL --max-time 25 -A "$UA" "$url" -o "$tmp" && grep -q "<item" "$tmp" && [ "$(wc -c < "$tmp")" -gt 500 ]; then
+              mv "$tmp" "$destino"
+              echo "OK: $destino atualizado via $url"
+            elif [ -n "$fallback" ] && curl -fsSL --max-time 25 -A "$UA" "$fallback" -o "$tmp" && grep -q "<item" "$tmp" && [ "$(wc -c < "$tmp")" -gt 500 ]; then
+              mv "$tmp" "$destino"
+              echo "OK: $destino atualizado via fallback $fallback"
+            else
+              rm -f "$tmp"
+              echo "AVISO: Nao foi possivel atualizar $destino agora; mantendo versao anterior."
+            fi
+          }
+
+          baixar_feed "feed-jogos.xml" "https://br.ign.com/feed.xml" ""
+          baixar_feed "feed-google-tech.xml" "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=pt-BR&gl=BR&ceid=BR:pt-419" ""
+          baixar_feed "feed-tecnologia.xml" "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml/424657" "https://agenciabrasil.ebc.com.br/rss/pesquisa-e-inovacao/feed.xml"
+          baixar_feed "feed-cultura.xml" "https://agenciabrasil.ebc.com.br/rss/cultura/feed.xml" ""
+          baixar_feed "feed-economia.xml" "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml" ""
+
+      - name: Commitar se houver novas noticias
+        run: |
+          git config user.name "Downtopia Feed Bot"
+          git config user.email "actions@github.com"
+
+          if ! git diff --quiet feed-jogos.xml feed-google-tech.xml feed-tecnologia.xml feed-cultura.xml feed-economia.xml; then
+            git add feed-jogos.xml feed-google-tech.xml feed-tecnologia.xml feed-cultura.xml feed-economia.xml
+            git commit -m "Atualiza feeds de noticias automaticamente ($(date -u '+%d/%m/%Y %H:%M UTC'))"
+            git push
+            echo "Novas noticias publicadas com sucesso!"
+          else
+            echo "Nenhuma alteracao nos feeds nesta execucao."
+          fi
