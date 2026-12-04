@@ -2310,6 +2310,25 @@ footer {
     position: static;
 }
 
+.produto-badges-esq {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.produto-novo-tag {
+    background: linear-gradient(135deg, #c12de6 0%, #8e16b5 100%);
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(193, 45, 230, 0.28);
+}
+
 .produto-desconto-tag {
     background-color: #2b1238;
     color: #ffffff;

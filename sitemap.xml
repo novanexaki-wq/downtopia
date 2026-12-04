@@ -2,27 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.downtopia.com.br/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.downtopia.com.br/programas-apps</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.downtopia.com.br/gameteca</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.downtopia.com.br/tutoriais</loc>
-    <lastmod>2026-12-01</lastmod>
-    <priority>0.7</priority>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.downtopia.com.br/vitrine</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -121,6 +121,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.downtopia.com.br/review-rufus</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.downtopia.com.br/review-steamos</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.downtopia.com.br/tutorial-7zip-senha</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
@@ -143,6 +153,16 @@
   <url>
     <loc>https://www.downtopia.com.br/tutorial-libreoffice-pdf</loc>
     <lastmod>2026-12-01</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.downtopia.com.br/tutorial-rufus-usb</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.downtopia.com.br/tutorial-steamos-instalacao</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>

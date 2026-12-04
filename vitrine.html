@@ -133,7 +133,8 @@
                             <div class="vitrine-ordem-box">
                                 <label for="ordenar-vitrine"><i class="bi bi-sort-down" aria-hidden="true"></i> Ordenar:</label>
                                 <select id="ordenar-vitrine" aria-label="Ordenar produtos da vitrine">
-                                    <option value="padrao">Destaques</option>
+                                    <option value="padrao">Destaques (Misturado)</option>
+                                    <option value="novidades">Novidades Primeiro</option>
                                     <option value="vendas">Mais Vendidos</option>
                                     <option value="desconto">Maior Desconto (%)</option>
                                     <option value="menor-preco">Menor Preço</option>
@@ -222,7 +223,9 @@
 
         function ordenarLista(lista) {
             const copia = [...lista];
-            if (ordemAtual === 'vendas') {
+            if (ordemAtual === 'novidades') {
+                copia.sort((a, b) => (b.novidade ? 1 : 0) - (a.novidade ? 1 : 0));
+            } else if (ordemAtual === 'vendas') {
                 copia.sort((a, b) => (b.vendasNumerico || 0) - (a.vendasNumerico || 0));
             } else if (ordemAtual === 'desconto') {
                 copia.sort((a, b) => (b.descontoNumerico || 0) - (a.descontoNumerico || 0));
@@ -279,9 +282,12 @@
                 return `
                     <article class="produto-card" data-cat="${prod.categoria}">
                         <div class="produto-badges-topo">
-                            <span class="produto-loja-tag ${lojaClasse}">
-                                <i class="bi bi-cart-check-fill" aria-hidden="true"></i> ${prod.loja}
-                            </span>
+                            <div class="produto-badges-esq">
+                                <span class="produto-loja-tag ${lojaClasse}">
+                                    <i class="bi bi-cart-check-fill" aria-hidden="true"></i> ${prod.loja}
+                                </span>
+                                ${prod.novidade ? `<span class="produto-novo-tag"><i class="bi bi-stars" aria-hidden="true"></i> Novo</span>` : ''}
+                            </div>
                             ${prod.desconto ? `<span class="produto-desconto-tag">-${prod.desconto} OFF</span>` : ''}
                         </div>
 
