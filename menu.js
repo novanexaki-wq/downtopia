@@ -52,3 +52,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 });
+
+// Funções de compartilhamento rápido (WhatsApp, X e Copiar Link)
+window.compartilharWhatsApp = function () {
+    const titulo = document.title;
+    const url = window.location.href;
+    const texto = encodeURIComponent(`${titulo}\n${url}`);
+    window.open(`https://api.whatsapp.com/send?text=${texto}`, '_blank', 'noopener,noreferrer');
+};
+
+window.compartilharX = function () {
+    const titulo = encodeURIComponent(document.title);
+    const url = encodeURIComponent(window.location.href);
+    window.open(`https://twitter.com/intent/tweet?text=${titulo}&url=${url}`, '_blank', 'noopener,noreferrer');
+};
+
+window.copiarLinkPagina = function (botao) {
+    const url = window.location.href;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    if (!botao) return;
+    const htmlOrig = botao.innerHTML;
+    botao.innerHTML = '<i class="bi bi-check2" aria-hidden="true"></i> Link copiado!';
+    botao.classList.add('copiado');
+    setTimeout(() => {
+        botao.innerHTML = htmlOrig;
+        botao.classList.remove('copiado');
+    }, 2200);
+};

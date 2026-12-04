@@ -24,6 +24,39 @@
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
     <script defer src="menu.js"></script>
+    <link rel="canonical" href="https://www.downtopia.com.br/tutorial-obs-gravar-tela">
+    <meta property="og:url" content="https://www.downtopia.com.br/tutorial-obs-gravar-tela">
+    <meta property="og:image" content="https://www.downtopia.com.br/Screens/OBS-Studio.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "HowTo",
+          "name": "Como Configurar o OBS Studio em 3 Minutos para Gravar a Tela Sem Travar",
+          "description": "Como Configurar o OBS Studio em 3 Minutos para Gravar a Tela Sem Travar. Um roteiro objetivo para gravar videoaulas, tutoriais ou gameplays com imagem nítida, áudio limpo e baixo uso do processador.",
+          "image": "https://www.downtopia.com.br/Screens/OBS-Studio.png",
+          "inLanguage": "pt-BR",
+          "step": [
+            { "@type": "HowToStep", "name": "1. Rode o Assistente de Configuração Automática", "text": "Ao abrir o OBS Studio pela primeira vez (ou no menu Ferramentas > Assistente de Configuração Automática), escolha Otimizar apenas para gravação. O próprio OBS detecta a placa de vídeo e sugere a resolução ideal para o seu computador." },
+            { "@type": "HowToStep", "name": "2. Adicione a fonte de Captura de Tela", "text": "Na caixa Fontes (parte inferior), clique no botão + e selecione Captura de Tela. Dê um nome fácil (como Monitor Principal), clique em OK e escolha qual monitor deseja gravar." },
+            { "@type": "HowToStep", "name": "3. Ajuste o som e remova ruídos de fundo", "text": "No Mixer de Áudio, fale normalmente no microfone e observe a barra Mic/Aux subir até a zona verde/amarela. Clique nos três pontinhos ao lado do microfone > Filtros > botão + > Redução de Ruído e selecione o método RNNoise (qualidade superior)." },
+            { "@type": "HowToStep", "name": "4. Escolha um formato de vídeo à prova de quedas de luz", "text": "Acesse Configurações > Saída > Gravação. Em Formato de Gravação, selecione Vídeo Matroska (.mkv) ou MP4 Fragmentado. Diferente do MP4 comum, esses formatos preservam tudo o que já foi gravado mesmo se o PC desligar inesperadamente." },
+            { "@type": "HowToStep", "name": "5. Ative a conversão automática para MP4 (se usar MKV)", "text": "Ainda em Configurações > Avançado > Gravação, marque Converter automaticamente para MP4. Assim, toda vez que você parar a gravação, o OBS gera uma cópia pronta para editar ou enviar no YouTube." },
+            { "@type": "HowToStep", "name": "6. Grave e encontre seus arquivos", "text": "Clique em Iniciar Gravação no painel Controles. Quando terminar, clique em Parar Gravação e vá em Arquivo > Mostrar Gravações para abrir diretamente a pasta dos vídeos." }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.downtopia.com.br/" },
+            { "@type": "ListItem", "position": 2, "name": "Tutoriais", "item": "https://www.downtopia.com.br/tutoriais" },
+            { "@type": "ListItem", "position": 3, "name": "Como Configurar o OBS Studio em 3 Minutos para Gravar a Tela Sem Travar", "item": "https://www.downtopia.com.br/tutorial-obs-gravar-tela" }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
 
@@ -164,6 +197,34 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Compartilhamento Rápido & Veja Também -->
+                <div class="artigo-compartilhar">
+                    <span class="compartilhar-texto"><i class="bi bi-share-fill" aria-hidden="true"></i> Achou útil? Compartilhe este conteúdo:</span>
+                    <div class="compartilhar-botoes">
+                        <button type="button" class="btn-share whatsapp" onclick="compartilharWhatsApp()"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</button>
+                        <button type="button" class="btn-share twitter-x" onclick="compartilharX()"><i class="bi bi-twitter-x" aria-hidden="true"></i> Postar no X</button>
+                        <button type="button" class="btn-share copiar" onclick="copiarLinkPagina(this)"><i class="bi bi-link-45deg" aria-hidden="true"></i> Copiar Link</button>
+                    </div>
+                </div>
+
+                <section class="veja-tambem-box" aria-label="Conteúdos relacionados">
+                    <h2><i class="bi bi-compass-fill" aria-hidden="true"></i> Veja Também na Downtopia</h2>
+                    <div class="veja-tambem-grid">
+                        <a href="review-audacity.html" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Áudio</span>
+                            <strong>Audacity: Download Limpo sem MuseHub</strong>
+                            <span class="veja-sub">Edite podcasts e remova ruídos gratuitamente.</span>
+                        </a>                        <a href="review-obs-studio.html" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Gravação & Live</span>
+                            <strong>OBS Studio: Gravação Profissional</strong>
+                            <span class="veja-sub">Grave telas e faça lives em 60 FPS sem marca d'água.</span>
+                        </a>                        <a href="tutorial-vlc-legendas.html" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Tutorial</span>
+                            <strong>Como Sincronizar Legendas no VLC</strong>
+                            <span class="veja-sub">Atalhos G/H e busca automática via VLSub.</span>
+                        </a>                    </div>
+                </section>
 
                 <div class="review-footer-nav">
                     <a href="tutoriais.html" class="btn-voltar">
