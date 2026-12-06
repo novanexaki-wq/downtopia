@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261206b">
 
     <title>Downtopia - Inovação, Tecnologia &amp; Cultura Digital</title>
     <meta name="google-site-verification" content="kCAs5FQREpNV9VFkgZM_iTIgmRIgyIYGxDf-8Qf0tfI">
@@ -25,7 +25,7 @@
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script defer src="/_vercel/speed-insights/script.js"></script>
-    <script defer src="menu.js"></script>
+    <script defer src="menu.js?v=20261206b"></script>
     <link rel="canonical" href="https://www.downtopia.com.br/">
     <meta property="og:image" content="https://www.downtopia.com.br/Imagens/Banner-horizontal.png">
     <script type="application/ld+json">
@@ -181,7 +181,7 @@
                     </div>
                 </div>
 
-                <!-- Destaques da Vitrine (Tráfego interno para achados & ofertas) -->
+                <!-- Destaques da Vitrine (Mesmo padrão visual da página Vitrine) -->
                 <div class="home-vitrine-destaques" id="home-vitrine-secao">
                     <div class="home-destaques-topo">
                         <div>
@@ -192,7 +192,7 @@
                             Ver toda a Vitrine <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>
-                    <div class="home-vitrine-grid" id="home-vitrine-grid">
+                    <div class="vitrine-grid" id="home-vitrine-grid">
                         <div class="feed-loading">
                             <i class="bi bi-arrow-repeat feed-spinner"></i>
                             <p>Carregando achados em destaque...</p>
@@ -495,6 +495,24 @@
             carregarDestaquesVitrineHome();
         });
 
+        function copiarCupomHome(codigo, botao) {
+            if (!codigo) return;
+            navigator.clipboard?.writeText(codigo).catch(() => {});
+            const textoOriginal = botao.innerHTML;
+            botao.innerHTML = '<i class="bi bi-check2" aria-hidden="true"></i> Copiado!';
+            botao.classList.add('copiado');
+            setTimeout(() => {
+                botao.innerHTML = textoOriginal;
+                botao.classList.remove('copiado');
+            }, 2200);
+        }
+
+        function formatarVendasHome(vendas) {
+            const num = parseInt(vendas, 10);
+            if (isNaN(num) || num <= 0) return '';
+            return '+' + num.toLocaleString('pt-BR') + ' vendas';
+        }
+
         async function carregarDestaquesVitrineHome() {
             const grid = document.getElementById('home-vitrine-grid');
             const linkTodos = document.getElementById('home-vitrine-link-todos');
@@ -510,33 +528,75 @@
                     linkTodos.innerHTML = `Ver todos os ${dados.total} achados <i class="bi bi-arrow-right" aria-hidden="true"></i>`;
                 }
 
-                // Seleciona 4 produtos variados priorizando novidades e ofertas com desconto
                 const selecionados = produtos.slice(0, 4);
                 if (!selecionados.length) {
                     document.getElementById('home-vitrine-secao').style.display = 'none';
                     return;
                 }
 
-                grid.innerHTML = selecionados.map(p => {
-                    const badge = p.novidade
-                        ? `<span class="home-vitrine-badge novo"><i class="bi bi-stars" aria-hidden="true"></i> Novo</span>`
-                        : (p.desconto ? `<span class="home-vitrine-badge">-${p.desconto}</span>` : '');
-                    const cupomHtml = p.cupom ? `<span class="home-vitrine-cupom">Cupom</span>` : '';
-                    return `
-                        <a href="${p.url}" target="_blank" rel="noopener noreferrer sponsored" class="home-vitrine-card">
-                            <div class="home-vitrine-thumb">
-                                ${badge}
-                                <img src="${p.imagem}" alt="${p.titulo.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">
+                grid.innerHTML = selecionados.map(prod => {
+                    const lojaClasse = (prod.loja || 'AliExpress').toLowerCase().includes('shopee') ? 'shopee' : 'aliexpress';
+                    const btnClasse = lojaClasse === 'shopee' ? 'btn-shopee' : 'btn-aliexpress';
+                    const textoBotao = lojaClasse === 'shopee' ? 'Ver na Shopee' : 'Ver no AliExpress';
+                    const vendasFmt = formatarVendasHome(prod.vendas);
+                    const tituloEsc = (prod.titulo || '').replace(/"/g, '&quot;');
+
+                    const cupomHtml = prod.cupom ? `
+                        <div class="produto-cupom-box">
+                            <div class="cupom-info">
+                                <span class="cupom-label"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i> Cupom: <strong>${prod.cupom}</strong></span>
+                                ${prod.cupomValor ? `<span class="cupom-detalhe">${prod.cupomValor} OFF${prod.cupomValidade ? ` • até ${prod.cupomValidade}` : ''}</span>` : ''}
                             </div>
-                            <div class="home-vitrine-corpo">
-                                <span class="home-vitrine-cat">${p.categoriaLabel || 'Achado'}</span>
-                                <span class="home-vitrine-titulo">${p.titulo}</span>
-                                <div class="home-vitrine-preco">
-                                    <span>${p.precoAtual || ''}</span>
-                                    ${cupomHtml}
+                            <button type="button" class="btn-copiar-cupom" onclick="copiarCupomHome('${prod.cupom}', this)">
+                                <i class="bi bi-clipboard" aria-hidden="true"></i> Copiar
+                            </button>
+                        </div>
+                    ` : '';
+
+                    return `
+                        <article class="produto-card" data-cat="${prod.categoria}">
+                            <div class="produto-badges-topo">
+                                <div class="produto-badges-esq">
+                                    <span class="produto-loja-tag ${lojaClasse}">
+                                        <i class="bi bi-cart-check-fill" aria-hidden="true"></i> ${prod.loja}
+                                    </span>
+                                    ${prod.novidade ? `<span class="produto-novo-tag"><i class="bi bi-stars" aria-hidden="true"></i> Novo</span>` : ''}
+                                </div>
+                                ${prod.desconto ? `<span class="produto-desconto-tag">-${prod.desconto} OFF</span>` : ''}
+                            </div>
+
+                            ${prod.envioBrasil ? `<div class="produto-brasil-tag"><i class="bi bi-truck" aria-hidden="true"></i> Envio do Brasil</div>` : ''}
+
+                            <a href="${prod.url}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="produto-thumb" aria-label="${tituloEsc}">
+                                ${prod.imagem ?
+                                    `<img src="${prod.imagem}" alt="${tituloEsc}" loading="lazy" decoding="async" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'produto-placeholder-img\\'><i class=\\'bi bi-bag-heart-fill\\'></i></div>';">` :
+                                    `<div class="produto-placeholder-img"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i></div>`
+                                }
+                            </a>
+
+                            <div class="produto-info">
+                                <div class="produto-meta-linha">
+                                    <span class="produto-categoria-label">${prod.categoriaLabel || 'Achado'}</span>
+                                    ${prod.avaliacao ? `<span class="produto-avaliacao"><i class="bi bi-star-fill" aria-hidden="true"></i> ${prod.avaliacao}</span>` : ''}
+                                </div>
+
+                                <h3><a href="${prod.url}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="produto-titulo-link">${prod.titulo}</a></h3>
+
+                                ${vendasFmt ? `<div class="produto-vendas"><i class="bi bi-fire" aria-hidden="true"></i> ${vendasFmt} recentes</div>` : ''}
+
+                                ${cupomHtml}
+
+                                <div class="produto-footer-card">
+                                    <div class="produto-preco-box">
+                                        ${prod.precoOriginal ? `<span class="preco-antigo">${prod.precoOriginal}</span>` : ''}
+                                        <span class="preco-atual">${prod.precoAtual || 'Ver preço'}</span>
+                                    </div>
+                                    <a href="${prod.url}" target="_blank" rel="noopener noreferrer nofollow sponsored" class="btn-comprar ${btnClasse}">
+                                        ${textoBotao} <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
                                 </div>
                             </div>
-                        </a>
+                        </article>
                     `;
                 }).join('');
             } catch (err) {

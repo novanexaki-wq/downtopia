@@ -2810,20 +2810,22 @@ footer {
 
 .top-header .btn-social .btn-busca-global {
     width: auto;
+    min-width: fit-content;
     height: 42px;
     padding: 0 16px;
     border-radius: 21px;
-    border: 1.5px solid rgba(193, 45, 230, 0.35);
-    background-color: #faf4fd;
-    color: #2b1238;
+    border: 1.5px solid #c12de6;
+    background-color: #f4e6fb;
+    color: #5e1478;
     font-size: 0.9rem;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 7px;
     cursor: pointer;
     white-space: nowrap;
+    overflow: hidden;
     transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -2833,15 +2835,18 @@ footer {
     transition: color 0.2s ease;
 }
 
-.top-header .btn-social .btn-busca-global:hover {
+.top-header .btn-social .btn-busca-global:hover,
+.top-header .btn-social .btn-busca-global:focus-visible {
     background-color: #c12de6;
-    border-color: #c12de6;
+    border-color: #a01ebd;
     color: #ffffff;
     transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgba(193, 45, 230, 0.3);
+    box-shadow: 0 4px 12px rgba(193, 45, 230, 0.35);
+    outline: none;
 }
 
-.top-header .btn-social .btn-busca-global:hover i {
+.top-header .btn-social .btn-busca-global:hover i,
+.top-header .btn-social .btn-busca-global:focus-visible i {
     color: #ffffff;
 }
 
@@ -3131,125 +3136,9 @@ footer {
     text-align: left;
 }
 
-.home-vitrine-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-}
-
-.home-vitrine-card {
-    background-color: #ffffff;
-    border: 1px solid #e5d8ef;
-    border-radius: 10px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    min-width: 0;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.home-vitrine-card:hover {
-    transform: translateY(-3px);
-    border-color: #c12de6;
-    box-shadow: 0 8px 18px rgba(193, 45, 230, 0.14);
-}
-
-.home-vitrine-thumb {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background-color: #ffffff;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-bottom: 1px solid #f2f2f2;
-    overflow: hidden;
-}
-
-.home-vitrine-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
-.home-vitrine-badge {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    z-index: 2;
-    background-color: #2b1238;
-    color: #ffffff;
-    font-size: 0.7rem;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 12px;
-}
-
-.home-vitrine-badge.novo {
-    background: linear-gradient(135deg, #c12de6 0%, #8e16b5 100%);
-}
-
-.home-vitrine-corpo {
-    padding: 11px 12px 13px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    flex: 1;
-}
-
-.home-vitrine-cat {
-    font-size: 0.68rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: #c12de6;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.home-vitrine-titulo {
-    font-size: 0.84rem;
-    font-weight: 700;
-    color: #222222;
-    line-height: 1.35;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.home-vitrine-preco {
-    margin-top: auto;
-    padding-top: 6px;
-    font-size: 0.96rem;
-    font-weight: 800;
-    color: #2b1238;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 4px;
-}
-
-.home-vitrine-cupom {
-    font-size: 0.68rem;
-    font-weight: 700;
-    color: #b45309;
-    background-color: #fff8eb;
-    border: 1px dashed #f59e0b;
-    padding: 2px 6px;
-    border-radius: 5px;
-}
-
-@media (max-width: 900px) {
-    .home-vitrine-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
+.home-vitrine-destaques .vitrine-grid {
+    margin-top: 18px;
+    margin-bottom: 10px;
 }
 
 @media (max-width: 600px) {
