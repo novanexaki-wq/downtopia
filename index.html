@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -101,11 +101,12 @@
                 <div class="sidebar-widget">
                     <h3><i class="bi bi-star-fill" aria-hidden="true"></i> Destaques</h3>
                     <ul class="sidebar-links">
+                        <li><a href="tutorial-programas-pc-novo.html">Guia: PC Novo (Top 10)</a></li>
+                        <li><a href="review-qbittorrent.html">Review: qBittorrent</a></li>
+                        <li><a href="review-steamos.html">Review: SteamOS</a></li>
+                        <li><a href="review-rufus.html">Review: Rufus</a></li>
                         <li><a href="review-heyming-os.html">Heyming OS (Jogos)</a></li>
-                        <li><a href="review-7zip.html">Review: 7-Zip</a></li>
-                        <li><a href="review-vlc.html">Review: VLC Player</a></li>
-                        <li><a href="review-obs-studio.html">Review: OBS Studio</a></li>
-                        <li><a href="review-libreoffice.html">Review: LibreOffice</a></li>
+                        <li><a href="vitrine.html">Vitrine de Achados</a></li>
                         <li><a href="tutoriais.html">Guias &amp; Tutoriais</a></li>
                     </ul>
                 </div>
@@ -120,32 +121,32 @@
                             <h2 class="home-destaques-titulo">Reviews &amp; Guias em Destaque</h2>
                         </div>
                         <a href="programas-apps.html" class="feed-ler-mais">
-                            Ver todos os softwares <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            Ver todos os 14 softwares <i class="bi bi-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>
                     <p class="home-destaques-intro">
                         No <strong>Downtopia</strong> você encontra análises independentes de softwares gratuitos com links oficiais seguros, sistemas e jogos para PC e tutoriais práticos sem complicação. Confira nossas atualizações mais recentes:
                     </p>
                     <div class="home-destaques-grid">
+                        <a href="tutorial-programas-pc-novo.html" class="home-destaque-item">
+                            <span class="destaque-tag"><i class="bi bi-check2-square" aria-hidden="true"></i> Guia 2026 • Novo</span>
+                            <h3>PC Novo ou Formatado: Top 10 Gratuitos</h3>
+                            <p>Checklist interativo com os programas essenciais para instalar primeiro no Windows.</p>
+                        </a>
+                        <a href="review-qbittorrent.html" class="home-destaque-item">
+                            <span class="destaque-tag"><i class="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i> Utilitários • Novo</span>
+                            <h3>qBittorrent: Open Source Sem Anúncios</h3>
+                            <p>Cliente BitTorrent leve e confiável para baixar ISOs de Linux e arquivos livres.</p>
+                        </a>
                         <a href="review-steamos.html" class="home-destaque-item">
-                            <span class="destaque-tag"><i class="bi bi-steam" aria-hidden="true"></i> Gameteca • Novo</span>
-                            <h3>SteamOS: O Sistema Gamer Oficial da Valve</h3>
+                            <span class="destaque-tag"><i class="bi bi-steam" aria-hidden="true"></i> Gameteca</span>
+                            <h3>SteamOS: O Sistema Gamer da Valve</h3>
                             <p>Análise completa do sistema baseado em Linux e Proton para portáteis e PCs AMD.</p>
                         </a>
-                        <a href="review-rufus.html" class="home-destaque-item">
-                            <span class="destaque-tag"><i class="bi bi-usb-drive-fill" aria-hidden="true"></i> Utilitários • Novo</span>
-                            <h3>Rufus: Crie Pendrives USB Bootáveis</h3>
-                            <p>Review da ferramenta leve e open source ideal para instalar Windows, Linux e SteamOS.</p>
-                        </a>
-                        <a href="review-audacity.html" class="home-destaque-item">
-                            <span class="destaque-tag"><i class="bi bi-soundwave" aria-hidden="true"></i> Multimídia</span>
-                            <h3>Audacity: Editor de Áudio (Download Limpo)</h3>
-                            <p>Grave voz e podcasts, remova ruídos e baixe o instalador oficial sem extras pelo GitHub.</p>
-                        </a>
-                        <a href="tutorial-steamos-instalacao.html" class="home-destaque-item">
-                            <span class="destaque-tag"><i class="bi bi-journal-check" aria-hidden="true"></i> Tutoriais • Novo</span>
-                            <h3>Instalação do SteamOS &amp; Guia do Rufus</h3>
-                            <p>Aprenda passo a passo a preparar o pendrive bootável no Rufus e instalar o SteamOS.</p>
+                        <a href="tutorial-rufus-usb.html" class="home-destaque-item">
+                            <span class="destaque-tag"><i class="bi bi-usb-drive-fill" aria-hidden="true"></i> Tutoriais</span>
+                            <h3>Rufus: Crie Pendrive USB Bootável</h3>
+                            <p>Aprenda passo a passo a gravar Windows, Linux Mint ou SteamOS sem erro.</p>
                         </a>
                     </div>
                 </div>
@@ -179,6 +180,25 @@
                         <p>Carregando as últimas notícias...</p>
                     </div>
                 </div>
+
+                <!-- Destaques da Vitrine (Tráfego interno para achados & ofertas) -->
+                <div class="home-vitrine-destaques" id="home-vitrine-secao">
+                    <div class="home-destaques-topo">
+                        <div>
+                            <span class="feed-categoria">Vitrine Downtopia</span>
+                            <h2 class="home-destaques-titulo">Achados &amp; Ofertas Selecionadas</h2>
+                        </div>
+                        <a href="vitrine.html" class="feed-ler-mais" id="home-vitrine-link-todos">
+                            Ver toda a Vitrine <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <div class="home-vitrine-grid" id="home-vitrine-grid">
+                        <div class="feed-loading">
+                            <i class="bi bi-arrow-repeat feed-spinner"></i>
+                            <p>Carregando achados em destaque...</p>
+                        </div>
+                    </div>
+                </div>
             </section>
 
             <aside class="conteiner-direito">
@@ -194,7 +214,7 @@
     <footer>
         <div class="interface">
             <div class="footer-conteudo">
-                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia (CNPJ: 59.946.833/0001-92) em parceria com Antigravity AI.</p>
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia em parceria com Antigravity AI.</p>
                 <div class="footer-links">
                     <a href="index.html">Início</a>
                     <a href="sobre.html">Sobre Nós</a>
@@ -472,7 +492,59 @@
 
             // Carrega a aba padrão inicial (Tecnologia & Jogos)
             carregarFeed('jogos');
+            carregarDestaquesVitrineHome();
         });
+
+        async function carregarDestaquesVitrineHome() {
+            const grid = document.getElementById('home-vitrine-grid');
+            const linkTodos = document.getElementById('home-vitrine-link-todos');
+            if (!grid) return;
+
+            try {
+                const resp = await fetch('vitrine-dados.json?t=' + Date.now());
+                if (!resp.ok) throw new Error('Falha ao carregar vitrine-dados.json');
+                const dados = await resp.json();
+                const produtos = Array.isArray(dados.produtos) ? dados.produtos : [];
+
+                if (linkTodos && dados.total) {
+                    linkTodos.innerHTML = `Ver todos os ${dados.total} achados <i class="bi bi-arrow-right" aria-hidden="true"></i>`;
+                }
+
+                // Seleciona 4 produtos variados priorizando novidades e ofertas com desconto
+                const selecionados = produtos.slice(0, 4);
+                if (!selecionados.length) {
+                    document.getElementById('home-vitrine-secao').style.display = 'none';
+                    return;
+                }
+
+                grid.innerHTML = selecionados.map(p => {
+                    const badge = p.novidade
+                        ? `<span class="home-vitrine-badge novo"><i class="bi bi-stars" aria-hidden="true"></i> Novo</span>`
+                        : (p.desconto ? `<span class="home-vitrine-badge">-${p.desconto}</span>` : '');
+                    const cupomHtml = p.cupom ? `<span class="home-vitrine-cupom">Cupom</span>` : '';
+                    return `
+                        <a href="${p.url}" target="_blank" rel="noopener noreferrer sponsored" class="home-vitrine-card">
+                            <div class="home-vitrine-thumb">
+                                ${badge}
+                                <img src="${p.imagem}" alt="${p.titulo.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">
+                            </div>
+                            <div class="home-vitrine-corpo">
+                                <span class="home-vitrine-cat">${p.categoriaLabel || 'Achado'}</span>
+                                <span class="home-vitrine-titulo">${p.titulo}</span>
+                                <div class="home-vitrine-preco">
+                                    <span>${p.precoAtual || ''}</span>
+                                    ${cupomHtml}
+                                </div>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+            } catch (err) {
+                console.error('Erro vitrine home:', err);
+                const secao = document.getElementById('home-vitrine-secao');
+                if (secao) secao.style.display = 'none';
+            }
+        }
     </script>
 
 </body>

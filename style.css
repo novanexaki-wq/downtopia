@@ -2803,3 +2803,462 @@ footer {
     color: #666666;
     line-height: 1.4;
 }
+
+/* ==========================================================
+   BUSCA GLOBAL INSTANTÂNEA (MODAL + BOTÃO NO TOPO)
+   ========================================================== */
+
+.top-header .btn-social .btn-busca-global {
+    width: auto;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 21px;
+    border: 1.5px solid rgba(193, 45, 230, 0.35);
+    background-color: #faf4fd;
+    color: #2b1238;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.top-header .btn-social .btn-busca-global i {
+    color: #c12de6;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.top-header .btn-social .btn-busca-global:hover {
+    background-color: #c12de6;
+    border-color: #c12de6;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(193, 45, 230, 0.3);
+}
+
+.top-header .btn-social .btn-busca-global:hover i {
+    color: #ffffff;
+}
+
+.busca-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 8, 28, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 64px 16px 24px 16px;
+}
+
+.busca-modal-overlay.aberto {
+    display: flex;
+}
+
+.busca-modal-caixa {
+    width: 100%;
+    max-width: 640px;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    text-align: left;
+}
+
+.busca-modal-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.busca-modal-topo > i {
+    color: #c12de6;
+    font-size: 1.2rem;
+}
+
+.busca-modal-topo input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    color: #222222;
+    background: transparent;
+}
+
+.busca-modal-fechar {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background-color: #f3f0f7;
+    color: #444444;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.busca-modal-fechar:hover {
+    background-color: #c12de6;
+    color: #ffffff;
+}
+
+.busca-modal-dica {
+    background-color: #faf7fc;
+    color: #6b5b78;
+    font-size: 0.78rem;
+    padding: 8px 18px;
+    border-bottom: 1px solid #f0e6f7;
+}
+
+.busca-modal-resultados {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.busca-resultado-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.busca-resultado-item:hover {
+    background-color: #fbf7fe;
+    border-color: #e3c2f5;
+}
+
+.busca-res-icone {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background-color: rgba(193, 45, 230, 0.12);
+    color: #c12de6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.busca-res-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.busca-res-tipo {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #c12de6;
+}
+
+.busca-res-texto strong {
+    font-size: 0.94rem;
+    color: #222222;
+    line-height: 1.3;
+}
+
+.busca-res-seta {
+    color: #aaaaaa;
+    font-size: 0.95rem;
+}
+
+.busca-resultado-item:hover .busca-res-seta {
+    color: #c12de6;
+}
+
+.busca-vazia {
+    padding: 24px 16px;
+    text-align: center;
+    color: #666666;
+    font-size: 0.92rem;
+}
+
+/* ==========================================================
+   CHECKLIST INTERATIVO (GUIA PC NOVO / FORMATADO)
+   ========================================================== */
+
+.checklist-progresso-box {
+    background: linear-gradient(135deg, #fbf7fe 0%, #f3e8fb 100%);
+    border: 1px solid #e2c5f4;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 0 0 26px 0;
+}
+
+.checklist-progresso-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 0.94rem;
+    color: #2b1238;
+}
+
+.checklist-progresso-topo i {
+    color: #c12de6;
+}
+
+.btn-reset-checklist {
+    background-color: #ffffff;
+    border: 1px solid #d9b8ef;
+    color: #7b1fa2;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-reset-checklist:hover {
+    background-color: #c12de6;
+    border-color: #c12de6;
+    color: #ffffff;
+}
+
+.checklist-barra-fundo {
+    width: 100%;
+    height: 10px;
+    background-color: #e6d6f2;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.checklist-barra-preenchida {
+    height: 100%;
+    background: linear-gradient(90deg, #c12de6 0%, #16a34a 100%);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+.checklist-progresso-dica {
+    font-size: 0.8rem;
+    color: #666666;
+    margin: 0;
+}
+
+.checklist-item.concluido {
+    background-color: #f3fbf5;
+    border-color: #ccead4;
+    border-left-color: #16a34a;
+}
+
+.checklist-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #222222;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.checklist-label input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: #16a34a;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.checklist-item.concluido .checklist-label span {
+    text-decoration: line-through;
+    color: #2f6841;
+}
+
+.checklist-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.checklist-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #e1d0ec;
+    color: #8e16b5;
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.checklist-links a:hover {
+    background-color: #c12de6;
+    border-color: #c12de6;
+    color: #ffffff;
+}
+
+/* ==========================================================
+   BLOCO DESTAQUES DA VITRINE NA HOME (INDEX)
+   ========================================================== */
+
+.home-vitrine-destaques {
+    margin-top: 34px;
+    padding-top: 26px;
+    border-top: 2px solid #f0e8f5;
+    text-align: left;
+}
+
+.home-vitrine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.home-vitrine-card {
+    background-color: #ffffff;
+    border: 1px solid #e5d8ef;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-vitrine-card:hover {
+    transform: translateY(-3px);
+    border-color: #c12de6;
+    box-shadow: 0 8px 18px rgba(193, 45, 230, 0.14);
+}
+
+.home-vitrine-thumb {
+    position: relative;
+    height: 150px;
+    background-color: #ffffff;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.home-vitrine-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.home-vitrine-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: #2b1238;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 12px;
+}
+
+.home-vitrine-badge.novo {
+    background: linear-gradient(135deg, #c12de6 0%, #8e16b5 100%);
+}
+
+.home-vitrine-corpo {
+    padding: 12px 14px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.home-vitrine-cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #c12de6;
+}
+
+.home-vitrine-titulo {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #222222;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.home-vitrine-preco {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #2b1238;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.home-vitrine-cupom {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #b45309;
+    background-color: #fff8eb;
+    border: 1px dashed #f59e0b;
+    padding: 2px 6px;
+    border-radius: 5px;
+}
+
+@media (max-width: 600px) {
+    .top-header .logotipo img {
+        max-height: 40px;
+    }
+
+    .top-header .btn-social {
+        gap: 8px;
+    }
+
+    .top-header .btn-social .social-btn,
+    .top-header .btn-social .btn-busca-global {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 16px;
+        justify-content: center;
+    }
+
+    .top-header .btn-social .btn-busca-global span {
+        display: none;
+    }
+
+    .busca-modal-overlay {
+        padding-top: 24px;
+    }
+}

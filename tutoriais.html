@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -110,7 +110,7 @@
                     <!-- Abas de Filtros de Tutoriais -->
                     <div class="feed-tabs" role="tablist">
                         <button class="feed-tab-btn active" onclick="filtrarTutoriais('todos', this)">
-                            <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i> Todos os Guias (7)
+                            <i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i> Todos os Guias (8)
                         </button>
                         <button class="feed-tab-btn" onclick="filtrarTutoriais('seguranca-windows', this)">
                             <i class="bi bi-shield-check" aria-hidden="true"></i> Segurança &amp; Windows
@@ -121,6 +121,11 @@
                         <button class="feed-tab-btn" onclick="filtrarTutoriais('produtividade', this)">
                             <i class="bi bi-file-earmark-text-fill" aria-hidden="true"></i> Produtividade
                         </button>
+                    </div>
+
+                    <div class="vitrine-busca-box" style="margin-top: 14px; max-width: 100%;">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="search" id="busca-tutoriais" placeholder="Filtrar tutoriais (ex.: PC novo, Rufus, SteamOS, senha, PDF, legendas)..." aria-label="Filtrar tutoriais">
                     </div>
                 </div>
 
@@ -328,7 +333,7 @@
                             </div>
                             <div class="app-header-info">
                                 <div class="app-badges">
-                                    <span class="badge-cat">Sistema Gamer • Novo</span>
+                                    <span class="badge-cat">Sistema Gamer</span>
                                     <span class="badge-licenca">Intermediário • 6 min</span>
                                 </div>
                                 <h3>Como Baixar e Instalar o SteamOS no Seu Portátil ou PC Compatível</h3>
@@ -351,7 +356,40 @@
                         </div>
                     </article>
 
+                    <!-- 8. Programas Essenciais para PC Novo ou Formatado -->
+                    <article class="app-card" data-cat="seguranca-windows">
+                        <div class="app-ranking-num">#8</div>
+                        <div class="app-card-header">
+                            <div class="app-icon-box produtividade">
+                                <i class="bi bi-check2-square" aria-hidden="true"></i>
+                            </div>
+                            <div class="app-header-info">
+                                <div class="app-badges">
+                                    <span class="badge-cat">Guia Definitivo • Novo</span>
+                                    <span class="badge-licenca">Checklist Interativo • 5 min</span>
+                                </div>
+                                <h3>PC Novo ou Formatado: Os 10 Programas Gratuitos Essenciais (Guia 2026)</h3>
+                                <span class="app-versao">Checklist salvável com links oficiais seguros para Windows</span>
+                            </div>
+                        </div>
+                        <div class="app-card-body">
+                            <p class="app-review-texto">
+                                Acabou de ligar seu PC novo ou formatar o Windows? Siga a ordem recomendada pela Downtopia com <strong>Brave, 7-Zip, VLC, LibreOffice, Notion, Revo, GIMP, Audacity, OBS, Steam, Rufus e qBittorrent</strong> — e vá marcando cada etapa concluída.
+                            </p>
+                        </div>
+                        <div class="app-card-footer">
+                            <div class="app-site-oficial">
+                                <span>Curadoria:</span> <strong>Downtopia (Top 10)</strong>
+                            </div>
+                            <div class="app-botoes-acao">
+                                <a href="programas-apps.html" class="btn-app-review"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Ver Catálogo</a>
+                                <a href="tutorial-programas-pc-novo.html" class="btn-app-download">Abrir Checklist Interativo <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
+                <p id="tutoriais-sem-resultado" class="feed-vazio" style="display: none;">Nenhum guia encontrado para esse termo. Tente buscar por <strong>PC novo</strong>, <strong>Rufus</strong>, <strong>PDF</strong> ou limpe o campo.</p>
             </section>
 
             <aside class="conteiner-direito">
@@ -367,7 +405,7 @@
     <footer>
         <div class="interface">
             <div class="footer-conteudo">
-                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia (CNPJ: 59.946.833/0001-92) em parceria com Antigravity AI.</p>
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia em parceria com Antigravity AI.</p>
                 <div class="footer-links">
                     <a href="index.html">Início</a>
                     <a href="sobre.html">Sobre Nós</a>
@@ -379,20 +417,39 @@
     </footer>
 
     <script>
-        function filtrarTutoriais(categoria, botao) {
-            const botoes = document.querySelectorAll('.feed-tab-btn');
-            botoes.forEach(b => b.classList.remove('active'));
-            botao.classList.add('active');
+        let categoriaTutoriaisAtiva = 'todos';
 
+        function aplicarFiltrosTutoriais() {
+            const termo = (document.getElementById('busca-tutoriais')?.value || '').trim().toLowerCase();
             const cards = document.querySelectorAll('#grade-tutoriais .app-card');
+            let visiveis = 0;
+
             cards.forEach(card => {
-                if (categoria === 'todos' || card.getAttribute('data-cat') === categoria) {
+                const matchCat = categoriaTutoriaisAtiva === 'todos' || card.getAttribute('data-cat') === categoriaTutoriaisAtiva;
+                const matchTexto = !termo || card.textContent.toLowerCase().includes(termo);
+                if (matchCat && matchTexto) {
                     card.style.display = 'flex';
+                    visiveis++;
                 } else {
                     card.style.display = 'none';
                 }
             });
+
+            const avisoVazio = document.getElementById('tutoriais-sem-resultado');
+            if (avisoVazio) {
+                avisoVazio.style.display = visiveis === 0 ? 'block' : 'none';
+            }
         }
+
+        function filtrarTutoriais(categoria, botao) {
+            categoriaTutoriaisAtiva = categoria;
+            const botoes = document.querySelectorAll('.feed-tab-btn');
+            botoes.forEach(b => b.classList.remove('active'));
+            if (botao) botao.classList.add('active');
+            aplicarFiltrosTutoriais();
+        }
+
+        document.getElementById('busca-tutoriais')?.addEventListener('input', aplicarFiltrosTutoriais);
     </script>
 
 </body>

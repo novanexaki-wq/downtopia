@@ -1,7 +1,7 @@
 // Controle touch-friendly do menu dropdown CATEGORIAS (Desktop + Celulares)
+// + Busca Global Instantânea Downtopia (Ctrl+K ou botão no topo)
 document.addEventListener('DOMContentLoaded', () => {
     const dropItems = document.querySelectorAll('.botton-header .drop-hover');
-    if (!dropItems.length) return;
 
     function fecharTodos(exceto) {
         dropItems.forEach(item => {
@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
             trigger.setAttribute('aria-expanded', 'false');
         }
 
-        // Em toque ou clique no botão CATEGORIAS, mantém o menu aberto até escolher uma opção ou tocar fora
         trigger.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -38,20 +37,173 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Fecha ao tocar/clicar fora do menu
     document.addEventListener('click', (e) => {
         if (!e.target.closest('.botton-header .drop-hover')) {
             fecharTodos(null);
         }
     });
 
-    // Fecha ao pressionar ESC
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             fecharTodos(null);
+            fecharBuscaGlobal();
         }
     });
+
+    inicializarBuscaGlobal();
 });
+
+// ==========================================================
+// BUSCA GLOBAL INSTANTÂNEA DOWNTOPIA (TODAS AS PÁGINAS)
+// ==========================================================
+const CATALOGO_BUSCA_DOWNTOPIA = [
+    // Guias & Tutoriais
+    { titulo: 'PC Novo ou Formatado: Top 10 Programas Gratuitos (Checklist)', url: 'tutorial-programas-pc-novo.html', tipo: 'Guia Definitivo', icone: 'bi-check2-square', tags: 'pc novo formatado windows essenciais checklist instalar primeiro 2026 gratis' },
+    { titulo: 'Como Configurar o Rufus para Criar Pendrive USB Bootável', url: 'tutorial-rufus-usb.html', tipo: 'Tutorial', icone: 'bi-usb-drive-fill', tags: 'rufus pendrive usb bootavel iso img gpt uefi mbr bios formatar' },
+    { titulo: 'Como Baixar e Instalar o SteamOS no Portátil ou PC', url: 'tutorial-steamos-instalacao.html', tipo: 'Tutorial', icone: 'bi-steam', tags: 'steamos valve instalar steam deck legion go linux gamer reimage' },
+    { titulo: 'Como Compactar e Proteger Arquivos com Senha AES-256 no 7-Zip', url: 'tutorial-7zip-senha.html', tipo: 'Tutorial', icone: 'bi-file-earmark-zip-fill', tags: '7zip senha criptografia compactar zip rar proteger documentos' },
+    { titulo: 'Como Configurar o OBS Studio para Gravar a Tela Sem Travar', url: 'tutorial-obs-gravar-tela.html', tipo: 'Tutorial', icone: 'bi-broadcast-pin', tags: 'obs studio gravar tela gameplay video live mkv rnnoise' },
+    { titulo: 'Como Desinstalar Programas e Limpar Sobras no Revo Uninstaller', url: 'tutorial-revo-limpeza.html', tipo: 'Tutorial', icone: 'bi-trash3-fill', tags: 'revo uninstaller desinstalar limpar windows registro sobras' },
+    { titulo: 'Como Baixar e Sincronizar Legendas no VLC Media Player', url: 'tutorial-vlc-legendas.html', tipo: 'Tutorial', icone: 'bi-cone-striped', tags: 'vlc legendas filme serie sincronizar vlsub video' },
+    { titulo: 'Como Criar Documentos Compatíveis com Word e Exportar PDF no LibreOffice', url: 'tutorial-libreoffice-pdf.html', tipo: 'Tutorial', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice word docx pdf curriculo escritorio gratis' },
+
+    // Reviews de Programas, Sistemas & Jogos
+    { titulo: 'Review: qBittorrent (Cliente BitTorrent Open Source Sem Anúncios)', url: 'review-qbittorrent.html', tipo: 'Review • Novo', icone: 'bi-cloud-arrow-down-fill', tags: 'qbittorrent torrent download iso linux ubuntu livre open source' },
+    { titulo: 'Review: SteamOS (O Sistema Operacional Gamer da Valve)', url: 'review-steamos.html', tipo: 'Gameteca', icone: 'bi-steam', tags: 'steamos valve steam deck proton jogos linux sistema operacional' },
+    { titulo: 'Review: Rufus (Criador de Pendrive USB Bootável)', url: 'review-rufus.html', tipo: 'Review', icone: 'bi-usb-drive-fill', tags: 'rufus pendrive usb bootavel iso windows linux portatil' },
+    { titulo: 'Review: Audacity (Editor de Áudio — Download Limpo GitHub)', url: 'review-audacity.html', tipo: 'Review', icone: 'bi-soundwave', tags: 'audacity audio voz podcast ruido microfone editor msi github' },
+    { titulo: 'Review: VALORANT (FPS Tático Gratuito e Requisitos para PC)', url: 'review-valorant.html', tipo: 'Gameteca', icone: 'bi-crosshair', tags: 'valorant riot games fps tiro gratis requisitos pc 144 fps' },
+    { titulo: 'Review: Linux Mint (Sistema Gratuito Fácil e Rápido)', url: 'review-linux-mint.html', tipo: 'Review', icone: 'bi-ubuntu', tags: 'linux mint sistema operacional cinnamon xfce dual boot pc antigo' },
+    { titulo: 'Review: Last War: Survival Game (PC & Mobile)', url: 'review-last-war.html', tipo: 'Gameteca', icone: 'bi-fire', tags: 'last war survival jogo pc celular estrategia zumbi' },
+    { titulo: 'Review: Heyming OS (Mais de 50 Jogos Retrô no Navegador)', url: 'review-heyming-os.html', tipo: 'Gameteca', icone: 'bi-controller', tags: 'heyming os jogos retro navegador doom nes pacman gratis' },
+    { titulo: 'Review: 7-Zip (Descompactador Leve e Open Source)', url: 'review-7zip.html', tipo: 'Review', icone: 'bi-file-earmark-zip-fill', tags: '7-zip 7zip rar zip iso descompactar utilitario' },
+    { titulo: 'Review: VLC Media Player (Player Universal de Vídeos)', url: 'review-vlc.html', tipo: 'Review', icone: 'bi-cone-striped', tags: 'vlc player video mp4 mkv 4k codecs audio' },
+    { titulo: 'Review: Brave Browser (Navegador Rápido e Privado)', url: 'review-brave.html', tipo: 'Review', icone: 'bi-shield-shaded', tags: 'brave navegador browser bloqueador anuncios privacidade chrome' },
+    { titulo: 'Review: Steam (Maior Plataforma de Jogos para PC)', url: 'review-steam.html', tipo: 'Review', icone: 'bi-steam', tags: 'steam jogos pc loja valve free to play nuvem' },
+    { titulo: 'Review: Discord (Voz, Vídeo e Chat para Comunidades)', url: 'review-discord.html', tipo: 'Review', icone: 'bi-discord', tags: 'discord chat voz chamada gamer comunidade servidor' },
+    { titulo: 'Review: OBS Studio (Gravação de Tela e Transmissões)', url: 'review-obs-studio.html', tipo: 'Review', icone: 'bi-broadcast-pin', tags: 'obs studio stream live twitch youtube gravar tela' },
+    { titulo: 'Review: Revo Uninstaller Free (Desinstalação Completa)', url: 'review-revo-uninstaller.html', tipo: 'Review', icone: 'bi-trash3-fill', tags: 'revo uninstaller desinstalar limpeza windows manutencao' },
+    { titulo: 'Review: GIMP (Editor de Imagens Gratuito Alternativa ao Photoshop)', url: 'review-gimp.html', tipo: 'Review', icone: 'bi-palette-fill', tags: 'gimp editor fotos imagens photoshop gratis design psd' },
+    { titulo: 'Review: Notion (Anotações, Tarefas e Produtividade)', url: 'review-notion.html', tipo: 'Review', icone: 'bi-journal-bookmark-fill', tags: 'notion anotacoes notas estudos kanban produtividade organizacao' },
+    { titulo: 'Review: LibreOffice (Suíte Office Gratuita Offline)', url: 'review-libreoffice.html', tipo: 'Review', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice office word excel powerpoint planilhas textos gratis' },
+
+    // Seções do Portal
+    { titulo: 'Catálogo: Programas & Apps Essenciais (14 Softwares)', url: 'programas-apps.html', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
+    { titulo: 'Gameteca Downtopia (Reviews Gamer & Notícias)', url: 'gameteca.html', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games noticias reviews ign' },
+    { titulo: 'Tutoriais & Guias Práticos (8 Guias Ilustrados)', url: 'tutoriais.html', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas' },
+    { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: 'vitrine.html', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }
+];
+
+function normalizarTextoBusca(str) {
+    return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+}
+
+function fecharBuscaGlobal() {
+    const overlay = document.getElementById('downtopia-busca-overlay');
+    if (overlay) {
+        overlay.classList.remove('aberto');
+        overlay.setAttribute('aria-hidden', 'true');
+    }
+}
+
+function abrirBuscaGlobal() {
+    const overlay = document.getElementById('downtopia-busca-overlay');
+    const input = document.getElementById('downtopia-busca-input');
+    if (!overlay) return;
+    overlay.classList.add('aberto');
+    overlay.setAttribute('aria-hidden', 'false');
+    if (input) {
+        input.focus();
+        input.select();
+    }
+    renderizarResultadosBusca(input ? input.value : '');
+}
+
+function renderizarResultadosBusca(termo) {
+    const lista = document.getElementById('downtopia-busca-resultados');
+    if (!lista) return;
+
+    const q = normalizarTextoBusca(termo).trim();
+    const filtrados = q
+        ? CATALOGO_BUSCA_DOWNTOPIA.filter(item =>
+            normalizarTextoBusca(`${item.titulo} ${item.tipo} ${item.tags}`).includes(q)
+          )
+        : CATALOGO_BUSCA_DOWNTOPIA.slice(0, 6);
+
+    if (!filtrados.length) {
+        lista.innerHTML = `<div class="busca-vazia">Nenhum resultado para "<strong>${termo.replace(/</g, '&lt;')}</strong>". Tente buscar por <em>PC novo</em>, <em>Rufus</em>, <em>SteamOS</em>, <em>PDF</em> ou <em>Vitrine</em>.</div>`;
+        return;
+    }
+
+    lista.innerHTML = filtrados.slice(0, 10).map(item => `
+        <a href="${item.url}" class="busca-resultado-item">
+            <span class="busca-res-icone"><i class="bi ${item.icone}" aria-hidden="true"></i></span>
+            <span class="busca-res-texto">
+                <span class="busca-res-tipo">${item.tipo}</span>
+                <strong>${item.titulo}</strong>
+            </span>
+            <i class="bi bi-arrow-right busca-res-seta" aria-hidden="true"></i>
+        </a>
+    `).join('');
+}
+
+function inicializarBuscaGlobal() {
+    const btnSocial = document.querySelector('.top-header .btn-social');
+    if (btnSocial && !document.getElementById('btn-abrir-busca-global')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'btn-abrir-busca-global';
+        btn.className = 'btn-busca-global';
+        btn.setAttribute('aria-label', 'Buscar no Downtopia');
+        btn.title = 'Buscar no site (Ctrl+K)';
+        btn.innerHTML = '<i class="bi bi-search" aria-hidden="true"></i><span>Buscar</span>';
+        btn.addEventListener('click', abrirBuscaGlobal);
+        btnSocial.insertBefore(btn, btnSocial.firstChild);
+    }
+
+    if (!document.getElementById('downtopia-busca-overlay')) {
+        const overlay = document.createElement('div');
+        overlay.id = 'downtopia-busca-overlay';
+        overlay.className = 'busca-modal-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', 'Busca rápida Downtopia');
+        overlay.innerHTML = `
+            <div class="busca-modal-caixa">
+                <div class="busca-modal-topo">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input type="search" id="downtopia-busca-input" placeholder="Buscar reviews, tutoriais, jogos ou ofertas..." autocomplete="off">
+                    <button type="button" class="busca-modal-fechar" id="downtopia-busca-fechar" aria-label="Fechar busca">
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="busca-modal-dica">Destaques e resultados instantâneos — pressione <strong>ESC</strong> para fechar</div>
+                <div class="busca-modal-resultados" id="downtopia-busca-resultados"></div>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) fecharBuscaGlobal();
+        });
+        document.getElementById('downtopia-busca-fechar')?.addEventListener('click', fecharBuscaGlobal);
+        document.getElementById('downtopia-busca-input')?.addEventListener('input', (e) => {
+            renderizarResultadosBusca(e.target.value);
+        });
+    }
+
+    // Atalho Ctrl+K ou Cmd+K para abrir a busca rápida
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            abrirBuscaGlobal();
+        }
+    });
+}
 
 // Funções de compartilhamento rápido (WhatsApp, X e Copiar Link)
 window.compartilharWhatsApp = function () {

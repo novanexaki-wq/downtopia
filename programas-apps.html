@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
@@ -106,21 +106,26 @@
 
                     <!-- Abas de Filtros de Softwares -->
                     <div class="feed-tabs" role="tablist">
-                        <button class="feed-tab-btn active" onclick="filtrarApps('todos', this)">
-                            <i class="bi bi-grid-3x3-gap-fill"></i> Todos (13)
+                        <button class="feed-tab-btn active" data-cat="todos" onclick="filtrarApps('todos', this)">
+                            <i class="bi bi-grid-3x3-gap-fill"></i> Todos (14)
                         </button>
-                        <button class="feed-tab-btn" onclick="filtrarApps('utilitarios', this)">
-                            <i class="bi bi-tools"></i> Utilitários & Sistema
+                        <button class="feed-tab-btn" data-cat="utilitarios" onclick="filtrarApps('utilitarios', this)">
+                            <i class="bi bi-tools"></i> Utilitários &amp; Sistema
                         </button>
-                        <button class="feed-tab-btn" onclick="filtrarApps('multimidia', this)">
-                            <i class="bi bi-play-circle-fill"></i> Multimídia & Design
+                        <button class="feed-tab-btn" data-cat="multimidia" onclick="filtrarApps('multimidia', this)">
+                            <i class="bi bi-play-circle-fill"></i> Multimídia &amp; Design
                         </button>
-                        <button class="feed-tab-btn" onclick="filtrarApps('jogos-comunicacao', this)">
-                            <i class="bi bi-controller"></i> Gamers & Comunicação
+                        <button class="feed-tab-btn" data-cat="jogos-comunicacao" onclick="filtrarApps('jogos-comunicacao', this)">
+                            <i class="bi bi-controller"></i> Gamers &amp; Comunicação
                         </button>
-                        <button class="feed-tab-btn" onclick="filtrarApps('produtividade', this)">
+                        <button class="feed-tab-btn" data-cat="produtividade" onclick="filtrarApps('produtividade', this)">
                             <i class="bi bi-kanban"></i> Produtividade
                         </button>
+                    </div>
+
+                    <div class="vitrine-busca-box" style="margin-top: 14px; max-width: 100%;">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="search" id="busca-apps" placeholder="Filtrar programas por nome ou função (ex.: PDF, áudio, boot, Linux, torrent)..." aria-label="Filtrar programas">
                     </div>
                 </div>
 
@@ -562,7 +567,7 @@
                             </div>
                             <div class="app-header-info">
                                 <div class="app-badges">
-                                    <span class="badge-cat">Utilitário • Novo</span>
+                                    <span class="badge-cat">Utilitário</span>
                                     <span class="badge-licenca">Open Source</span>
                                 </div>
                                 <h3>Rufus</h3>
@@ -588,7 +593,43 @@
                         </div>
                     </article>
 
+                    <!-- 14. qBittorrent -->
+                    <article class="app-card" data-cat="utilitarios">
+                        <div class="app-ranking-num">#14</div>
+                        <div class="app-card-header">
+                            <div class="app-icon-box utilitario">
+                                <i class="bi bi-cloud-arrow-down-fill" aria-hidden="true"></i>
+                            </div>
+                            <div class="app-header-info">
+                                <div class="app-badges">
+                                    <span class="badge-cat">Utilitário • Novo</span>
+                                    <span class="badge-licenca">Open Source</span>
+                                </div>
+                                <h3>qBittorrent</h3>
+                                <span class="app-versao">Cliente BitTorrent leve, aberto e 100% livre de anúncios</span>
+                            </div>
+                        </div>
+                        <div class="app-card-body">
+                            <p class="app-review-texto">
+                                O gerenciador preferido para baixar imagens oficiais de distribuições Linux (como Ubuntu e Linux Mint), pacotes do LibreOffice e arquivos livres de grande porte com verificação automática de integridade.
+                            </p>
+                            <ul class="app-destaques">
+                                <li><i class="bi bi-check2-circle"></i> Código aberto (GPLv2+), sem banners publicitários ou extras</li>
+                                <li><i class="bi bi-check2-circle"></i> Controle fino de banda, categorias automáticas e leitor RSS</li>
+                            </ul>
+                        </div>
+                        <div class="app-card-footer">
+                            <div class="app-site-oficial">
+                                <span>Site:</span> <strong>qbittorrent.org</strong>
+                            </div>
+                            <div class="app-botoes-acao"><a href="review-qbittorrent.html" class="btn-app-review"><i class="bi bi-file-text"></i> Ler Review</a><a href="https://www.qbittorrent.org/download" target="_blank" rel="noopener noreferrer" class="btn-app-download">
+                                Download Oficial <i class="bi bi-box-arrow-up-right"></i>
+                            </a></div>
+                        </div>
+                    </article>
+
                 </div>
+                <p id="apps-sem-resultado" class="feed-vazio" style="display: none;">Nenhum programa encontrado com esse termo. Tente buscar por <strong>PDF</strong>, <strong>vídeo</strong>, <strong>boot</strong> ou limpe a busca.</p>
             </section>
 
             <aside class="conteiner-direito">
@@ -604,7 +645,7 @@
     <footer>
         <div class="interface">
             <div class="footer-conteudo">
-                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia (CNPJ: 59.946.833/0001-92) em parceria com Antigravity AI.</p>
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia em parceria com Antigravity AI.</p>
                 <div class="footer-links">
                     <a href="index.html">Início</a>
                     <a href="sobre.html">Sobre Nós</a>
@@ -616,20 +657,39 @@
     </footer>
 
     <script>
-        function filtrarApps(categoria, botao) {
-            const botoes = document.querySelectorAll('.feed-tab-btn');
-            botoes.forEach(b => b.classList.remove('active'));
-            botao.classList.add('active');
+        let categoriaAppsAtiva = 'todos';
 
-            const cards = document.querySelectorAll('.app-card');
+        function aplicarFiltrosApps() {
+            const termo = (document.getElementById('busca-apps')?.value || '').trim().toLowerCase();
+            const cards = document.querySelectorAll('#grade-softwares .app-card');
+            let visiveis = 0;
+
             cards.forEach(card => {
-                if (categoria === 'todos' || card.getAttribute('data-cat') === categoria) {
+                const matchCat = categoriaAppsAtiva === 'todos' || card.getAttribute('data-cat') === categoriaAppsAtiva;
+                const matchTexto = !termo || card.textContent.toLowerCase().includes(termo);
+                if (matchCat && matchTexto) {
                     card.style.display = 'flex';
+                    visiveis++;
                 } else {
                     card.style.display = 'none';
                 }
             });
+
+            const avisoVazio = document.getElementById('apps-sem-resultado');
+            if (avisoVazio) {
+                avisoVazio.style.display = visiveis === 0 ? 'block' : 'none';
+            }
         }
+
+        function filtrarApps(categoria, botao) {
+            categoriaAppsAtiva = categoria;
+            const botoes = document.querySelectorAll('.feed-tab-btn');
+            botoes.forEach(b => b.classList.remove('active'));
+            if (botao) botao.classList.add('active');
+            aplicarFiltrosApps();
+        }
+
+        document.getElementById('busca-apps')?.addEventListener('input', aplicarFiltrosApps);
     </script>
 
 </body>
