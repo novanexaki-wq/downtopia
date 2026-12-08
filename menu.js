@@ -68,7 +68,9 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Como Criar Documentos Compatíveis com Word e Exportar PDF no LibreOffice', url: '/tutorial-libreoffice-pdf', tipo: 'Tutorial', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice word docx pdf curriculo escritorio gratis' },
 
     // Reviews de Programas, Sistemas & Jogos
-    { titulo: 'Review: qBittorrent (Cliente BitTorrent Open Source Sem Anúncios)', url: '/review-qbittorrent', tipo: 'Review • Novo', icone: 'bi-cloud-arrow-down-fill', tags: 'qbittorrent torrent download iso linux ubuntu livre open source' },
+    { titulo: 'Review: Fortnite (Battle Royale, Construção Zero, LEGO & Requisitos PC)', url: '/review-fortnite', tipo: 'Gameteca • Novo', icone: 'bi-trophy-fill', tags: 'fortnite epic games battle royale construcao zero lego crossplay requisitos pc gratis jogo' },
+    { titulo: 'Review: Free Download Manager (Acelerador e Gerenciador Gratuito)', url: '/review-free-download-manager', tipo: 'Review • Novo', icone: 'bi-download', tags: 'free download manager fdm gerenciador acelerador downloads pausa retomar torrent http gratis' },
+    { titulo: 'Review: qBittorrent (Cliente BitTorrent Open Source Sem Anúncios)', url: '/review-qbittorrent', tipo: 'Review', icone: 'bi-cloud-arrow-down-fill', tags: 'qbittorrent torrent download iso linux ubuntu livre open source' },
     { titulo: 'Review: SteamOS (O Sistema Operacional Gamer da Valve)', url: '/review-steamos', tipo: 'Gameteca', icone: 'bi-steam', tags: 'steamos valve steam deck proton jogos linux sistema operacional' },
     { titulo: 'Review: Rufus (Criador de Pendrive USB Bootável)', url: '/review-rufus', tipo: 'Review', icone: 'bi-usb-drive-fill', tags: 'rufus pendrive usb bootavel iso windows linux portatil' },
     { titulo: 'Review: Audacity (Editor de Áudio — Download Limpo GitHub)', url: '/review-audacity', tipo: 'Review', icone: 'bi-soundwave', tags: 'audacity audio voz podcast ruido microfone editor msi github' },
@@ -88,7 +90,7 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Review: LibreOffice (Suíte Office Gratuita Offline)', url: '/review-libreoffice', tipo: 'Review', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice office word excel powerpoint planilhas textos gratis' },
 
     // Seções do Portal
-    { titulo: 'Catálogo: Programas & Apps Essenciais (14 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
+    { titulo: 'Catálogo: Programas & Apps Essenciais (15 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
     { titulo: 'Gameteca Downtopia (Reviews Gamer & Notícias)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games noticias reviews ign' },
     { titulo: 'Tutoriais & Guias Práticos (8 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas' },
     { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: '/vitrine', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }
