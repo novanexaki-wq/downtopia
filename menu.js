@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================================
 const CATALOGO_BUSCA_DOWNTOPIA = [
     // Guias & Tutoriais
+    { titulo: 'Como Instalar o Windows 11 ou 10 pelo Pendrive Passo a Passo', url: '/tutorial-instalar-windows-pendrive', tipo: 'Tutorial • Novo', icone: 'bi-windows', tags: 'instalar windows 11 10 pendrive formatar iso microsoft ventoy rufus bios uefi boot' },
     { titulo: 'PC Novo ou Formatado: Top 10 Programas Gratuitos (Checklist)', url: '/tutorial-programas-pc-novo', tipo: 'Guia Definitivo', icone: 'bi-check2-square', tags: 'pc novo formatado windows essenciais checklist instalar primeiro 2026 gratis' },
     { titulo: 'Como Configurar o Rufus para Criar Pendrive USB Bootável', url: '/tutorial-rufus-usb', tipo: 'Tutorial', icone: 'bi-usb-drive-fill', tags: 'rufus pendrive usb bootavel iso img gpt uefi mbr bios formatar' },
     { titulo: 'Como Baixar e Instalar o SteamOS no Portátil ou PC', url: '/tutorial-steamos-instalacao', tipo: 'Tutorial', icone: 'bi-steam', tags: 'steamos valve instalar steam deck legion go linux gamer reimage' },
@@ -68,8 +69,11 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Como Criar Documentos Compatíveis com Word e Exportar PDF no LibreOffice', url: '/tutorial-libreoffice-pdf', tipo: 'Tutorial', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice word docx pdf curriculo escritorio gratis' },
 
     // Reviews de Programas, Sistemas & Jogos
-    { titulo: 'Review: Fortnite (Battle Royale, Construção Zero, LEGO & Requisitos PC)', url: '/review-fortnite', tipo: 'Gameteca • Novo', icone: 'bi-trophy-fill', tags: 'fortnite epic games battle royale construcao zero lego crossplay requisitos pc gratis jogo' },
-    { titulo: 'Review: Free Download Manager (Acelerador e Gerenciador Gratuito)', url: '/review-free-download-manager', tipo: 'Review • Novo', icone: 'bi-download', tags: 'free download manager fdm gerenciador acelerador downloads pausa retomar torrent http gratis' },
+    { titulo: 'Review: Counter-Strike 2 (CS2) — História, Source 2 e Requisitos PC', url: '/review-counter-strike-2', tipo: 'Gameteca • Novo', icone: 'bi-crosshair', tags: 'counter strike cs2 cs 1.6 csgo valve steam fps tatico historia half life requisitos pc gratis' },
+    { titulo: 'Review Clássico: Half-Life (1998) — O Berço do Counter-Strike', url: '/review-half-life', tipo: 'Gameteca • Novo', icone: 'bi-award-fill', tags: 'half life 1998 gordon freeman black mesa valve goldsrc counter strike classico 25 anos steam' },
+    { titulo: 'Review: Ventoy (Pendrive USB Multiboot Open Source)', url: '/review-ventoy', tipo: 'Review • Novo', icone: 'bi-layers-fill', tags: 'ventoy pendrive multiboot usb iso windows 11 linux rufus formatar open source' },
+    { titulo: 'Review: Fortnite (Battle Royale, Construção Zero, LEGO & Requisitos PC)', url: '/review-fortnite', tipo: 'Gameteca', icone: 'bi-trophy-fill', tags: 'fortnite epic games battle royale construcao zero lego crossplay requisitos pc gratis jogo' },
+    { titulo: 'Review: Free Download Manager (Acelerador e Gerenciador Gratuito)', url: '/review-free-download-manager', tipo: 'Review', icone: 'bi-download', tags: 'free download manager fdm gerenciador acelerador downloads pausa retomar torrent http gratis' },
     { titulo: 'Review: qBittorrent (Cliente BitTorrent Open Source Sem Anúncios)', url: '/review-qbittorrent', tipo: 'Review', icone: 'bi-cloud-arrow-down-fill', tags: 'qbittorrent torrent download iso linux ubuntu livre open source' },
     { titulo: 'Review: SteamOS (O Sistema Operacional Gamer da Valve)', url: '/review-steamos', tipo: 'Gameteca', icone: 'bi-steam', tags: 'steamos valve steam deck proton jogos linux sistema operacional' },
     { titulo: 'Review: Rufus (Criador de Pendrive USB Bootável)', url: '/review-rufus', tipo: 'Review', icone: 'bi-usb-drive-fill', tags: 'rufus pendrive usb bootavel iso windows linux portatil' },
@@ -90,9 +94,9 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Review: LibreOffice (Suíte Office Gratuita Offline)', url: '/review-libreoffice', tipo: 'Review', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice office word excel powerpoint planilhas textos gratis' },
 
     // Seções do Portal
-    { titulo: 'Catálogo: Programas & Apps Essenciais (15 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
+    { titulo: 'Catálogo: Programas & Apps Essenciais (16 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
     { titulo: 'Gameteca Downtopia (Reviews Gamer & Notícias)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games noticias reviews ign' },
-    { titulo: 'Tutoriais & Guias Práticos (8 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas' },
+    { titulo: 'Tutoriais & Guias Práticos (9 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas' },
     { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: '/vitrine', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }
 ];
 
