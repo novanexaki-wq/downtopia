@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprenda como saber se seu PC suporta o Windows 11 usando o app oficial Verificação de Integridade do PC (PC Health Check), como checar TPM 2.0 (Intel PTT / AMD fTPM) e Secure Boot na BIOS.">
+    <meta property="og:title" content="Como Saber se Meu PC Suporta o Windows 11 (TPM 2.0 e Secure Boot) | Downtopia">
+    <meta property="og:description" content="Descubra em 2 minutos se o seu computador é compatível com o Windows 11, como ativar TPM 2.0 e Secure Boot na BIOS e o que fazer em PCs mais antigos.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.downtopia.com.br/tutorial-pc-suporta-windows-11">
+    <meta property="og:image" content="https://www.downtopia.com.br/Screens/Verificacao-Win11.png">
+    <link rel="canonical" href="https://www.downtopia.com.br/tutorial-pc-suporta-windows-11">
+    <link rel="icon" type="image/png" href="Imagens/logotipo.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <title>Como Saber se Meu PC Suporta o Windows 11 - Tutoriais Downtopia</title>
+    <meta name="google-adsense-account" content="ca-pub-4463917848367701">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4463917848367701"
+         crossorigin="anonymous"></script>
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <script defer src="menu.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "HowTo",
+          "name": "Como Saber se Meu PC Suporta o Windows 11 (TPM 2.0, Secure Boot e Verificação Oficial)",
+          "description": "Passo a passo ilustrado para verificar compatibilidade com o Windows 11 pelo app oficial Verificação de Integridade do PC da Microsoft, ativar TPM 2.0 e Secure Boot na BIOS/UEFI ou escolher uma alternativa leve.",
+          "image": "https://www.downtopia.com.br/Screens/Verificacao-Win11.png",
+          "inLanguage": "pt-BR",
+          "step": [
+            { "@type": "HowToStep", "name": "1. Baixe e abra o app oficial Verificação de Integridade do PC", "text": "Faça o download do PC Health Check no site oficial da Microsoft (microsoft.com/pt-br/windows/windows-11) e clique em Verificar agora." },
+            { "@type": "HowToStep", "name": "2. Analise os detalhes do resultado (CPU, TPM 2.0 e Secure Boot)", "text": "Clique em Ver todos os resultados para identificar exatamente qual requisito passou ou está desativado." },
+            { "@type": "HowToStep", "name": "3. Confirme o status do TPM 2.0 e UEFI direto no Windows", "text": "Pressione Win+R, digite tpm.msc para verificar a versão da especificação (2.0) e msinfo32 para checar Modo da BIOS (UEFI) e Estado da Inicialização Segura." },
+            { "@type": "HowToStep", "name": "4. Ative o TPM 2.0 (Intel PTT / AMD fTPM) e Secure Boot na BIOS se estiverem desligados", "text": "Reinicie o computador, entre na BIOS/UEFI (DEL ou F2), habilite Intel Platform Trust Technology (PTT) ou AMD CPU fTPM e ative o Secure Boot em modo UEFI." },
+            { "@type": "HowToStep", "name": "5. Se compatível, crie o pendrive oficial — ou considere o Linux Mint para PCs antigos", "text": "Com tudo aprovado, use o Media Creation Tool para instalar o Windows 11; se o hardware for muito antigo, teste o Linux Mint gratuitamente." }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.downtopia.com.br/" },
+            { "@type": "ListItem", "position": 2, "name": "Tutoriais", "item": "https://www.downtopia.com.br/tutoriais" },
+            { "@type": "ListItem", "position": 3, "name": "PC Suporta Windows 11?", "item": "https://www.downtopia.com.br/tutorial-pc-suporta-windows-11" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Ativar o TPM 2.0 ou o Secure Boot na BIOS apaga meus arquivos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. Habilitar Intel PTT ou AMD fTPM na BIOS não formata o disco nem apaga seus documentos. Apenas certifique-se de que seu Windows atual já está instalado em modo UEFI/GPT antes de desligar o CSM."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quais processadores são oficialmente compatíveis com o Windows 11?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Em regra geral, processadores Intel Core de 8ª geração ou mais recentes e AMD Ryzen série 2000 ou superiores (além de 4 GB de RAM, 64 GB de armazenamento, UEFI com Secure Boot e TPM 2.0)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O que fazer se meu notebook antigo não suportar oficialmente o Windows 11?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Uma excelente saída gratuita, segura e rápida para dar vida nova a computadores mais antigos é instalar ou testar em Live USB o Linux Mint, que já vem com navegador, LibreOffice e loja de aplicativos."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <section class="top-header">
+            <div class="interface">
+                <div class="logotipo">
+                    <a href="/">
+                        <img src="Imagens/logotipo.png" alt="Logotipo Downtopia" width="165" height="55">
+                    </a>                    
+                </div> 
+               
+                <div class="btn-social">
+                    <a href="mailto:novanexaki@gmail.com" aria-label="Enviar E-mail" class="social-btn" title="Fale por E-mail"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+                    <a href="/contato" aria-label="Página de Contato" class="social-btn" title="Contato"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i></a>
+                    <a href="/anuncie" aria-label="Anuncie no Downtopia" class="social-btn" title="Anuncie"><i class="bi bi-megaphone-fill" aria-hidden="true"></i></a>
+                </div> 
+            </div>                 
+        </section>
+
+        <section class="botton-header">
+            <div class="interface">
+                <nav aria-label="Navegação principal">
+                    <ul>
+                        <li><a href="/">HOME</a></li>
+                        <li><a href="/sobre">SOBRE</a></li>
+                        <li class="drop-hover"><a href="/programas-apps" aria-expanded="false">CATEGORIAS<i class="bi bi-caret-down-fill" aria-hidden="true"></i></a>
+                            <div class="drop">
+                                <a href="/programas-apps">PROGRAMAS-APPS</a>
+                                <a href="/gameteca">GAMETECA</a>
+                                <a href="/tutoriais">TUTORIAIS</a>
+                                <a href="/vitrine">VITRINE</a>
+                            </div>
+                        </li>
+                        <li><a href="/anuncie">ANUNCIE</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    </header>
+
+    <main class="interface">
+        <div class="banner-topo-container">
+            <a href="/programas-apps" class="banner-topo-link" aria-label="Downtopia - Tecnologia, Downloads, Informação e Novidades">
+                <img src="Imagens/Banner-horizontal.png" alt="Banner Downtopia - Tecnologia, Downloads, Informação e Novidades" width="728" height="90" decoding="async">
+            </a>
+        </div>
+
+        <div class="conteiner-principal">
+            <aside class="conteiner-esquerdo">
+                <div class="sidebar-widget">
+                    <h3><i class="bi bi-star-fill" aria-hidden="true"></i> Destaques</h3>
+                    <ul class="sidebar-links">
+                        <li><a href="/review-media-creation-tool">Media Creation Tool</a></li>
+                        <li><a href="/tutorial-instalar-windows-pendrive">Instalar Windows via USB</a></li>
+                        <li><a href="/review-ventoy">Review: Ventoy</a></li>
+                        <li><a href="/review-rufus">Review: Rufus</a></li>
+                        <li><a href="/review-linux-mint">Review: Linux Mint</a></li>
+                        <li><a href="/tutoriais">Todos os Tutoriais</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <article class="conteiner-central review-artigo">
+                <nav class="breadcrumb" aria-label="Navegação estrutural">
+                    <a href="/">Início</a> &gt; 
+                    <a href="/tutoriais">Tutoriais</a> &gt; 
+                    <span>Meu PC Suporta Windows 11?</span>
+                </nav>
+
+                <header class="review-header">
+                    <div class="review-tags">
+                        <span class="feed-categoria">Windows 11 &amp; Hardware</span>
+                        <span class="review-badge-dev"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i> Nível: Iniciante</span>
+                        <span class="review-data"><i class="bi bi-clock" aria-hidden="true"></i> Leitura: 5 min</span>
+                    </div>
+
+                    <h1>Como Saber se Meu PC Suporta o Windows 11 (TPM 2.0, Secure Boot e Verificação Oficial)</h1>
+                    <p class="review-subtitulo">Descubra em poucos minutos se o seu desktop ou notebook atende aos requisitos oficiais da Microsoft, como habilitar recursos que vêm desligados de fábrica na BIOS e qual alternativa usar em PCs antigos.</p>
+                </header>
+
+                <div class="review-destaque-box">
+                    <div class="review-destaque-info">
+                        <h3><i class="bi bi-cpu-fill" aria-hidden="true"></i> Requisitos Oficiais Resumidos do Windows 11</h3>
+                        <ul>
+                            <li><strong>Processador (CPU):</strong> 64-bit compatível (em geral Intel Core 8ª geração+ ou AMD Ryzen 2000+)</li>
+                            <li><strong>Memória RAM &amp; Disco:</strong> Mínimo de <strong>4 GB de RAM</strong> (recomendado 8+ GB) e <strong>64 GB</strong> de armazenamento</li>
+                            <li><strong>Firmware &amp; Segurança:</strong> Placa-mãe com <strong>UEFI</strong>, <strong>Secure Boot</strong> (Inicialização Segura) e módulo <strong>TPM 2.0</strong></li>
+                            <li><strong>Ferramenta Oficial:</strong> <a href="https://www.microsoft.com/pt-br/windows/windows-11" target="_blank" rel="noopener noreferrer">Baixar Verificação de Integridade do PC (Microsoft) <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="review-conteudo">
+                    <h2>Tela do Aplicativo Oficial da Microsoft</h2>
+                    <div class="review-galeria-screens">
+                        <figure class="screen-item">
+                            <img src="Screens/Verificacao-Win11.png" alt="Tela em português do aplicativo oficial Verificação de Integridade do PC exibindo o botão Verificar agora para testar compatibilidade com o Windows 11" loading="lazy" decoding="async" style="max-width: 560px; margin: 0 auto;">
+                            <figcaption><i class="bi bi-shield-check" aria-hidden="true"></i> <span>Aplicativo oficial <strong>Verificação de Integridade do PC (PC Health Check)</strong> em português: basta clicar no botão azul <em>Verificar agora</em> para obter o diagnóstico detalhado</span></figcaption>
+                        </figure>
+                    </div>
+
+                    <h2>Passo a Passo para Testar e Liberar Seu Computador</h2>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>1. Execute a Verificação de Integridade do PC (PC Health Check)</h3>
+                            <p>Acesse a página oficial do Windows 11 na Microsoft (<em>microsoft.com/pt-br/windows/windows-11</em>), role até <strong>Verificar compatibilidade</strong> e baixe o aplicativo <em>Verificação de integridade do PC</em>. Abra o programa e clique no botão azul <strong>Verificar agora</strong> (como na imagem acima).</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>2. Leia o relatório completo ("Ver todos os resultados")</h3>
+                            <p>Mesmo se aparecer um aviso dizendo que o PC ainda não atende aos requisitos, clique em <strong>Ver todos os resultados</strong>. Em muitos computadores fabricados a partir de 2018, o processador já é totalmente compatível, mas o <strong>TPM 2.0</strong> ou a <strong>Inicialização Segura (Secure Boot)</strong> apenas vieram desativados na placa-mãe.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>3. Confira rapidamente pelo próprio Windows (opcional)</h3>
+                            <p>Pressione <code>Win + R</code> no teclado, digite <code>tpm.msc</code> e aperte Enter para conferir se o Windows já enxerga o módulo com <em>Versão de especificação: 2.0</em>. Em seguida, pressione <code>Win + R</code> novamente, digite <code>msinfo32</code> e confira as linhas <strong>Modo da BIOS</strong> (precisa estar em <em>UEFI</em>) e <strong>Estado da Inicialização Segura</strong> (<em>Ativado</em>).</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>4. Ative TPM 2.0 (Intel PTT / AMD fTPM) e Secure Boot na BIOS/UEFI</h3>
+                            <p>Se a CPU for compatível mas o TPM 2.0 ou o Secure Boot estiverem desativados, reinicie o PC e entre na BIOS/UEFI (geralmente pressionando <code>DEL</code> ou <code>F2</code> logo ao ligar). Procure na aba <em>Security</em> ou <em>Advanced</em> por:<br>
+                            • Em processadores <strong>Intel</strong>: ative <strong>Intel Platform Trust Technology (PTT)</strong>.<br>
+                            • Em processadores <strong>AMD Ryzen</strong>: ative <strong>AMD CPU fTPM</strong>.<br>
+                            • Na aba <em>Boot</em>: habilite <strong>UEFI Mode</strong> e <strong>Secure Boot</strong>, salve (<code>F10</code>) e teste novamente no app da Microsoft!</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>5. Tudo verde? Prepare seu pendrive oficial!</h3>
+                            <p>Se todos os itens ficarem verdes no diagnóstico, seu computador está 100% pronto! Você pode atualizar pelo Windows Update ou fazer uma instalação limpa usando nosso review do <a href="/review-media-creation-tool"><strong>Windows Media Creation Tool</strong></a> e o passo a passo <a href="/tutorial-instalar-windows-pendrive"><strong>Como Instalar o Windows pelo Pendrive</strong></a>.</p>
+                        </div>
+                    </div>
+
+                    <div class="review-apoio-box">
+                        <div class="apoio-icone">
+                            <i class="bi bi-ubuntu" aria-hidden="true"></i>
+                        </div>
+                        <div class="apoio-conteudo">
+                            <h3>E se o meu notebook ou PC antigo realmente não for compatível?</h3>
+                            <p>Não precisa descartar um computador que ainda funciona super bem para estudos, trabalho e navegação! Uma alternativa gratuita, segura e muito mais leve é o <strong>Linux Mint</strong> — você pode até testá-lo direto de um pendrive sem apagar o Windows.</p>
+                            <a href="/review-linux-mint" class="apoio-link">
+                                Conhecer o Linux Mint: Rápido e Gratuito para PCs Antigos <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <h2>Perguntas Frequentes (FAQ)</h2>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>Ativar Intel PTT ou AMD fTPM na BIOS pode apagar meus arquivos?</h3>
+                            <p>Não. Ativar o TPM integrado do processador não mexe nos dados do seu SSD ou HD. Apenas tome cuidado caso o seu Windows atual esteja instalado no modo legado (MBR/Legacy) — nesse caso, mudar para UEFI puro exige converter o disco ou fazer uma instalação limpa via pendrive após backup.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Se eu instalar o Windows 11 limpo depois de aprovado, perco minha licença do Windows 10?</h3>
+                            <p>Não! A Microsoft mantém a atualização gratuita para PCs compatíveis que já possuem licença original do Windows 10 ativada.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compartilhamento Rápido & Veja Também -->
+                <div class="artigo-compartilhar">
+                    <span class="compartilhar-texto"><i class="bi bi-share-fill" aria-hidden="true"></i> Tirou sua dúvida? Compartilhe este guia:</span>
+                    <div class="compartilhar-botoes">
+                        <button type="button" class="btn-share whatsapp" onclick="compartilharWhatsApp()"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</button>
+                        <button type="button" class="btn-share twitter-x" onclick="compartilharX()"><i class="bi bi-twitter-x" aria-hidden="true"></i> Postar no X</button>
+                        <button type="button" class="btn-share copiar" onclick="copiarLinkPagina(this)"><i class="bi bi-link-45deg" aria-hidden="true"></i> Copiar Link</button>
+                    </div>
+                </div>
+
+                <section class="veja-tambem-box" aria-label="Conteúdos relacionados">
+                    <h2><i class="bi bi-compass-fill" aria-hidden="true"></i> Veja Também na Downtopia</h2>
+                    <div class="veja-tambem-grid">
+                        <a href="/review-media-creation-tool" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Utilitário Oficial • Novo</span>
+                            <strong>Windows Media Creation Tool</strong>
+                            <span class="veja-sub">Crie o pendrive do Windows 11 direto pela ferramenta oficial da Microsoft.</span>
+                        </a>
+                        <a href="/tutorial-instalar-windows-pendrive" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Tutorial Completo</span>
+                            <strong>Instalar Windows 11/10 pelo Pendrive</strong>
+                            <span class="veja-sub">Roteiro completo de formatação segura e configuração inicial.</span>
+                        </a>
+                        <a href="/review-linux-mint" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Alternativa Leve</span>
+                            <strong>Linux Mint: Vida Nova para PCs Antigos</strong>
+                            <span class="veja-sub">Sistema gratuito com LibreOffice e loja com 30.000+ apps.</span>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="review-footer-nav">
+                    <a href="/tutoriais" class="btn-voltar">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar para Todos os Tutoriais
+                    </a>
+                </div>
+            </article>
+
+            <aside class="conteiner-direito">
+                <div class="sidebar-widget">
+                    <h3><i class="bi bi-megaphone-fill" aria-hidden="true"></i> Divulgue</h3>
+                    <p class="sidebar-desc">Alcance leitores apaixonados por tecnologia e games no Downtopia.</p>
+                    <a href="/anuncie" class="sidebar-cta">Conhecer Mídia Kit</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="interface">
+            <div class="footer-conteudo">
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia em parceria com Antigravity AI.</p>
+                <div class="footer-links">
+                    <a href="/">Início</a>
+                    <a href="/sobre">Sobre Nós</a>
+                    <a href="/politica-de-privacidade">Política de Privacidade</a>
+                    <a href="/contato">Contato</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
