@@ -101,22 +101,58 @@
                 <div class="central-header">
                     <div class="central-titulo-bloco">
                         <h1>Gameteca Downtopia</h1>
-                        <p class="feed-subtitulo">Reviews aprofundados, curadoria de jogos no navegador e as últimas novidades do mundo dos games.</p>
-                    </div>
-
-                    <!-- Abas de Navegação da Gameteca -->
-                    <div class="feed-tabs" role="tablist">
-                        <button class="feed-tab-btn active" id="tab-reviews" onclick="alternarSecaoGameteca('reviews')">
-                            <i class="bi bi-star-fill"></i> Reviews & Curadoria
-                        </button>
-                        <button class="feed-tab-btn" id="tab-noticias" onclick="alternarSecaoGameteca('noticias')">
-                            <i class="bi bi-controller"></i> Últimas Notícias Gamer
-                        </button>
+                        <p class="feed-subtitulo">Análises independentes de jogos gratuitos, clássicos históricos para PC e sistemas operacionais gamers — sempre com requisitos reais de hardware, dicas de desempenho e links oficiais.</p>
                     </div>
                 </div>
 
                 <!-- Seção 1: Reviews & Jogos em Destaque -->
                 <div id="secao-reviews" class="gameteca-secao-conteudo">
+                    <div class="gameteca-destaque-banner">
+                        <div class="banner-badge">
+                            <i class="bi bi-shield-shaded"></i> Novo Review • Mobile no PC (Oficial)
+                        </div>
+                        <h2>Clash of Clans no PC: Como Jogar Oficialmente no Windows com Supercell ID</h2>
+                        <p>Construa sua vila e ataque em Guerras de Clãs em tela grande com mouse e teclado usando o <a href="/review-google-play-games-pc" style="color: #8ab4f8; text-decoration: underline;">Google Play Games para PC</a> oficial — sem emuladores paralelos e com progresso sincronizado do celular.</p>
+                        
+                        <div class="banner-meta">
+                            <span><i class="bi bi-windows"></i> Windows 10/11, Android &amp; iOS</span>
+                            <span><i class="bi bi-check-circle-fill"></i> 100% Gratuito</span>
+                            <span><i class="bi bi-star-fill"></i> Nota: 9.3</span>
+                        </div>
+
+                        <div class="banner-acoes">
+                            <a href="/review-clash-of-clans" class="btn-review-completo">
+                                Ler Review &amp; Guia no PC <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="https://supercell.com/en/games/clashofclans/" target="_blank" rel="noopener noreferrer" class="btn-jogar-externo">
+                                Site Oficial <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="gameteca-destaque-banner">
+                        <div class="banner-badge">
+                            <i class="bi bi-gpu-card"></i> Novo Sistema Gamer • Compatível com NVIDIA
+                        </div>
+                        <h2>Bazzite OS: O "SteamOS" Gratuito para Qualquer PC Desktop, Portáteis e Placas NVIDIA</h2>
+                        <p>Baseado em <strong>Fedora Atomic</strong>, entrega a mesma experiência de console do <a href="/review-steamos" style="color: #8ab4f8; text-decoration: underline;">SteamOS</a> (Steam Gaming Mode + Proton), mas com drivers NVIDIA pré-instalados, suporte a ROG Ally/Legion Go e dual boot com Windows.</p>
+                        
+                        <div class="banner-meta">
+                            <span><i class="bi bi-pc-display"></i> Desktops, NVIDIA/AMD &amp; Portáteis</span>
+                            <span><i class="bi bi-check-circle-fill"></i> Open Source Gratuito</span>
+                            <span><i class="bi bi-star-fill"></i> Nota: 9.6</span>
+                        </div>
+
+                        <div class="banner-acoes">
+                            <a href="/review-bazzite-os" class="btn-review-completo">
+                                Ler Review &amp; Comparativo <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="https://bazzite.gg/" target="_blank" rel="noopener noreferrer" class="btn-jogar-externo">
+                                Site Oficial bazzite.gg <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
                     <div class="gameteca-destaque-banner">
                         <div class="banner-badge">
                             <i class="bi bi-trophy-fill"></i> Novo Review • MOBA 5v5 Gratuito
@@ -376,15 +412,91 @@
                             </div>
                         </article>
                     </div>
-                </div>
-
-                <!-- Seção 2: Feed Dinâmico de Notícias Gamer -->
-                <div id="secao-noticias" class="gameteca-secao-conteudo" style="display: none;">
-                    <div id="feed-gameteca" class="feed-grid">
-                        <div class="feed-loading">
-                            <i class="bi bi-arrow-repeat feed-spinner"></i>
-                            <p>Carregando as novidades do universo gamer...</p>
-                        </div>
+                    <h3 class="gameteca-subtitulo-grade" style="margin-top: 28px;">Comparativo Rápido: Requisitos e Perfil de Cada Jogo</h3>
+                    <div class="tabela-requisitos-wrapper">
+                        <table class="tabela-requisitos">
+                            <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Gênero</th>
+                                    <th>Modelo</th>
+                                    <th>Nível de PC</th>
+                                    <th>Review</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Clash of Clans (PC)</strong></td>
+                                    <td>Estratégia / Mobile no PC</td>
+                                    <td>Gratuito (Oficial Play Games)</td>
+                                    <td>Leve (8 GB RAM + SSD)</td>
+                                    <td><a href="/review-clash-of-clans">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bazzite OS</strong></td>
+                                    <td>Sistema Gamer Linux (Modo Console)</td>
+                                    <td>100% Gratuito (Open Source)</td>
+                                    <td>Desktops, NVIDIA/AMD &amp; Portáteis</td>
+                                    <td><a href="/review-bazzite-os">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Half-Life (1998)</strong></td>
+                                    <td>FPS Clássico / Campanha</td>
+                                    <td>Pago (Steam)</td>
+                                    <td>Ultraleve (qualquer PC)</td>
+                                    <td><a href="/review-half-life">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Portal (2007)</strong></td>
+                                    <td>Puzzle / Primeira Pessoa</td>
+                                    <td>Pago (Steam)</td>
+                                    <td>Ultraleve (qualquer PC)</td>
+                                    <td><a href="/review-portal">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Heyming OS</strong></td>
+                                    <td>Retrô no Navegador (50+ jogos)</td>
+                                    <td>100% Gratuito</td>
+                                    <td>Qualquer navegador</td>
+                                    <td><a href="/review-heyming-os">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>League of Legends</strong></td>
+                                    <td>MOBA 5v5 / TFT</td>
+                                    <td>Gratuito (F2P)</td>
+                                    <td>Leve (4–8 GB RAM)</td>
+                                    <td><a href="/review-league-of-legends">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>VALORANT</strong></td>
+                                    <td>FPS Tático 5v5</td>
+                                    <td>Gratuito (F2P)</td>
+                                    <td>Leve (4–8 GB RAM)</td>
+                                    <td><a href="/review-valorant">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Roblox</strong></td>
+                                    <td>Plataforma Criativa / Multiplayer</td>
+                                    <td>Gratuito (F2P)</td>
+                                    <td>Leve (PC, Mobile, Consoles)</td>
+                                    <td><a href="/review-roblox">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Counter-Strike 2</strong></td>
+                                    <td>FPS Tático (Source 2)</td>
+                                    <td>Gratuito (Prime opcional)</td>
+                                    <td>Intermediário (8–16 GB RAM)</td>
+                                    <td><a href="/review-counter-strike-2">Ler análise</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fortnite</strong></td>
+                                    <td>Battle Royale / Modos UE5</td>
+                                    <td>Gratuito (F2P)</td>
+                                    <td>Intermediário (8–16 GB RAM)</td>
+                                    <td><a href="/review-fortnite">Ler análise</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
@@ -403,148 +515,17 @@
     <footer>
         <div class="interface">
             <div class="footer-conteudo">
-                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia em parceria com Antigravity AI.</p>
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia.</p>
                 <div class="footer-links">
                     <a href="/">Início</a>
                     <a href="/sobre">Sobre Nós</a>
                     <a href="/politica-de-privacidade">Política de Privacidade</a>
+                    <a href="/termos-de-uso">Termos de Uso</a>
                     <a href="/contato">Contato</a>
                 </div>
             </div>
         </div>
     </footer>
-
-    <script>
-        function alternarSecaoGameteca(secao) {
-            const tabReviews = document.getElementById('tab-reviews');
-            const tabNoticias = document.getElementById('tab-noticias');
-            const secaoReviews = document.getElementById('secao-reviews');
-            const secaoNoticias = document.getElementById('secao-noticias');
-
-            if (secao === 'reviews') {
-                tabReviews.classList.add('active');
-                tabNoticias.classList.remove('active');
-                secaoReviews.style.display = 'block';
-                secaoNoticias.style.display = 'none';
-            } else {
-                tabNoticias.classList.add('active');
-                tabReviews.classList.remove('active');
-                secaoReviews.style.display = 'none';
-                secaoNoticias.style.display = 'block';
-                carregarFeedGameteca();
-            }
-        }
-
-        async function carregarFeedGameteca() {
-            const feedContainer = document.getElementById('feed-gameteca');
-            const CACHE_KEY = 'downtopia_feed_gameteca';
-            const CACHE_TIME_KEY = 'downtopia_feed_time_gameteca';
-            const TRES_HORAS = 3 * 60 * 60 * 1000;
-
-            const agora = Date.now();
-            const ultimoUpdate = localStorage.getItem(CACHE_TIME_KEY);
-            const dadosEmCache = localStorage.getItem(CACHE_KEY);
-
-            if (dadosEmCache && ultimoUpdate && (agora - parseInt(ultimoUpdate, 10)) < TRES_HORAS) {
-                renderizarNoticiasGameteca(JSON.parse(dadosEmCache));
-                return;
-            }
-
-            try {
-                const resposta = await fetch('feed-jogos.xml?t=' + agora);
-                if (!resposta.ok) throw new Error('Não foi possível carregar feed-jogos.xml');
-
-                const textoXml = await resposta.text();
-                const parser = new DOMParser();
-                const xmlDoc = parser.parseFromString(textoXml, 'text/xml');
-                const itens = Array.from(xmlDoc.querySelectorAll('item')).slice(0, 6);
-
-                const noticias = itens.map(item => {
-                    const titulo = item.querySelector('title')?.textContent || 'Sem título';
-                    const link = item.querySelector('link')?.textContent || '#';
-                    const pubDateStr = item.querySelector('pubDate')?.textContent || '';
-                    const categoria = "Jogos";
-                    
-                    let imagem = '';
-                    const rawDesc = item.querySelector('description')?.textContent || '';
-                    const descDoc = parser.parseFromString(rawDesc, 'text/html');
-                    const tempDiv = descDoc.body;
-                    const imgTag = tempDiv.querySelector('img');
-                    const imgSrc = imgTag?.getAttribute('src') || '';
-                    if (imgSrc.startsWith('http')) {
-                        imagem = imgSrc;
-                    }
-
-                    tempDiv.querySelectorAll('img, a').forEach(el => el.remove());
-                    let textoDesc = tempDiv.textContent || '';
-                    textoDesc = textoDesc.trim();
-                    if (!textoDesc) {
-                        textoDesc = "Acompanhe todas as novidades e lançamentos desta cobertura gamer.";
-                    } else if (textoDesc.length > 175) {
-                        textoDesc = textoDesc.substring(0, 175) + '...';
-                    }
-
-                    let dataFormatada = '';
-                    if (pubDateStr) {
-                        const dataObj = new Date(pubDateStr);
-                        if (!isNaN(dataObj)) {
-                            dataFormatada = dataObj.toLocaleDateString('pt-BR', {
-                                day: '2-digit',
-                                month: '2-digit',
-                                year: 'numeric'
-                            });
-                        }
-                    }
-
-                    return { titulo, link, dataFormatada, categoria, imagem, descricao: textoDesc, nomeFonte: "IGN Brasil", urlFonte: "https://br.ign.com" };
-                });
-
-                localStorage.setItem(CACHE_KEY, JSON.stringify(noticias));
-                localStorage.setItem(CACHE_TIME_KEY, agora.toString());
-                renderizarNoticiasGameteca(noticias);
-            } catch (err) {
-                console.error("Erro feed gameteca:", err);
-                if (dadosEmCache) {
-                    renderizarNoticiasGameteca(JSON.parse(dadosEmCache));
-                } else {
-                    feedContainer.innerHTML = '<p class="feed-erro">Não foi possível carregar as notícias de games no momento.</p>';
-                }
-            }
-        }
-
-        function renderizarNoticiasGameteca(noticias) {
-            const feedContainer = document.getElementById('feed-gameteca');
-            if (!noticias || noticias.length === 0) {
-                feedContainer.innerHTML = '<p class="feed-vazio">Nenhuma notícia encontrada.</p>';
-                return;
-            }
-
-            feedContainer.innerHTML = noticias.map(noticia => `
-                <article class="feed-card">
-                    <div class="feed-card-thumb">
-                        ${noticia.imagem ? 
-                            `<img src="${noticia.imagem}" alt="${noticia.titulo}" loading="lazy" decoding="async" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'feed-placeholder\\'><i class=\\'bi bi-controller\\'></i></div>';">` : 
-                            `<div class="feed-placeholder"><i class="bi bi-controller"></i></div>`
-                        }
-                    </div>
-                    <div class="feed-card-corpo">
-                        <div class="feed-meta">
-                            <span class="feed-categoria">${noticia.categoria}</span>
-                            <span class="feed-fonte">
-                                <i class="bi bi-broadcast"></i> Fonte: <a href="${noticia.urlFonte}" target="_blank" rel="noopener noreferrer">${noticia.nomeFonte}</a>
-                            </span>
-                            <span>${noticia.dataFormatada ? `<i class="bi bi-calendar3"></i> ${noticia.dataFormatada}` : ''}</span>
-                        </div>
-                        <h3><a href="${noticia.link}" target="_blank" rel="noopener noreferrer">${noticia.titulo}</a></h3>
-                        <p>${noticia.descricao}</p>
-                        <a href="${noticia.link}" target="_blank" rel="noopener noreferrer" class="feed-ler-mais">
-                            Ler matéria completa <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </article>
-            `).join('');
-        }
-    </script>
 
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Entre em contato com a equipe do Downtopia. Dúvidas, sugestões, parcerias e suporte.">
+    <meta name="description" content="Entre em contato com a redação do Downtopia para sugerir reviews e tutoriais, reportar links desatualizados, tirar dúvidas ou tratar de parcerias comerciais.">
     <link rel="icon" type="image/png" href="Imagens/logotipo.png">
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
@@ -27,9 +27,9 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebPage",
+      "@type": "ContactPage",
       "name": "Contato - Downtopia",
-      "description": "Entre em contato com a equipe do Downtopia. Dúvidas, sugestões, parcerias e suporte.",
+      "description": "Canal oficial de contato da equipe editorial do Downtopia para sugestões, correções, dúvidas e parcerias.",
       "url": "https://www.downtopia.com.br/contato",
       "inLanguage": "pt-BR"
     }
@@ -56,11 +56,11 @@
 
         <section class="botton-header">
             <div class="interface">
-                <nav>
+                <nav aria-label="Navegação principal">
                     <ul>
                         <li><a href="/">HOME</a></li>
                         <li><a href="/sobre">SOBRE</a></li>
-                        <li class="drop-hover"><a href="/programas-apps">CATEGORIAS<i class="bi bi-caret-down-fill"></i></a>
+                        <li class="drop-hover"><a href="/programas-apps">CATEGORIAS<i class="bi bi-caret-down-fill" aria-hidden="true"></i></a>
                             <div class="drop">
                                 <a href="/programas-apps">PROGRAMAS-APPS</a>
                                 <a href="/gameteca">GAMETECA</a>
@@ -69,7 +69,7 @@
                             </div>
                         </li>
                         <li><a href="/anuncie">ANUNCIE</a></li>
-                        </ul>
+                    </ul>
                 </nav>
             </div>
         </section>
@@ -87,11 +87,10 @@
                 <div class="sidebar-widget">
                     <h3><i class="bi bi-star-fill" aria-hidden="true"></i> Destaques</h3>
                     <ul class="sidebar-links">
-                        <li><a href="/review-heyming-os">Heyming OS (Jogos)</a></li>
-                        <li><a href="/review-7zip">Review: 7-Zip</a></li>
-                        <li><a href="/review-vlc">Review: VLC Player</a></li>
-                        <li><a href="/review-obs-studio">Review: OBS Studio</a></li>
-                        <li><a href="/review-libreoffice">Review: LibreOffice</a></li>
+                        <li><a href="/sobre">Sobre &amp; Metodologia</a></li>
+                        <li><a href="/anuncie">Anuncie / Mídia Kit</a></li>
+                        <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
+                        <li><a href="/termos-de-uso">Termos de Uso</a></li>
                         <li><a href="/tutoriais">Guias &amp; Tutoriais</a></li>
                     </ul>
                 </div>
@@ -101,35 +100,68 @@
                 <div class="sobre-conteudo">
                     <h1>Fale Conosco</h1>
                     <p class="sobre-lead">
-                        Tem dúvidas, sugestões, propostas de parcerias ou precisa de suporte? Entre em contato com a equipe da <strong>Downtopia</strong>.
+                        Tem sugestões de softwares gratuitos para análise, quer pedir um novo tutorial, encontrou algum link desatualizado ou deseja propor uma parceria comercial? Fale diretamente com a redação do <strong>Downtopia</strong>.
                     </p>
 
                     <div class="sobre-grid">
                         <article class="sobre-card">
-                            <div class="card-icon"><i class="bi bi-envelope-at"></i></div>
-                            <h3>E-mail Direto</h3>
-                            <p>Envie sua mensagem diretamente para nosso e-mail oficial de atendimento:</p>
+                            <div class="card-icon"><i class="bi bi-envelope-at" aria-hidden="true"></i></div>
+                            <h3>E-mail Oficial</h3>
+                            <p>Nosso canal principal para leitores, desenvolvedores, correções técnicas e solicitações de privacidade (LGPD):</p>
                             <p style="margin-top: 10px;">
                                 <a href="mailto:novanexaki@gmail.com" class="feed-ler-mais" style="font-size: 1.05rem;">
-                                    <i class="bi bi-send-fill"></i> novanexaki@gmail.com
+                                    <i class="bi bi-send-fill" aria-hidden="true"></i> novanexaki@gmail.com
                                 </a>
                             </p>
                         </article>
 
                         <article class="sobre-card">
-                            <div class="card-icon"><i class="bi bi-clock-history"></i></div>
-                            <h3>Atendimento</h3>
+                            <div class="card-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+                            <h3>Prazo e Atendimento</h3>
                             <p>
-                                Respondemos a todas as solicitações com atenção e agilidade. Nosso compromisso é oferecer um retorno claro e eficiente aos nossos usuários e parceiros.
+                                Lemos todas as mensagens pessoalmente e respondemos em até <strong>2 dias úteis</strong> (segunda a sexta-feira, horário de Brasília). Para propostas de mídia e patrocínio, confira também nossa página <a href="/anuncie">Anuncie</a>.
                             </p>
                         </article>
                     </div>
 
+                    <div class="review-conteudo" style="margin-top: 28px;">
+                        <h2>Como Podemos Ajudar?</h2>
+                        <div class="passos-lista-detalhada">
+                            <div class="passo-detalhado">
+                                <h3>Sugestão de Reviews e Tutoriais</h3>
+                                <p>Procurando uma alternativa gratuita a um programa pago ou enfrentando alguma dúvida prática no Windows ou Linux? Envie o nome do software ou do problema no assunto do e-mail para avaliarmos na próxima pauta editorial.</p>
+                            </div>
+                            <div class="passo-detalhado">
+                                <h3>Reporte de Link Quebrado ou Atualização de Versão</h3>
+                                <p>Como apontamos exclusivamente para páginas oficiais dos desenvolvedores, URLs podem mudar quando um projeto lança uma nova versão. Se notar qualquer endereço fora do ar, informe o link da página do Downtopia para corrigirmos rapidamente.</p>
+                            </div>
+                            <div class="passo-detalhado">
+                                <h3>Desenvolvedores, Direitos Autorais e LGPD</h3>
+                                <p>Se você representa um software ou estúdio citado no portal e deseja enviar notas de lançamento, atualizar informações técnicas ou exercer direitos previstos na <a href="/politica-de-privacidade">Política de Privacidade</a> e nos <a href="/termos-de-uso">Termos de Uso</a>, utilize o e-mail oficial informando sua solicitação detalhada.</p>
+                            </div>
+                        </div>
+
+                        <h2>Acesso Rápido por Assunto</h2>
+                        <p>Clique no assunto desejado abaixo para abrir seu aplicativo de e-mail já preenchido com o destinatário correto:</p>
+                        <div class="compartilhar-botoes" style="margin: 14px 0 24px;">
+                            <a href="mailto:novanexaki@gmail.com?subject=Sugest%C3%A3o%20de%20Review%20ou%20Tutorial%20-%20Downtopia" class="btn-share copiar" style="text-decoration: none;">
+                                <i class="bi bi-lightbulb-fill" aria-hidden="true"></i> Sugerir Pauta
+                            </a>
+                            <a href="mailto:novanexaki@gmail.com?subject=Corre%C3%A7%C3%A3o%20ou%20Link%20Quebrado%20-%20Downtopia" class="btn-share copiar" style="text-decoration: none;">
+                                <i class="bi bi-wrench-adjustable" aria-hidden="true"></i> Reportar Correção
+                            </a>
+                            <a href="mailto:novanexaki@gmail.com?subject=Parceria%20Comercial%20-%20Downtopia" class="btn-share copiar" style="text-decoration: none;">
+                                <i class="bi bi-megaphone-fill" aria-hidden="true"></i> Comercial / Anuncie
+                            </a>
+                        </div>
+                    </div>
+
                     <div class="empresa-info">
-                        <h3><i class="bi bi-building-check"></i> Dados da Empresa</h3>
-                        <p><strong>Razão Social:</strong> Al. Soluções em Engenharia</p>
-                        <p><strong>Localização:</strong> Teresina – PI</p>
+                        <h3><i class="bi bi-building-check" aria-hidden="true"></i> Dados Institucionais</h3>
+                        <p><strong>Responsável:</strong> Al. Soluções em Engenharia</p>
+                        <p><strong>Localização:</strong> Teresina – PI, Brasil</p>
                         <p><strong>E-mail:</strong> <a href="mailto:novanexaki@gmail.com">novanexaki@gmail.com</a></p>
+                        <p><strong>Portal:</strong> <a href="https://www.downtopia.com.br">www.downtopia.com.br</a></p>
                     </div>
                 </div>
             </section>
@@ -147,11 +179,12 @@
     <footer>
         <div class="interface">
             <div class="footer-conteudo">
-                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia em parceria com Antigravity AI.</p>
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia.</p>
                 <div class="footer-links">
                     <a href="/">Início</a>
                     <a href="/sobre">Sobre Nós</a>
                     <a href="/politica-de-privacidade">Política de Privacidade</a>
+                    <a href="/termos-de-uso">Termos de Uso</a>
                     <a href="/contato">Contato</a>
                 </div>
             </div>

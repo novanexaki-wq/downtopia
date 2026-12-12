@@ -235,6 +235,81 @@
                         </div>
                     </div>
 
+                    <h2>Prós e Contras na Prática</h2>
+                    <div class="review-grid-features">
+                        <div class="feature-card">
+                            <i class="bi bi-hand-thumbs-up-fill" aria-hidden="true"></i>
+                            <h4>Pontos Fortes</h4>
+                            <p>Edição multipista gratuita sem marca d'água ou limite de duração, redução de ruído eficiente, suporte a efeitos em tempo real (VST3), baixíssimo consumo de RAM mesmo em PCs modestos e exportação nativa para MP3, WAV e FLAC.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                            <h4>Pontos a Considerar</h4>
+                            <p>O botão principal do site oficial tenta empurrar o gerenciador <em>MuseHub</em> (por isso indicamos o instalador limpo do GitHub), não substitui uma DAW musical completa para MIDI avançado e a interface ainda exige alguma adaptação inicial.</p>
+                        </div>
+                    </div>
+
+                    <h2>Comparativo: Audacity vs. Ocenaudio vs. Reaper</h2>
+                    <div class="tabela-requisitos-wrapper">
+                        <table class="tabela-requisitos">
+                            <thead>
+                                <tr>
+                                    <th>Critério</th>
+                                    <th>Audacity</th>
+                                    <th>Ocenaudio</th>
+                                    <th>Reaper</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Preço / Licença</strong></td>
+                                    <td>100% Gratuito (GPLv3)</td>
+                                    <td>Gratuito (código fechado)</td>
+                                    <td>Pago (avaliação de 60 dias)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Edição Multipista</strong></td>
+                                    <td>Sim (várias trilhas simultâneas)</td>
+                                    <td>Não (apenas faixa única)</td>
+                                    <td>Sim (nível estúdio profissional)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Curva de Aprendizado</strong></td>
+                                    <td>Fácil a intermediária</td>
+                                    <td>Muito fácil</td>
+                                    <td>Avançada</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Melhor Indicação</strong></td>
+                                    <td>Podcasts, YouTube, voz e cortes rápidos</td>
+                                    <td>Edições pontuais em 1 arquivo</td>
+                                    <td>Produção musical e mixagem avançada</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Fluxo Rápido para Melhorar Áudio de Microfone</h2>
+                    <p>
+                        Para deixar narrações de vídeo-aulas, podcasts ou gameplays com qualidade limpa no Audacity, comece gravando 3 segundos de silêncio antes de falar. Selecione esse trecho silencioso, vá em <em>Efeitos &gt; Remoção e reparo de ruído &gt; Redução de ruído &gt; Obter perfil de ruído</em>, depois selecione a faixa inteira e aplique o filtro com redução moderada (6 a 12 dB). Na sequência, use <strong>Normalizar</strong> (-1 dB) e um leve <strong>Compressor</strong> para nivelar momentos altos e baixos. Se você grava a tela com narração ao vivo, combine o Audacity com nosso <a href="/tutorial-obs-gravar-tela"><strong>Tutorial do OBS Studio com filtro RNNoise</strong></a>.
+                    </p>
+
+                    <h2>Perguntas Frequentes (FAQ)</h2>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>O Audacity precisa do plugin LAME separado para exportar MP3?</h3>
+                            <p>Não mais. Desde a versão 2.3.2 em diante, o codificador MP3 já vem integrado nativamente ao Audacity. Só é necessário instalar a biblioteca gratuita FFmpeg se você quiser importar ou exportar áudio direto de arquivos MP4, M4A ou AC3.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Por que baixar o Audacity pelo GitHub oficial em vez do botão grande do site?</h3>
+                            <p>Na página inicial do projeto, o download padrão costuma oferecer o pacote com <em>MuseHub</em> (um launcher adicional). Na aba <em>Releases</em> do GitHub oficial (<code>github.com/audacity/audacity/releases</code>), o arquivo <code>.exe</code> ou <code>.zip</code> portátil vem 100% limpo, apenas com o editor.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Posso editar o áudio de um vídeo gravado no OBS Studio ou celular?</h3>
+                            <p>Sim. Instalando a biblioteca FFmpeg (via <em>Editar &gt; Preferências &gt; Bibliotecas</em>), basta arrastar o arquivo <code>.mp4</code> ou <code>.mkv</code> para dentro do Audacity para extrair, limpar o ruído e exportar o áudio sincronizado.</p>
+                        </div>
+                    </div>
+
                     <h2>Veredito da Downtopia</h2>
                     <div class="review-veredito">
                         <div class="veredito-nota">
@@ -298,11 +373,12 @@
     <footer>
         <div class="interface">
             <div class="footer-conteudo">
-                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia em parceria com Antigravity AI.</p>
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia.</p>
                 <div class="footer-links">
                     <a href="/">Início</a>
                     <a href="/sobre">Sobre Nós</a>
                     <a href="/politica-de-privacidade">Política de Privacidade</a>
+                    <a href="/termos-de-uso">Termos de Uso</a>
                     <a href="/contato">Contato</a>
                 </div>
             </div>

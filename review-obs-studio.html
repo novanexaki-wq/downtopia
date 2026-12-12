@@ -207,10 +207,80 @@
                         </div>
                     </div>
 
-                    <h2>Por que recomendamos no Downtopia?</h2>
+                    <h2>Prós e Contras na Prática</h2>
+                    <div class="review-grid-features">
+                        <div class="feature-card">
+                            <i class="bi bi-hand-thumbs-up-fill" aria-hidden="true"></i>
+                            <h4>Pontos Fortes</h4>
+                            <p>100% gratuito e open source sem marca d'água ou limite de tempo de gravação, aceleração por hardware (<strong>NVENC</strong> da NVIDIA, <strong>AMF</strong> da AMD e <strong>QuickSync</strong> da Intel) que grava em 1080p/60 FPS quase sem queda de desempenho em jogos, múltiplas faixas de áudio separadas e sistema de cenas e plugins padrão da indústria.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                            <h4>Pontos a Considerar</h4>
+                            <p>Não possui editor de vídeo integrado (serve para gravar e transmitir, exigindo outro programa se quiser cortar cenas depois) e a tela inicial vazia pode intimidar iniciantes até configurarem a primeira Cena e Fonte de captura.</p>
+                        </div>
+                    </div>
+
+                    <h2>Comparativo: OBS Studio vs. NVIDIA App / AMD Adrenalin vs. ShareX</h2>
+                    <div class="tabela-requisitos-wrapper">
+                        <table class="tabela-requisitos">
+                            <thead>
+                                <tr>
+                                    <th>Critério</th>
+                                    <th>OBS Studio</th>
+                                    <th>Gravador da GPU (NV/AMD)</th>
+                                    <th>ShareX</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Lives (YouTube / Twitch)</strong></td>
+                                    <td>Completo (cenas, alertas, webcam)</td>
+                                    <td>Básico</td>
+                                    <td>Não focado em lives</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gravação de Gameplay</strong></td>
+                                    <td>Excelente (MKV + faixas separadas)</td>
+                                    <td>Excelente e muito leve</td>
+                                    <td>Básico (foco em área de trabalho)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Filtros de Microfone (RNNoise)</strong></td>
+                                    <td>Sim (nativo e em tempo real)</td>
+                                    <td>Limitado</td>
+                                    <td>Não possui</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Compatibilidade de Sistema</strong></td>
+                                    <td>Windows, Linux e macOS</td>
+                                    <td>Apenas Windows (GPU compatível)</td>
+                                    <td>Apenas Windows</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Configuração Essencial em 3 Passos</h2>
                     <p>
-                        Em nossa curadoria, priorizamos softwares que entregam uma experiência agradável, segura e transparente para quem está do outro lado da tela. O <strong>OBS Studio</strong> conquista seu espaço por combinar bom desempenho, facilidade de uso e respeito ao usuário — além de contar com download direto na fonte oficial.
+                        Para evitar arquivos corrompidos caso falte energia ou o jogo feche sozinho, grave sempre no formato <strong>MKV</strong> e ative a opção <em>Converter automaticamente para MP4</em> em <em>Configurações &gt; Avançado</em>. Na aba <em>Saída</em>, selecione o codificador da sua placa de vídeo (NVENC/AMF/QuickSync) em vez de <code>x264</code> para poupar o processador. Quer ver o passo a passo ilustrado completo, incluindo como tirar chiado do microfone? Leia nosso <a href="/tutorial-obs-gravar-tela"><strong>Tutorial completo: Como configurar o OBS Studio para gravar sem travar</strong></a>.
                     </p>
+
+                    <h2>Perguntas Frequentes (FAQ)</h2>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>O OBS Studio precisa de placa de vídeo dedicada para gravar aulas?</h3>
+                            <p>Não. Para gravar apresentações, navegador e videoaulas em 1080p a 30 FPS, gráficos integrados modernos (Intel QuickSync ou AMD Vega/Radeon) dão conta tranquilamente com baixo consumo de CPU.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Por que minha captura de tela fica preta em notebooks com duas GPUs?</h3>
+                            <p>Isso acontece quando o Windows executa o OBS na placa dedicada enquanto a área de trabalho é renderizada pelo vídeo integrado. Na <em>Captura de Tela</em>, basta selecionar o método de captura <strong>Windows 10 (1903 e superior)</strong> nas propriedades da fonte para resolver imediatamente.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Posso gravar o áudio do jogo e do microfone em trilhas separadas?</h3>
+                            <p>Sim. Em <em>Propriedades de Áudio Avançadas</em>, basta marcar a Faixa 1 para tudo, a Faixa 2 apenas para o microfone e a Faixa 3 para o som do jogo/Discord — facilitando muito ajustar volumes depois no <a href="/review-audacity">Audacity</a> ou no seu editor de vídeo.</p>
+                        </div>
+                    </div>
 
                     <h2>Veredito da Downtopia</h2>
                     <div class="review-veredito">
@@ -275,11 +345,12 @@
     <footer>
         <div class="interface">
             <div class="footer-conteudo">
-                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia em parceria com Antigravity AI.</p>
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia.</p>
                 <div class="footer-links">
                     <a href="/">Início</a>
                     <a href="/sobre">Sobre Nós</a>
                     <a href="/politica-de-privacidade">Política de Privacidade</a>
+                    <a href="/termos-de-uso">Termos de Uso</a>
                     <a href="/contato">Contato</a>
                 </div>
             </div>

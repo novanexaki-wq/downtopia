@@ -2029,8 +2029,8 @@ footer {
 
 .home-destaques-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 16px;
 }
 
 .home-destaque-item {
@@ -2043,6 +2043,52 @@ footer {
     flex-direction: column;
     gap: 6px;
     transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-destaque-item.com-thumb {
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+}
+
+.home-destaque-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #181024;
+    border-bottom: 1px solid #e9dbf3;
+    flex-shrink: 0;
+}
+
+.home-destaque-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.home-destaque-thumb.contain-ui {
+    background: linear-gradient(135deg, #f7f1fc 0%, #ede2f7 100%);
+    padding: 8px;
+}
+
+.home-destaque-thumb.contain-ui img {
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.home-destaque-item:hover .home-destaque-thumb img {
+    transform: scale(1.04);
+}
+
+.home-destaque-corpo {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
 }
 
 .home-destaque-item:hover {

@@ -70,7 +70,10 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Como Criar Documentos Compatíveis com Word e Exportar PDF no LibreOffice', url: '/tutorial-libreoffice-pdf', tipo: 'Tutorial', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice word docx pdf curriculo escritorio gratis' },
 
     // Reviews de Programas, Sistemas & Jogos
-    { titulo: 'Review: Windows Media Creation Tool (Ferramenta Oficial Microsoft)', url: '/review-media-creation-tool', tipo: 'Review • Novo', icone: 'bi-windows', tags: 'media creation tool microsoft windows 11 10 pendrive bootavel iso oficial rufus ventoy' },
+    { titulo: 'Review: Google Play Games para PC (Oficial Google para Windows)', url: '/review-google-play-games-pc', tipo: 'Review • Novo', icone: 'bi-google-play', tags: 'google play games pc android windows oficial emulador virtualizacao clash of clans last war gratis' },
+    { titulo: 'Review: Clash of Clans no PC (Oficial via Google Play Games)', url: '/review-clash-of-clans', tipo: 'Gameteca • Novo', icone: 'bi-shield-shaded', tags: 'clash of clans pc windows supercell id google play games estrategia vila guerra clas gratis' },
+    { titulo: 'Review: Bazzite OS (O "SteamOS" para Qualquer PC e Placas NVIDIA)', url: '/review-bazzite-os', tipo: 'Gameteca • Novo', icone: 'bi-gpu-card', tags: 'bazzite os steamos linux gamer fedora atomic nvidia amd rog ally legion go dual boot console' },
+    { titulo: 'Review: Windows Media Creation Tool (Ferramenta Oficial Microsoft)', url: '/review-media-creation-tool', tipo: 'Review', icone: 'bi-windows', tags: 'media creation tool microsoft windows 11 10 pendrive bootavel iso oficial rufus ventoy' },
     { titulo: 'Review: League of Legends (LoL) — Modos e Requisitos PC', url: '/review-league-of-legends', tipo: 'Gameteca • Novo', icone: 'bi-trophy-fill', tags: 'league of legends lol riot games moba 5v5 aram tft requisitos pc fraco gratis' },
     { titulo: 'Review Clássico: Portal (2007) — Universo Half-Life', url: '/review-portal', tipo: 'Gameteca • Novo', icone: 'bi-award-fill', tags: 'portal 2007 valve glados aperture science half life black mesa quebra cabeca steam steamos' },
     { titulo: 'Review: Roblox — Jogos Grátis, Roblox Studio e Controle Parental', url: '/review-roblox', tipo: 'Gameteca • Novo', icone: 'bi-boxes', tags: 'roblox studio gratis pc celular console requisitos seguranca controle parental familias robux' },
@@ -99,8 +102,8 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Review: LibreOffice (Suíte Office Gratuita Offline)', url: '/review-libreoffice', tipo: 'Review', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice office word excel powerpoint planilhas textos gratis' },
 
     // Seções do Portal
-    { titulo: 'Catálogo: Programas & Apps Essenciais (17 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
-    { titulo: 'Gameteca Downtopia (Reviews Gamer & Notícias)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games noticias reviews ign' },
+    { titulo: 'Catálogo: Programas & Apps Essenciais (18 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
+    { titulo: 'Gameteca Downtopia (Reviews de Jogos & Clássicos PC)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games reviews classicos requisitos pc gratis' },
     { titulo: 'Tutoriais & Guias Práticos (10 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas' },
     { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: '/vitrine', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }
 ];
