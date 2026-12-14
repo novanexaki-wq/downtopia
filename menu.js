@@ -58,7 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================================
 const CATALOGO_BUSCA_DOWNTOPIA = [
     // Guias & Tutoriais
-    { titulo: 'Como Saber se Meu PC Suporta o Windows 11 (TPM 2.0 e Secure Boot)', url: '/tutorial-pc-suporta-windows-11', tipo: 'Tutorial • Novo', icone: 'bi-shield-check', tags: 'windows 11 suporta compativel tpm 2.0 secure boot pc health check integridade bios ptt ftpm' },
+    { titulo: 'Rufus vs. Ventoy vs. Media Creation Tool (2026): Qual o Melhor?', url: '/tutorial-rufus-vs-ventoy-vs-media-creation-tool', tipo: 'Comparativo • Novo', icone: 'bi-usb-drive-fill', tags: 'rufus ventoy media creation tool comparativo pendrive bootavel windows 11 linux steamos qual escolher' },
+    { titulo: 'Como Saber se Meu PC Suporta o Windows 11 (TPM 2.0 e Secure Boot)', url: '/tutorial-pc-suporta-windows-11', tipo: 'Tutorial', icone: 'bi-shield-check', tags: 'windows 11 suporta compativel tpm 2.0 secure boot pc health check integridade bios ptt ftpm' },
     { titulo: 'Como Instalar o Windows 11 ou 10 pelo Pendrive Passo a Passo', url: '/tutorial-instalar-windows-pendrive', tipo: 'Tutorial', icone: 'bi-windows', tags: 'instalar windows 11 10 pendrive formatar iso microsoft ventoy rufus bios uefi boot' },
     { titulo: 'PC Novo ou Formatado: Top 10 Programas Gratuitos (Checklist)', url: '/tutorial-programas-pc-novo', tipo: 'Guia Definitivo', icone: 'bi-check2-square', tags: 'pc novo formatado windows essenciais checklist instalar primeiro 2026 gratis' },
     { titulo: 'Como Configurar o Rufus para Criar Pendrive USB Bootável', url: '/tutorial-rufus-usb', tipo: 'Tutorial', icone: 'bi-usb-drive-fill', tags: 'rufus pendrive usb bootavel iso img gpt uefi mbr bios formatar' },
@@ -70,7 +71,8 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Como Criar Documentos Compatíveis com Word e Exportar PDF no LibreOffice', url: '/tutorial-libreoffice-pdf', tipo: 'Tutorial', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice word docx pdf curriculo escritorio gratis' },
 
     // Reviews de Programas, Sistemas & Jogos
-    { titulo: 'Review: Google Play Games para PC (Oficial Google para Windows)', url: '/review-google-play-games-pc', tipo: 'Review • Novo', icone: 'bi-google-play', tags: 'google play games pc android windows oficial emulador virtualizacao clash of clans last war gratis' },
+    { titulo: 'Review: Clash Royale no PC (Oficial via Google Play Games)', url: '/review-clash-royale', tipo: 'Gameteca • Novo', icone: 'bi-trophy-fill', tags: 'clash royale pc windows supercell id google play games cartas estrategia arena deck gratis' },
+    { titulo: 'Review: Google Play Games para PC (Oficial Google para Windows)', url: '/review-google-play-games-pc', tipo: 'Review • Novo', icone: 'bi-google-play', tags: 'google play games pc android windows oficial emulador virtualizacao clash of clans clash royale last war gratis' },
     { titulo: 'Review: Clash of Clans no PC (Oficial via Google Play Games)', url: '/review-clash-of-clans', tipo: 'Gameteca • Novo', icone: 'bi-shield-shaded', tags: 'clash of clans pc windows supercell id google play games estrategia vila guerra clas gratis' },
     { titulo: 'Review: Bazzite OS (O "SteamOS" para Qualquer PC e Placas NVIDIA)', url: '/review-bazzite-os', tipo: 'Gameteca • Novo', icone: 'bi-gpu-card', tags: 'bazzite os steamos linux gamer fedora atomic nvidia amd rog ally legion go dual boot console' },
     { titulo: 'Review: Windows Media Creation Tool (Ferramenta Oficial Microsoft)', url: '/review-media-creation-tool', tipo: 'Review', icone: 'bi-windows', tags: 'media creation tool microsoft windows 11 10 pendrive bootavel iso oficial rufus ventoy' },
@@ -104,7 +106,7 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     // Seções do Portal
     { titulo: 'Catálogo: Programas & Apps Essenciais (18 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
     { titulo: 'Gameteca Downtopia (Reviews de Jogos & Clássicos PC)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games reviews classicos requisitos pc gratis' },
-    { titulo: 'Tutoriais & Guias Práticos (10 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas' },
+    { titulo: 'Tutoriais & Guias Práticos (11 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas comparativo' },
     { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: '/vitrine', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }
 ];
 
