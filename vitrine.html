@@ -152,6 +152,9 @@
                     </span>
                 </div>
 
+                <!-- Banner Promocional da Campanha (carregado de event_promotion.csv via vitrine-dados.json) -->
+                <div id="vitrine-evento-banner-topo" style="display: none; margin: 16px 0 22px; text-align: center;"></div>
+
                 <!-- Grade de Produtos Carregada de vitrine-dados.json -->
                 <div class="vitrine-grid" id="grade-produtos">
                     <div class="feed-loading">
@@ -207,6 +210,7 @@
                     <p class="sidebar-desc">Alcance leitores apaixonados por tecnologia e games no Downtopia.</p>
                     <a href="/anuncie" class="sidebar-cta">Conhecer Mídia Kit</a>
                 </div>
+                <div id="vitrine-evento-banner-lateral" style="display: none; margin-top: 18px; text-align: center;"></div>
             </aside>
         </div>
     </main>
@@ -374,6 +378,39 @@
             document.getElementById('count-gadgets').textContent = todosProdutos.filter(p => p.categoria === 'gadgets').length;
         }
 
+        function renderizarEventosPromocionais(eventos) {
+            if (!Array.isArray(eventos) || eventos.length === 0) return;
+            const porTamanho = {};
+            eventos.forEach(ev => {
+                if (ev.tamanho && !porTamanho[ev.tamanho]) porTamanho[ev.tamanho] = ev;
+            });
+
+            const topoEl = document.getElementById('vitrine-evento-banner-topo');
+            const bannerDesk = porTamanho['725*90'] || porTamanho['500*500'] || porTamanho['300*250'];
+            const bannerMob = porTamanho['300*250'] || porTamanho['500*500'] || bannerDesk;
+            if (topoEl && bannerDesk) {
+                const isMobile = window.innerWidth <= 640;
+                const escolhido = isMobile ? bannerMob : bannerDesk;
+                topoEl.innerHTML = `
+                    <a href="${escolhido.url}" target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label="Campanha Promocional AliExpress - Ofertas Especiais" style="display: inline-block; max-width: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+                        <img src="${escolhido.imagem}" alt="Campanha Promocional AliExpress - Ofertas em Destaque" style="display: block; max-width: 100%; height: auto;" loading="lazy" decoding="async">
+                    </a>
+                `;
+                topoEl.style.display = 'block';
+            }
+
+            const lateralEl = document.getElementById('vitrine-evento-banner-lateral');
+            const bannerVert = porTamanho['160*600'] || porTamanho['120*600'] || porTamanho['190*240'];
+            if (lateralEl && bannerVert) {
+                lateralEl.innerHTML = `
+                    <a href="${bannerVert.url}" target="_blank" rel="noopener noreferrer nofollow sponsored" aria-label="Promoção Oficial AliExpress" style="display: inline-block; max-width: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.08);">
+                        <img src="${bannerVert.imagem}" alt="Banner Vertical da Campanha Promocional AliExpress" style="display: block; max-width: 100%; height: auto;" loading="lazy" decoding="async">
+                    </a>
+                `;
+                lateralEl.style.display = 'block';
+            }
+        }
+
         async function carregarVitrine() {
             const grade = document.getElementById('grade-produtos');
             try {
@@ -384,6 +421,7 @@
                 if (dados.atualizadoEm) {
                     document.getElementById('vitrine-data-update').textContent = ` (Atualizado em ${dados.atualizadoEm})`;
                 }
+                renderizarEventosPromocionais(dados.eventos || []);
                 atualizarContadores();
                 renderizarVitrine();
             } catch (err) {

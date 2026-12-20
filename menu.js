@@ -71,8 +71,12 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Como Criar Documentos Compatíveis com Word e Exportar PDF no LibreOffice', url: '/tutorial-libreoffice-pdf', tipo: 'Tutorial', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice word docx pdf curriculo escritorio gratis' },
 
     // Reviews de Programas, Sistemas & Jogos
-    { titulo: 'Review: HandBrake (Conversor e Compressor de Vídeos Open Source)', url: '/review-handbrake', tipo: 'Review • Novo', icone: 'bi-film', tags: 'handbrake conversor compressor video mp4 mkv h264 h265 hevc av1 nvenc reduzir tamanho video gratis open source' },
-    { titulo: 'Review: Brawl Stars no PC (Oficial via Google Play Games)', url: '/review-brawl-stars', tipo: 'Gameteca • Novo', icone: 'bi-stars', tags: 'brawl stars pc windows supercell id google play games wasd mouse 3v3 combate fute brawl gratis' },
+    { titulo: 'Review: CrystalDiskInfo (Saúde S.M.A.R.T. e Temperatura de SSD/HD)', url: '/review-crystaldiskinfo', tipo: 'Review • Novo', icone: 'bi-hdd-fill', tags: 'crystaldiskinfo crystal disk info saude ssd hd smart temperatura nvme sata diagnostico open source gratis' },
+    { titulo: 'Review: ShareX (Capturador de Tela, Prints, OCR e GIFs Open Source)', url: '/review-sharex', tipo: 'Review • Novo', icone: 'bi-crop', tags: 'sharex print screen capturar tela anotacoes desfoque ocr texto gif rolagem windows open source gratis' },
+    { titulo: 'Review: Rocket League Grátis no PC (Epic Games & Crossplay)', url: '/review-rocket-league', tipo: 'Gameteca • Novo', icone: 'bi-trophy-fill', tags: 'rocket league pc gratis epic games futebol carros crossplay requisitos camera controles' },
+    { titulo: 'Review Clássico: Portal 2 (2011) — Solo, Co-op e Universo Half-Life', url: '/review-portal-2', tipo: 'Gameteca • Novo', icone: 'bi-award-fill', tags: 'portal 2 valve coop cooperativo glados wheatley half life oficina steam steamos bazzite requisitos' },
+    { titulo: 'Review: HandBrake (Conversor e Compressor de Vídeos Open Source)', url: '/review-handbrake', tipo: 'Review', icone: 'bi-film', tags: 'handbrake conversor compressor video mp4 mkv h264 h265 hevc av1 nvenc reduzir tamanho video gratis open source' },
+    { titulo: 'Review: Brawl Stars no PC (Oficial via Google Play Games)', url: '/review-brawl-stars', tipo: 'Gameteca', icone: 'bi-stars', tags: 'brawl stars pc windows supercell id google play games wasd mouse 3v3 combate fute brawl gratis' },
     { titulo: 'Review: Clash Royale no PC (Oficial via Google Play Games)', url: '/review-clash-royale', tipo: 'Gameteca', icone: 'bi-trophy-fill', tags: 'clash royale pc windows supercell id google play games cartas estrategia arena deck gratis' },
     { titulo: 'Review: Google Play Games para PC (Oficial Google para Windows)', url: '/review-google-play-games-pc', tipo: 'Review • Novo', icone: 'bi-google-play', tags: 'google play games pc android windows oficial emulador virtualizacao clash of clans clash royale last war gratis' },
     { titulo: 'Review: Clash of Clans no PC (Oficial via Google Play Games)', url: '/review-clash-of-clans', tipo: 'Gameteca • Novo', icone: 'bi-shield-shaded', tags: 'clash of clans pc windows supercell id google play games estrategia vila guerra clas gratis' },
@@ -106,7 +110,7 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Review: LibreOffice (Suíte Office Gratuita Offline)', url: '/review-libreoffice', tipo: 'Review', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice office word excel powerpoint planilhas textos gratis' },
 
     // Seções do Portal
-    { titulo: 'Catálogo: Programas & Apps Essenciais (19 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
+    { titulo: 'Catálogo: Programas & Apps Essenciais (21 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
     { titulo: 'Gameteca Downtopia (Reviews de Jogos & Clássicos PC)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games reviews classicos requisitos pc gratis' },
     { titulo: 'Tutoriais & Guias Práticos (11 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas comparativo' },
     { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: '/vitrine', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }

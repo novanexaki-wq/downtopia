@@ -202,10 +202,34 @@ if ($lotesPorArquivo.Count -eq 1) {
 
 $produtos = @($produtosLista.ToArray())
 
+# Le tambem event_promotion*.csv (banners promocionais oficiais de campanhas AliExpress)
+$eventos = New-Object System.Collections.ArrayList
+$csvFiles = @(Get-ChildItem -Path $sourceFolder -File | Where-Object { $_.Extension -eq ".csv" -and $_.Name -match 'event_promotion' } | Sort-Object LastWriteTime -Descending)
+foreach ($csvFile in $csvFiles) {
+    $rowsCsv = Import-Csv -Path $csvFile.FullName
+    foreach ($row in $rowsCsv) {
+        $size = ($row.'promo size' + "").Trim()
+        $link = ($row.link + "").Trim()
+        $pic  = ($row.picture + "").Trim()
+        if ($size -and $link -and $pic) {
+            [void]$eventos.Add([PSCustomObject]@{
+                tamanho = $size
+                idioma = ($row.'promo language' + "").Trim()
+                trackingId = ($row.'tracking id' + "").Trim()
+                url = $link
+                imagem = $pic
+                arquivo = $csvFile.Name
+            })
+        }
+    }
+}
+
 $payload = [PSCustomObject]@{
     atualizadoEm = (Get-Date).ToString("dd/MM/yyyy HH:mm")
     total = $produtos.Count
     novidades = @($produtos | Where-Object { $_.novidade }).Count
+    totalEventos = $eventos.Count
+    eventos = @($eventos.ToArray())
     produtos = $produtos
 }
 
@@ -213,4 +237,4 @@ $json = $payload | ConvertTo-Json -Depth 5
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 [System.IO.File]::WriteAllText($outputJson, $json, $utf8NoBom)
 
-Write-Output "Sucesso! $($produtos.Count) produtos exportados ($($payload.novidades) novidades intercaladas com itens anteriores) para $outputJson"
+Write-Output "Sucesso! $($produtos.Count) produtos e $($eventos.Count) banners de campanha (event_promotion) exportados para $outputJson"
