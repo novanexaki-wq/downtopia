@@ -58,7 +58,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================================
 const CATALOGO_BUSCA_DOWNTOPIA = [
     // Guias & Tutoriais
-    { titulo: 'Rufus vs. Ventoy vs. Media Creation Tool (2026): Qual o Melhor?', url: '/tutorial-rufus-vs-ventoy-vs-media-creation-tool', tipo: 'Comparativo • Novo', icone: 'bi-usb-drive-fill', tags: 'rufus ventoy media creation tool comparativo pendrive bootavel windows 11 linux steamos qual escolher' },
+    { titulo: 'Quantos Gigas Pesam os Jogos Mais Populares no PC (2026)? Tabela SSD', url: '/tutorial-quantos-gigas-pesam-jogos-pc', tipo: 'Guia Gamer • Novo', icone: 'bi-hdd-stack-fill', tags: 'quantos gigas tem roblox free fire cs2 valorant fortnite lol rocket league tamanho jogos pc ssd liberar espaco wiztree' },
+    { titulo: 'qBittorrent É Seguro? Guia Completo de Configuração e Boas Práticas (2026)', url: '/tutorial-qbittorrent-seguro-configuracao', tipo: 'Segurança • Novo', icone: 'bi-shield-fill-check', tags: 'qbittorrent e seguro virus configuracao open source linux iso sha256 limite banda torrent legal' },
+    { titulo: 'Rufus vs. Ventoy vs. Media Creation Tool (2026): Qual o Melhor?', url: '/tutorial-rufus-vs-ventoy-vs-media-creation-tool', tipo: 'Comparativo', icone: 'bi-usb-drive-fill', tags: 'rufus ventoy media creation tool comparativo pendrive bootavel windows 11 linux steamos qual escolher' },
     { titulo: 'Como Saber se Meu PC Suporta o Windows 11 (TPM 2.0 e Secure Boot)', url: '/tutorial-pc-suporta-windows-11', tipo: 'Tutorial', icone: 'bi-shield-check', tags: 'windows 11 suporta compativel tpm 2.0 secure boot pc health check integridade bios ptt ftpm' },
     { titulo: 'Como Instalar o Windows 11 ou 10 pelo Pendrive Passo a Passo', url: '/tutorial-instalar-windows-pendrive', tipo: 'Tutorial', icone: 'bi-windows', tags: 'instalar windows 11 10 pendrive formatar iso microsoft ventoy rufus bios uefi boot' },
     { titulo: 'PC Novo ou Formatado: Top 10 Programas Gratuitos (Checklist)', url: '/tutorial-programas-pc-novo', tipo: 'Guia Definitivo', icone: 'bi-check2-square', tags: 'pc novo formatado windows essenciais checklist instalar primeiro 2026 gratis' },
@@ -71,7 +73,9 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Como Criar Documentos Compatíveis com Word e Exportar PDF no LibreOffice', url: '/tutorial-libreoffice-pdf', tipo: 'Tutorial', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice word docx pdf curriculo escritorio gratis' },
 
     // Reviews de Programas, Sistemas & Jogos
-    { titulo: 'Review: CrystalDiskInfo (Saúde S.M.A.R.T. e Temperatura de SSD/HD)', url: '/review-crystaldiskinfo', tipo: 'Review • Novo', icone: 'bi-hdd-fill', tags: 'crystaldiskinfo crystal disk info saude ssd hd smart temperatura nvme sata diagnostico open source gratis' },
+    { titulo: 'Review: WizTree (Analisador de Espaço em Disco SSD/HD em 5 Segundos)', url: '/review-wiztree', tipo: 'Review • Novo', icone: 'bi-pie-chart-fill', tags: 'wiztree espaco disco ssd hd cheio mft ntfs windirstat mapa visual pastas gigantes limpeza windows gratis portatil' },
+    { titulo: 'Review: Free Fire no PC (Oficial 2026 via Google Play Games)', url: '/review-free-fire', tipo: 'Gameteca • Novo', icone: 'bi-fire', tags: 'free fire pc garena google play games oficial windows battle royale contra squad 4v4 requisitos gratis teclado mouse' },
+    { titulo: 'Review: CrystalDiskInfo (Saúde S.M.A.R.T. e Temperatura de SSD/HD)', url: '/review-crystaldiskinfo', tipo: 'Review', icone: 'bi-hdd-fill', tags: 'crystaldiskinfo crystal disk info saude ssd hd smart temperatura nvme sata diagnostico open source gratis' },
     { titulo: 'Review: ShareX (Capturador de Tela, Prints, OCR e GIFs Open Source)', url: '/review-sharex', tipo: 'Review • Novo', icone: 'bi-crop', tags: 'sharex print screen capturar tela anotacoes desfoque ocr texto gif rolagem windows open source gratis' },
     { titulo: 'Review: Rocket League Grátis no PC (Epic Games & Crossplay)', url: '/review-rocket-league', tipo: 'Gameteca • Novo', icone: 'bi-trophy-fill', tags: 'rocket league pc gratis epic games futebol carros crossplay requisitos camera controles' },
     { titulo: 'Review Clássico: Portal 2 (2011) — Solo, Co-op e Universo Half-Life', url: '/review-portal-2', tipo: 'Gameteca • Novo', icone: 'bi-award-fill', tags: 'portal 2 valve coop cooperativo glados wheatley half life oficina steam steamos bazzite requisitos' },
@@ -110,9 +114,9 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Review: LibreOffice (Suíte Office Gratuita Offline)', url: '/review-libreoffice', tipo: 'Review', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice office word excel powerpoint planilhas textos gratis' },
 
     // Seções do Portal
-    { titulo: 'Catálogo: Programas & Apps Essenciais (21 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
+    { titulo: 'Catálogo: Programas & Apps Essenciais (22 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
     { titulo: 'Gameteca Downtopia (Reviews de Jogos & Clássicos PC)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games reviews classicos requisitos pc gratis' },
-    { titulo: 'Tutoriais & Guias Práticos (11 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas comparativo' },
+    { titulo: 'Tutoriais & Guias Práticos (13 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas comparativo' },
     { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: '/vitrine', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }
 ];
 
