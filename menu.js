@@ -58,7 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================================
 const CATALOGO_BUSCA_DOWNTOPIA = [
     // Guias & Tutoriais
-    { titulo: 'Quantos Gigas Pesam os Jogos Mais Populares no PC (2026)? Tabela SSD', url: '/tutorial-quantos-gigas-pesam-jogos-pc', tipo: 'Guia Gamer • Novo', icone: 'bi-hdd-stack-fill', tags: 'quantos gigas tem roblox free fire cs2 valorant fortnite lol rocket league tamanho jogos pc ssd liberar espaco wiztree' },
+    { titulo: 'Como Usar o Ventoy Passo a Passo (Pendrive Multiboot Windows 11 e Linux)', url: '/tutorial-ventoy-multiboot', tipo: 'Tutorial • Novo', icone: 'bi-layers-fill', tags: 'ventoy como usar passo a passo pendrive multiboot windows 11 linux secure boot mok manager gpt uefi mbr iso' },
+    { titulo: 'Google Play Games PC vs BlueStacks (2026): Qual É Mais Leve e Seguro?', url: '/tutorial-google-play-games-vs-bluestacks', tipo: 'Comparativo • Novo', icone: 'bi-google-play', tags: 'google play games pc vs bluestacks emulador leve seguro ban supercell clash royale clash of clans free fire last war whiteout survival' },
+    { titulo: 'PC ou Notebook Novo com Windows 11: 10 Configurações Essenciais (2026)', url: '/tutorial-configurar-pc-novo-windows-11', tipo: 'Windows 11 • Novo', icone: 'bi-sliders', tags: 'pc novo notebook windows 11 configurar primeiro dia bloatware privacidade hz monitor ssd crystaldiskinfo ponto restauracao' },
+    { titulo: 'Como Deixar o Roblox Mais Leve e Aumentar FPS em PC Fraco (2026)', url: '/tutorial-roblox-aumentar-fps-pc-fraco', tipo: 'Otimização • Novo', icone: 'bi-speedometer2', tags: 'roblox aumentar fps pc fraco travando lag leve grafico manual shift f5 limpar cache notebook' },
+    { titulo: 'Quantos Gigas Pesam os Jogos Mais Populares no PC (2026)? Tabela SSD', url: '/tutorial-quantos-gigas-pesam-jogos-pc', tipo: 'Guia Gamer', icone: 'bi-hdd-stack-fill', tags: 'quantos gigas tem roblox free fire cs2 valorant fortnite lol rocket league tamanho jogos pc ssd liberar espaco wiztree' },
     { titulo: 'qBittorrent É Seguro? Guia Completo de Configuração e Boas Práticas (2026)', url: '/tutorial-qbittorrent-seguro-configuracao', tipo: 'Segurança • Novo', icone: 'bi-shield-fill-check', tags: 'qbittorrent e seguro virus configuracao open source linux iso sha256 limite banda torrent legal' },
     { titulo: 'Rufus vs. Ventoy vs. Media Creation Tool (2026): Qual o Melhor?', url: '/tutorial-rufus-vs-ventoy-vs-media-creation-tool', tipo: 'Comparativo', icone: 'bi-usb-drive-fill', tags: 'rufus ventoy media creation tool comparativo pendrive bootavel windows 11 linux steamos qual escolher' },
     { titulo: 'Como Saber se Meu PC Suporta o Windows 11 (TPM 2.0 e Secure Boot)', url: '/tutorial-pc-suporta-windows-11', tipo: 'Tutorial', icone: 'bi-shield-check', tags: 'windows 11 suporta compativel tpm 2.0 secure boot pc health check integridade bios ptt ftpm' },
@@ -73,6 +77,7 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     { titulo: 'Como Criar Documentos Compatíveis com Word e Exportar PDF no LibreOffice', url: '/tutorial-libreoffice-pdf', tipo: 'Tutorial', icone: 'bi-file-earmark-richtext-fill', tags: 'libreoffice word docx pdf curriculo escritorio gratis' },
 
     // Reviews de Programas, Sistemas & Jogos
+    { titulo: 'Review: Whiteout Survival no PC (Oficial 2026 via Google Play Games)', url: '/review-whiteout-survival', tipo: 'Gameteca • Novo', icone: 'bi-snow2', tags: 'whiteout survival pc windows century games google play games fornalha estrategia sobrevivencia gelo alianca sincronizar conta gratis' },
     { titulo: 'Review: WizTree (Analisador de Espaço em Disco SSD/HD em 5 Segundos)', url: '/review-wiztree', tipo: 'Review • Novo', icone: 'bi-pie-chart-fill', tags: 'wiztree espaco disco ssd hd cheio mft ntfs windirstat mapa visual pastas gigantes limpeza windows gratis portatil' },
     { titulo: 'Review: Free Fire no PC (Oficial 2026 via Google Play Games)', url: '/review-free-fire', tipo: 'Gameteca • Novo', icone: 'bi-fire', tags: 'free fire pc garena google play games oficial windows battle royale contra squad 4v4 requisitos gratis teclado mouse' },
     { titulo: 'Review: CrystalDiskInfo (Saúde S.M.A.R.T. e Temperatura de SSD/HD)', url: '/review-crystaldiskinfo', tipo: 'Review', icone: 'bi-hdd-fill', tags: 'crystaldiskinfo crystal disk info saude ssd hd smart temperatura nvme sata diagnostico open source gratis' },
@@ -116,7 +121,7 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     // Seções do Portal
     { titulo: 'Catálogo: Programas & Apps Essenciais (22 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
     { titulo: 'Gameteca Downtopia (Reviews de Jogos & Clássicos PC)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games reviews classicos requisitos pc gratis' },
-    { titulo: 'Tutoriais & Guias Práticos (13 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas comparativo' },
+    { titulo: 'Tutoriais & Guias Práticos (17 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas comparativo' },
     { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: '/vitrine', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }
 ];
 

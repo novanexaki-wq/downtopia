@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aprenda como usar o Ventoy passo a passo em 2026 para criar um pendrive USB multiboot com Windows 11, Windows 10 e Linux sem reformatar — incluindo solução para Secure Boot (MOK Manager).">
+    <meta property="og:title" content="Como Usar o Ventoy Passo a Passo (2026): Pendrive Multiboot Windows 11 e Linux | Downtopia">
+    <meta property="og:description" content="Tutorial completo do Ventoy: instale uma única vez no pendrive em GPT/UEFI, arraste várias ISOs de Windows e Linux e resolva a tela de Secure Boot sem erro.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.downtopia.com.br/tutorial-ventoy-multiboot">
+    <meta property="og:image" content="https://www.downtopia.com.br/Screens/ventoy1.png">
+    <link rel="canonical" href="https://www.downtopia.com.br/tutorial-ventoy-multiboot">
+    <link rel="icon" type="image/png" href="Imagens/logotipo.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <title>Como Usar o Ventoy Passo a Passo (2026): Pendrive Multiboot Windows 11 e Linux | Downtopia</title>
+    <meta name="google-adsense-account" content="ca-pub-4463917848367701">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4463917848367701"
+         crossorigin="anonymous"></script>
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <script defer src="menu.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "headline": "Como Usar o Ventoy Passo a Passo (2026): Crie um Pendrive Multiboot com Windows 11 e Linux",
+          "description": "Guia ilustrado para instalar o Ventoy no pendrive em GPT/UEFI, copiar múltiplas ISOs de Windows 11, Windows 10 e Linux, resolver erro de Secure Boot (MOK Manager) e atualizar sem perder arquivos.",
+          "url": "https://www.downtopia.com.br/tutorial-ventoy-multiboot",
+          "image": "https://www.downtopia.com.br/Screens/ventoy1.png",
+          "datePublished": "2026-12-23",
+          "dateModified": "2026-12-23",
+          "inLanguage": "pt-BR",
+          "author": { "@type": "Organization", "name": "Downtopia" },
+          "publisher": { "@type": "Organization", "name": "Downtopia", "logo": { "@type": "ImageObject", "url": "https://www.downtopia.com.br/Imagens/logotipo.png" } }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.downtopia.com.br/" },
+            { "@type": "ListItem", "position": 2, "name": "Tutoriais", "item": "https://www.downtopia.com.br/tutoriais" },
+            { "@type": "ListItem", "position": 3, "name": "Como Usar o Ventoy (Pendrive Multiboot)", "item": "https://www.downtopia.com.br/tutorial-ventoy-multiboot" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Como resolver o erro Verification failed: (0x1A) Security Violation no Ventoy?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Essa tela azul aparece quando o Secure Boot da placa-mãe ainda não confia na chave do Ventoy. Pressione Enter em OK, selecione Enroll key from disk, abra a partição VTOYEFI, escolha o arquivo ENROLL_THIS_KEY_IN_MOKMANAGER.cer, confirme em Continue e Yes, e clique em Reboot. Você só precisa fazer isso uma única vez por computador."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Devo escolher GPT ou MBR ao instalar o Ventoy no pendrive?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Para PCs modernos e instalação de Windows 11, recomenda-se GPT (Option > Partition Style > GPT), que suporta discos acima de 2 TB e UEFI nativo. Se você também dá manutenção em computadores bem antigos com BIOS Legacy pura, MBR continua funcionando em UEFI e Legacy na maioria dos casos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qual o tamanho ideal de pendrive para usar com o Ventoy?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Um pendrive USB 3.0 de 32 GB ou 64 GB é o ponto ideal: uma ISO oficial do Windows 11 ocupa cerca de 5,5 GB a 6,5 GB, e uma ISO de Linux Mint ocupa cerca de 2,8 GB, sobrando espaço de folga para vários sistemas e drivers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Atualizar o Ventoy apaga minhas ISOs já copiadas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. Basta baixar a nova versão do Ventoy, abrir o Ventoy2Disk.exe e clicar no botão Update. Somente a pequena partição interna de boot é atualizada; suas ISOs e pastas permanecem intactas."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <section class="top-header">
+            <div class="interface">
+                <div class="logotipo">
+                    <a href="/">
+                        <img src="Imagens/logotipo.png" alt="Logotipo Downtopia" width="165" height="55">
+                    </a>                    
+                </div> 
+               
+                <div class="btn-social">
+                    <a href="mailto:novanexaki@gmail.com" aria-label="Enviar E-mail" class="social-btn" title="Fale por E-mail"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+                    <a href="/contato" aria-label="Página de Contato" class="social-btn" title="Contato"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i></a>
+                    <a href="/anuncie" aria-label="Anuncie no Downtopia" class="social-btn" title="Anuncie"><i class="bi bi-megaphone-fill" aria-hidden="true"></i></a>
+                </div> 
+            </div>                 
+        </section>
+
+        <section class="botton-header">
+            <div class="interface">
+                <nav aria-label="Navegação principal">
+                    <ul>
+                        <li><a href="/">HOME</a></li>
+                        <li><a href="/sobre">SOBRE</a></li>
+                        <li class="drop-hover"><a href="/programas-apps">CATEGORIAS<i class="bi bi-caret-down-fill" aria-hidden="true"></i></a>
+                            <div class="drop">
+                                <a href="/programas-apps">PROGRAMAS-APPS</a>
+                                <a href="/gameteca">GAMETECA</a>
+                                <a href="/tutoriais">TUTORIAIS</a>
+                                <a href="/vitrine">VITRINE</a>
+                            </div>
+                        </li>
+                        <li><a href="/anuncie">ANUNCIE</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    </header>
+
+    <main class="interface">
+        <div class="banner-topo-container">
+            <a href="/programas-apps" class="banner-topo-link" aria-label="Downtopia - Tecnologia, Downloads, Informação e Novidades">
+                <img src="Imagens/Banner-horizontal.png" alt="Banner Downtopia - Tecnologia, Downloads, Informação e Novidades" width="728" height="90" decoding="async">
+            </a>
+        </div>
+
+        <div class="conteiner-principal">
+            <aside class="conteiner-esquerdo">
+                <div class="sidebar-widget">
+                    <h3><i class="bi bi-star-fill" aria-hidden="true"></i> Boot &amp; Sistemas</h3>
+                    <ul class="sidebar-links">
+                        <li><a href="/review-ventoy">Ventoy Download Oficial</a></li>
+                        <li><a href="/review-rufus">Rufus Download Oficial</a></li>
+                        <li><a href="/tutorial-rufus-vs-ventoy-vs-media-creation-tool">Rufus vs Ventoy vs MCT</a></li>
+                        <li><a href="/tutorial-instalar-windows-pendrive">Instalar Windows pelo Pendrive</a></li>
+                        <li><a href="/tutorial-pc-suporta-windows-11">PC Suporta Windows 11?</a></li>
+                        <li><a href="/review-linux-mint">Review: Linux Mint</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <article class="conteiner-central review-artigo">
+                <nav class="breadcrumb" aria-label="Navegação estrutural">
+                    <a href="/">Início</a> &gt; 
+                    <a href="/tutoriais">Tutoriais</a> &gt; 
+                    <span>Como Usar o Ventoy (Pendrive Multiboot)</span>
+                </nav>
+
+                <header class="review-header">
+                    <div class="review-tags">
+                        <span class="feed-categoria">USB Multiboot &amp; Formatação</span>
+                        <span class="review-badge-dev"><i class="bi bi-layers-fill" aria-hidden="true"></i> Tutorial Completo 2026</span>
+                        <span class="review-data"><i class="bi bi-calendar3" aria-hidden="true"></i> 23/12/2026</span>
+                    </div>
+
+                    <h1>Como Usar o Ventoy Passo a Passo (2026): Crie um Pendrive Multiboot com Windows 11 e Linux</h1>
+                    <p class="review-subtitulo">Chega de formatar o pendrive toda vez que precisa trocar de sistema operacional. Aprenda a instalar o Ventoy uma única vez, copiar várias ISOs juntas (Windows 11, Windows 10, Linux Mint e ferramentas de resgate) e resolver a tela azul do Secure Boot em menos de 1 minuto.</p>
+                </header>
+
+                <div class="review-destaque-box">
+                    <div class="review-destaque-info">
+                        <h3><i class="bi bi-clipboard2-check-fill" aria-hidden="true"></i> O Que Você Vai Precisar Antes de Começar</h3>
+                        <ul>
+                            <li><strong>Pendrive USB 3.0 de 16 GB ou mais:</strong> recomendamos <strong>32 GB ou 64 GB</strong> para caber Windows 11 (~6 GB), Linux Mint (~3 GB) e ainda sobrar espaço para drivers e backups.</li>
+                            <li><strong>Ventoy oficial (open source):</strong> baixe somente pelo site oficial indicado no nosso <a href="/review-ventoy"><strong>Review e Download Oficial do Ventoy</strong></a>.</li>
+                            <li><strong>Arquivos ISO originais:</strong> tenha as imagens <code>.ISO</code> oficiais da Microsoft (Windows 11/10) ou de distribuições como <a href="/review-linux-mint">Linux Mint</a> e <a href="/review-bazzite-os">Bazzite OS</a>.</li>
+                            <li><strong>Backup do pendrive:</strong> a <em>primeira</em> instalação apaga todos os arquivos do pendrive. Depois disso, você nunca mais precisará formatá-lo para adicionar ou remover sistemas.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="review-conteudo">
+                    <h2>Visual da Tela Principal do Ventoy2Disk</h2>
+                    <div class="review-galeria-screens">
+                        <figure class="screen-item">
+                            <img src="Screens/ventoy1.png" alt="Janela do Ventoy2Disk no Windows exibindo o pendrive selecionado e os botões Install e Update" loading="lazy" decoding="async">
+                            <figcaption><i class="bi bi-usb-drive-fill" aria-hidden="true"></i> <span>Interface limpa do <strong>Ventoy2Disk</strong>: selecione o pendrive correto, ajuste GPT e Secure Boot no menu Option e clique em Install</span></figcaption>
+                        </figure>
+                    </div>
+
+                    <h2>Passo a Passo: Criando Seu Pendrive Multiboot no Ventoy</h2>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>Passo 1: Baixe e extraia o Ventoy oficial</h3>
+                            <p>Acesse o repositório oficial em <code>ventoy.net</code> (também linkado no nosso <a href="/review-ventoy">review do Ventoy</a>) e baixe o arquivo <code>ventoy-1.x.xx-windows.zip</code>. Clique com o botão direito no ZIP e extraia para uma pasta usando o <a href="/review-7zip"><strong>7-Zip</strong></a> ou o descompactador nativo do Windows. Em seguida, abra a pasta e execute o arquivo <strong><code>Ventoy2Disk.exe</code></strong> como Administrador.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 2: Conecte o pendrive e confirme a unidade correta</h3>
+                            <p>Conecte seu pendrive em uma porta USB traseira (direto na placa-mãe, se estiver em desktop). No campo <strong>Device</strong>, selecione exatamente o seu pendrive conferindo a letra e a capacidade (por exemplo, <code>32GB</code>). Se você conectou o pendrive depois de abrir o programa, clique no ícone de setas azuis ao lado para atualizar a lista.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 3: Ajuste o menu Option (GPT/UEFI e Secure Boot)</h3>
+                            <p>Antes de instalar, clique em <strong>Option</strong> na barra superior e confira dois pontos essenciais:</p>
+                            <ul>
+                                <li><strong>Secure Boot Support:</strong> deixe <strong>marcado</strong> (fundamental para placas-mãe modernas com Windows 11).</li>
+                                <li><strong>Partition Style:</strong> escolha <strong>GPT</strong> se for usar o pendrive em computadores modernos com UEFI (Windows 11/10 e Linux recentes). Deixe em <strong>MBR</strong> apenas se você dá manutenção frequente em PCs muito antigos sem UEFI.</li>
+                                <li><strong>Language:</strong> se preferir a interface em português, vá em <em>Language &gt; Portuguese (Brazil)</em>.</li>
+                            </ul>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 4: Clique em "Install" e aguarde a formatação inicial</h3>
+                            <p>Clique no botão <strong>Install</strong>. O Ventoy exibirá dois avisos consecutivos informando que todos os dados do pendrive selecionado serão apagados — confirme apenas se tiver certeza de que escolheu a unidade certa. Em menos de 15 segundos aparecerá a mensagem <em>"Congratulations! Ventoy has been successfully installed to the device."</em></p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 5: Copie e cole quantas ISOs quiser (sem programas extras!)</h3>
+                            <p>Abra o Explorador de Arquivos do Windows (<code>Win + E</code>): você verá uma partição normal chamada <strong>Ventoy</strong>. Agora basta <strong>copiar e colar seus arquivos <code>.ISO</code></strong> direto lá dentro — exatamente como se estivesse copiando fotos ou filmes! Você pode inclusive organizar em pastas (como <code>Windows</code>, <code>Linux</code> e <code>Resgate</code>), apenas <strong>evite acentos e espaços exagerados nos nomes dos arquivos</strong> (por exemplo: <code>Windows11_24H2_PTBR.iso</code> e <code>LinuxMint_22.iso</code>).</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 6: Dê boot pelo pendrive e escolha o sistema no menu</h3>
+                            <p>Reinicie o computador e pressione a tecla de menu de boot da sua placa-mãe ou notebook (<code>F12</code>, <code>F11</code>, <code>F8</code> ou <code>Esc</code>) para selecionar o pendrive USB. O menu do Ventoy listará automaticamente todas as ISOs encontradas: use as setas do teclado, aperte <strong>Enter</strong> na ISO desejada e escolha <strong>Boot in normal mode</strong>.</p>
+                        </div>
+                    </div>
+
+                    <h2>Como Resolver a Tela Azul "Security Violation" (Secure Boot / MOK Manager)</h2>
+                    <p>
+                        Em muitos notebooks e placas-mãe modernas com <strong>Secure Boot ativado</strong>, na <em>primeira vez</em> que você inicia o pendrive do Ventoy pode surgir um aviso azul escrito <strong><code>Verification failed: (0x1A) Security Violation</code></strong>. <strong>Isso não é vírus nem defeito</strong> — significa apenas que a placa-mãe pediu sua autorização manual para confiar na assinatura digital do Ventoy. Resolva em 30 segundos:
+                    </p>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>1. Pressione Enter em "OK" para abrir o MOK Management</h3>
+                            <p>Na tela de alerta vermelho/azul, aperte <strong>Enter</strong> em <em>OK</em>. Em seguida, pressione qualquer tecla para entrar no menu azul do <strong>Perform MOK management</strong>.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>2. Registre a chave oficial do pendrive (Enroll key from disk)</h3>
+                            <p>Selecione <strong>Enroll key from disk</strong> &gt; escolha a partição <strong><code>VTOYEFI</code></strong> &gt; selecione o arquivo <strong><code>ENROLL_THIS_KEY_IN_MOKMANAGER.cer</code></strong> &gt; escolha <strong>Continue</strong> &gt; confirme em <strong>Yes</strong>.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>3. Reinicie (Reboot) e pronto!</h3>
+                            <p>Selecione <strong>Reboot</strong>. A partir de agora, esse computador reconhecerá seu pendrive Ventoy instantaneamente com o Secure Boot ligado — sem precisar desativar a segurança na BIOS.</p>
+                        </div>
+                    </div>
+
+                    <h2>GPT vs. MBR no Ventoy: Qual Escolher?</h2>
+                    <div class="tabela-requisitos-wrapper">
+                        <table class="tabela-requisitos">
+                            <thead>
+                                <tr>
+                                    <th>Esquema de Partição</th>
+                                    <th>Melhor Cenário de Uso</th>
+                                    <th>Observação Prática</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>GPT (Recomendado)</strong></td>
+                                    <td>PCs modernos, UEFI, Windows 11 e SSDs/pendrives grandes</td>
+                                    <td>Padrão mais limpo para hardware atual (2015–2026)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>MBR (Compatibilidade)</strong></td>
+                                    <td>Bancada técnica que formata PCs antigos (BIOS Legacy) e novos</td>
+                                    <td>Funciona em Legacy e na maioria das placas UEFI, com limite de 2 TB</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Como Atualizar o Ventoy Sem Apagar Suas ISOs</h2>
+                    <p>
+                        Sempre que sair uma nova versão do Ventoy (com suporte a builds mais recentes do Windows 11 ou novos kernels Linux), basta baixar o novo pacote em <code>ventoy.net</code>, abrir o <code>Ventoy2Disk.exe</code>, conferir o pendrive conectado e clicar no botão <strong>Update</strong> (e não em <em>Install</em>). A atualização reescreve apenas a partição oculta de inicialização de 32 MB — todas as suas ISOs e arquivos pessoais continuam intactos.
+                    </p>
+
+                    <div class="review-apoio-box">
+                        <div class="apoio-icone">
+                            <i class="bi bi-windows" aria-hidden="true"></i>
+                        </div>
+                        <div class="apoio-conteudo">
+                            <h3>Pendrive Pronto? Siga o Guia de Instalação do Windows</h3>
+                            <p>Já colocou a ISO oficial do Windows 11 ou Windows 10 no seu pendrive Ventoy? Veja nosso passo a passo completo para configurar a ordem de boot, particionar o SSD e fazer uma instalação limpa sem perder dados.</p>
+                            <a href="/tutorial-instalar-windows-pendrive" class="apoio-link">
+                                Ler Guia: Como Instalar o Windows 11/10 pelo Pendrive <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <h2>Perguntas Frequentes (FAQ)</h2>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>Posso guardar pastas de drivers, fotos e arquivos comuns no mesmo pendrive do Ventoy?</h3>
+                            <p>Sim! O Ventoy ignora documentos, instaladores <code>.exe</code> e pastas comuns na hora do boot e lista apenas imagens bootáveis (<code>.ISO</code>, <code>.WIM</code>, <code>.IMG</code>, <code>.VHD</code>). Isso permite guardar os drivers de rede e o instalador do <a href="/review-brave">Brave</a> ou do <a href="/review-7zip">7-Zip</a> no mesmo pendrive.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Por que uma ISO de Windows não apareceu ou travou ao iniciar?</h3>
+                            <p>Os dois motivos mais comuns são: 1) arquivo ISO corrompido durante o download (sempre confira o hash SHA-256 como ensinamos no <a href="/tutorial-qbittorrent-seguro-configuracao">guia de verificação SHA-256</a>) ou 2) acentos/caracteres especiais no nome da pasta ou da ISO. Renomeie para um nome simples sem espaços ou acentos e teste novamente.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Quando vale mais a pena usar o Rufus em vez do Ventoy?</h3>
+                            <p>Se você precisa gravar uma imagem especial em modo DD (como a imagem de recuperação do <a href="/tutorial-steamos-instalacao">SteamOS</a>) ou aplicar os ajustes automáticos do Rufus para Windows 11 (criar conta local offline na hora), o <a href="/review-rufus"><strong>Rufus</strong></a> continua imbatível. Veja o confronto completo no nosso <a href="/tutorial-rufus-vs-ventoy-vs-media-creation-tool">comparativo Rufus vs. Ventoy vs. Media Creation Tool</a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artigo-compartilhar">
+                    <span class="compartilhar-texto"><i class="bi bi-share-fill" aria-hidden="true"></i> Esse guia salvou sua formatação? Compartilhe:</span>
+                    <div class="compartilhar-botoes">
+                        <button type="button" class="btn-share whatsapp" onclick="compartilharWhatsApp()"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</button>
+                        <button type="button" class="btn-share twitter-x" onclick="compartilharX()"><i class="bi bi-twitter-x" aria-hidden="true"></i> Postar no X</button>
+                        <button type="button" class="btn-share copiar" onclick="copiarLinkPagina(this)"><i class="bi bi-link-45deg" aria-hidden="true"></i> Copiar Link</button>
+                    </div>
+                </div>
+
+                <section class="veja-tambem-box" aria-label="Conteúdos relacionados">
+                    <h2><i class="bi bi-compass-fill" aria-hidden="true"></i> Veja Também na Downtopia</h2>
+                    <div class="veja-tambem-grid">
+                        <a href="/review-ventoy" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Download Oficial</span>
+                            <strong>Ventoy: Review e Link Oficial</strong>
+                            <span class="veja-sub">Ficha técnica completa, código aberto e link direto para ventoy.net.</span>
+                        </a>
+                        <a href="/tutorial-rufus-vs-ventoy-vs-media-creation-tool" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Comparativo</span>
+                            <strong>Rufus vs. Ventoy vs. Media Creation Tool</strong>
+                            <span class="veja-sub">Descubra qual ferramenta escolher para cada tipo de computador.</span>
+                        </a>
+                        <a href="/tutorial-configurar-pc-novo-windows-11" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Guia • Novo</span>
+                            <strong>10 Configurações Essenciais no Windows 11</strong>
+                            <span class="veja-sub">O que ajustar assim que o Windows novo iniciar pela primeira vez.</span>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="review-footer-nav">
+                    <a href="/tutoriais" class="btn-voltar">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar para Todos os Tutoriais
+                    </a>
+                </div>
+            </article>
+
+            <aside class="conteiner-direito">
+                <div class="sidebar-widget">
+                    <h3><i class="bi bi-megaphone-fill" aria-hidden="true"></i> Divulgue</h3>
+                    <p class="sidebar-desc">Alcance leitores apaixonados por tecnologia e games no Downtopia.</p>
+                    <a href="/anuncie" class="sidebar-cta">Conhecer Mídia Kit</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="interface">
+            <div class="footer-conteudo">
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia.</p>
+                <div class="footer-links">
+                    <a href="/">Início</a>
+                    <a href="/sobre">Sobre Nós</a>
+                    <a href="/politica-de-privacidade">Política de Privacidade</a>
+                    <a href="/termos-de-uso">Termos de Uso</a>
+                    <a href="/contato">Contato</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
