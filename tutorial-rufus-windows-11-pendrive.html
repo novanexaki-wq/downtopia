@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rufus Windows 11 (2026): guia completo para criar pendrive USB bootável GPT/UEFI com a ISO oficial da Microsoft, ativar conta local sem internet, entender a opção de TPM 2.0 e evitar erros na formatação.">
+    <meta property="og:title" content="Rufus Windows 11 (2026): Como Criar Pendrive Bootável GPT/UEFI e Conta Local | Downtopia">
+    <meta property="og:description" content="Configure o Rufus corretamente para instalar o Windows 11 pelo pendrive: ISO oficial, GPT/UEFI, conta local offline e avisos importantes sobre TPM 2.0 e Secure Boot.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.downtopia.com.br/tutorial-rufus-windows-11-pendrive">
+    <meta property="og:image" content="https://www.downtopia.com.br/Screens/Rufus.png">
+    <link rel="canonical" href="https://www.downtopia.com.br/tutorial-rufus-windows-11-pendrive">
+    <link rel="icon" type="image/png" href="Imagens/logotipo.png">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <title>Rufus Windows 11 (2026): Pendrive Bootável GPT/UEFI e Conta Local | Downtopia</title>
+    <meta name="google-adsense-account" content="ca-pub-4463917848367701">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4463917848367701"
+         crossorigin="anonymous"></script>
+    <script>
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+    <script defer src="menu.js"></script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "headline": "Rufus Windows 11 (2026): Como Criar Pendrive Bootável GPT/UEFI, Conta Local e Evitar Erros",
+          "description": "Tutorial passo a passo para gravar a ISO oficial do Windows 11 no pendrive usando o Rufus: esquema GPT/UEFI, opções de Experiência de Usuário (conta local, privacidade, TPM 2.0) e solução de erros comuns.",
+          "url": "https://www.downtopia.com.br/tutorial-rufus-windows-11-pendrive",
+          "image": "https://www.downtopia.com.br/Screens/Rufus.png",
+          "datePublished": "2026-12-27",
+          "dateModified": "2026-12-27",
+          "inLanguage": "pt-BR",
+          "author": { "@type": "Organization", "name": "Downtopia" },
+          "publisher": { "@type": "Organization", "name": "Downtopia", "logo": { "@type": "ImageObject", "url": "https://www.downtopia.com.br/Imagens/logotipo.png" } }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.downtopia.com.br/" },
+            { "@type": "ListItem", "position": 2, "name": "Tutoriais", "item": "https://www.downtopia.com.br/tutoriais" },
+            { "@type": "ListItem", "position": 3, "name": "Rufus Windows 11: Pendrive Bootável e Conta Local", "item": "https://www.downtopia.com.br/tutorial-rufus-windows-11-pendrive" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Qual esquema de partição escolher no Rufus para instalar o Windows 11?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Para o Windows 11, escolha sempre Esquema de partição GPT com Sistema de destino UEFI (não CSM). O formato GPT/UEFI é o padrão exigido pelo Windows 11 e compatível com Secure Boot e SSDs modernos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como usar o Rufus para instalar o Windows 11 com conta local (sem conta Microsoft)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Ao clicar em INICIAR com a ISO oficial do Windows 11 selecionada, o Rufus abre a janela Experiência de Usuário do Windows. Basta marcar a opção Remover a exigência de uma conta Microsoft online (e, se quiser, definir o nome do usuário local logo abaixo) antes de confirmar em OK."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Qual tamanho mínimo de pendrive preciso para gravar o Windows 11 no Rufus?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Use um pendrive de pelo menos 8 GB (recomendamos 16 GB ou 32 GB USB 3.0), pois a imagem ISO oficial do Windows 11 em português ocupa entre 5,5 GB e 6,5 GB."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Remover a verificação de TPM 2.0 no Rufus afeta jogos competitivos?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Sim, vale atenção: mesmo que o Windows 11 instale em um PC sem TPM 2.0 ou Secure Boot, sistemas anti-cheat rígidos como o Riot Vanguard (VALORANT) exigem TPM 2.0 e Secure Boot ativos no Windows 11 para abrir o jogo."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header>
+        <section class="top-header">
+            <div class="interface">
+                <div class="logotipo">
+                    <a href="/">
+                        <img src="Imagens/logotipo.png" alt="Logotipo Downtopia" width="165" height="55">
+                    </a>                    
+                </div> 
+               
+                <div class="btn-social">
+                    <a href="mailto:novanexaki@gmail.com" aria-label="Enviar E-mail" class="social-btn" title="Fale por E-mail"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+                    <a href="/contato" aria-label="Página de Contato" class="social-btn" title="Contato"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i></a>
+                    <a href="/anuncie" aria-label="Anuncie no Downtopia" class="social-btn" title="Anuncie"><i class="bi bi-megaphone-fill" aria-hidden="true"></i></a>
+                </div> 
+            </div>                 
+        </section>
+
+        <section class="botton-header">
+            <div class="interface">
+                <nav aria-label="Navegação principal">
+                    <ul>
+                        <li><a href="/">HOME</a></li>
+                        <li><a href="/sobre">SOBRE</a></li>
+                        <li class="drop-hover"><a href="/programas-apps">CATEGORIAS<i class="bi bi-caret-down-fill" aria-hidden="true"></i></a>
+                            <div class="drop">
+                                <a href="/programas-apps">PROGRAMAS-APPS</a>
+                                <a href="/gameteca">GAMETECA</a>
+                                <a href="/tutoriais">TUTORIAIS</a>
+                                <a href="/vitrine">VITRINE</a>
+                            </div>
+                        </li>
+                        <li><a href="/anuncie">ANUNCIE</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </section>
+    </header>
+
+    <main class="interface">
+        <div class="banner-topo-container">
+            <a href="/programas-apps" class="banner-topo-link" aria-label="Downtopia - Tecnologia, Downloads, Informação e Novidades">
+                <img src="Imagens/Banner-horizontal.png" alt="Banner Downtopia - Tecnologia, Downloads, Informação e Novidades" width="728" height="90" decoding="async">
+            </a>
+        </div>
+
+        <div class="conteiner-principal">
+            <aside class="conteiner-esquerdo">
+                <div class="sidebar-widget">
+                    <h3><i class="bi bi-star-fill" aria-hidden="true"></i> Windows 11 &amp; Boot</h3>
+                    <ul class="sidebar-links">
+                        <li><a href="/review-rufus">Rufus Download Oficial</a></li>
+                        <li><a href="/tutorial-rufus-usb">Configurar Rufus (Geral)</a></li>
+                        <li><a href="/tutorial-pc-suporta-windows-11">PC Suporta Windows 11?</a></li>
+                        <li><a href="/tutorial-instalar-windows-pendrive">Instalar Windows pelo Pendrive</a></li>
+                        <li><a href="/tutorial-configurar-pc-novo-windows-11">10 Ajustes no Windows 11</a></li>
+                        <li><a href="/tutorial-ventoy-multiboot">Pendrive Multiboot Ventoy</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <article class="conteiner-central review-artigo">
+                <nav class="breadcrumb" aria-label="Navegação estrutural">
+                    <a href="/">Início</a> &gt; 
+                    <a href="/tutoriais">Tutoriais</a> &gt; 
+                    <span>Rufus Windows 11: Pendrive Bootável e Conta Local</span>
+                </nav>
+
+                <header class="review-header">
+                    <div class="review-tags">
+                        <span class="feed-categoria">Windows 11 • USB Bootável</span>
+                        <span class="review-badge-dev"><i class="bi bi-usb-drive-fill" aria-hidden="true"></i> Guia Oficial 2026</span>
+                        <span class="review-data"><i class="bi bi-calendar3" aria-hidden="true"></i> 27/12/2026</span>
+                    </div>
+
+                    <h1>Rufus Windows 11 (2026): Como Criar Pendrive Bootável GPT/UEFI, Conta Local e Evitar Erros</h1>
+                    <p class="review-subtitulo">O Rufus é o utilitário gratuito mais procurado para instalar o Windows 11 pelo pendrive por um motivo claro: além de gravar a ISO oficial da Microsoft com máxima velocidade, ele oferece opções limpas de personalização — como criar uma conta local sem exigir login online. Aprenda a configurar cada campo sem errar.</p>
+                </header>
+
+                <div class="review-destaque-box">
+                    <div class="review-destaque-info">
+                        <h3><i class="bi bi-clipboard2-check-fill" aria-hidden="true"></i> Checklist Rápido Antes de Gravar o Pendrive</h3>
+                        <ul>
+                            <li><strong>Pendrive USB de 8 GB ou mais:</strong> recomendamos <strong>16 GB ou 32 GB USB 3.0</strong> (tudo no pendrive será apagado durante a gravação — faça backup antes).</li>
+                            <li><strong>Rufus oficial (portátil):</strong> baixe apenas pelo site oficial <code>rufus.ie</code> listado no nosso <a href="/review-rufus"><strong>Review e Download Oficial do Rufus</strong></a>.</li>
+                            <li><strong>ISO oficial do Windows 11:</strong> baixe diretamente de <code>microsoft.com/pt-br/software-download/windows11</code> (ou use o próprio botão <em>BAIXAR</em> dentro do Rufus, que puxa a ISO direto dos servidores oficiais da Microsoft).</li>
+                            <li><strong>Confira sua compatibilidade:</strong> se ainda não sabe se sua placa-mãe já está com TPM 2.0 e Secure Boot ativados, veja primeiro o guia <a href="/tutorial-pc-suporta-windows-11"><strong>Como Saber se Meu PC Suporta o Windows 11</strong></a>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="review-conteudo">
+                    <h2>Tela de Configuração do Rufus para Windows 11</h2>
+                    <div class="review-galeria-screens">
+                        <figure class="screen-item">
+                            <img src="Screens/Rufus.png" alt="Interface do Rufus no Windows com pendrive selecionado, imagem ISO e esquema de partição GPT/UEFI" loading="lazy" decoding="async">
+                            <figcaption><i class="bi bi-usb-drive-fill" aria-hidden="true"></i> <span>Configuração padrão segura no <strong>Rufus</strong> para Windows 11: imagem ISO oficial + <strong>GPT</strong> + <strong>UEFI (não CSM)</strong></span></figcaption>
+                        </figure>
+                    </div>
+
+                    <h2>Passo a Passo: Criando o Pendrive do Windows 11 no Rufus</h2>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>Passo 1: Conecte o pendrive e abra o Rufus oficial</h3>
+                            <p>Plugue o pendrive em uma porta USB confiável e execute o arquivo portátil do Rufus (ex.: <code>rufus-4.x.exe</code>). No campo <strong>Dispositivo</strong>, confira se o nome e o tamanho correspondem exatamente ao seu pendrive.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 2: Selecione (ou baixe) a ISO oficial do Windows 11</h3>
+                            <p>Em <strong>Seleção de boot</strong>, deixe em <em>Disco ou imagem ISO</em> e clique em <strong>SELECIONAR</strong> para escolher o arquivo <code>Win11_24H2_BrazilianPortuguese_x64.iso</code> que você baixou da Microsoft. <em>Dica:</em> clicando na setinha ao lado de <em>SELECIONAR</em>, você também pode escolher <strong>BAIXAR</strong> para puxar a ISO oficial da Microsoft sem sair do programa.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 3: Confirme GPT e UEFI (não CSM)</h3>
+                            <p>Mantenha <strong>Opção de imagem</strong> em <em>Instalação padrão do Windows</em>. Em <strong>Esquema de partição</strong>, selecione <strong>GPT</strong> — o campo <strong>Sistema de destino</strong> mudará automaticamente para <strong>UEFI (não CSM)</strong>. Não mude o sistema de arquivos (o Rufus gerencia NTFS/UEFI:NTFS automaticamente para arquivos <code>install.wim</code> maiores que 4 GB).</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 4: Configure a janela "Experiência de Usuário do Windows"</h3>
+                            <p>Clique em <strong>INICIAR</strong>. Antes de formatar o pendrive, o Rufus abrirá sua janela mais famosa — <strong>Experiência de Usuário do Windows</strong>. Veja exatamente o que marcar e o que exige cuidado na tabela abaixo!</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>Passo 5: Aguarde o "PRONTO" verde e inicie a instalação</h3>
+                            <p>Clique em <strong>OK</strong>, confirme o aviso de formatação do pendrive e aguarde de 4 a 10 minutos até a barra inferior ficar totalmente verde com o texto <strong>PRONTO</strong>. Depois, feche o Rufus, ejete o pendrive com segurança e siga o nosso <a href="/tutorial-instalar-windows-pendrive"><strong>Passo a Passo Para Instalar o Windows 11 pelo Pendrive</strong></a>.</p>
+                        </div>
+                    </div>
+
+                    <h2>Guia da Janela "Experiência de Usuário do Windows" no Rufus</h2>
+                    <div class="tabela-requisitos-wrapper">
+                        <table class="tabela-requisitos">
+                            <thead>
+                                <tr>
+                                    <th>Opção no Rufus</th>
+                                    <th>O Que Faz na Prática</th>
+                                    <th>Recomendação Downtopia</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Remover exigência de conta Microsoft online</strong></td>
+                                    <td>Permite concluir a instalação do Windows 11 criando uma <strong>conta local offline</strong> sem precisar de internet nem e-mail Microsoft na hora</td>
+                                    <td><strong>Recomendado</strong> para quem prefere privacidade e instalação rápida</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Criar conta local com o mesmo nome</strong></td>
+                                    <td>Pré-preenche o nome da pasta de usuário (ex.: <code>C:\Users\Joao</code>) sem abreviações estranhas</td>
+                                    <td><strong>Útil</strong> (evite acentos e espaços no nome)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Desabilitar coleta de dados (pular perguntas de privacidade)</strong></td>
+                                    <td>Já define automaticamente "Não" nas telas de telemetria e anúncios da primeira inicialização</td>
+                                    <td><strong>Recomendado</strong> (poupa tempo e melhora privacidade)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Desabilitar criptografia automática BitLocker</strong></td>
+                                    <td>Impede que o Windows criptografe o disco sozinho sem você anotar a chave de recuperação</td>
+                                    <td><strong>Opcional</strong> — útil em PCs domésticos; se deixar ligado, salve a chave</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Remover requisito de 4 GB+ RAM, Secure Boot e TPM 2.0</strong></td>
+                                    <td>Ignora o bloqueio de instalação em PCs mais antigos sem TPM 2.0 oficial</td>
+                                    <td><strong>Use só se o PC for antigo</strong> (leia o aviso técnico abaixo!)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Aviso Técnico Honesto Sobre o Bypass de TPM 2.0 e Secure Boot</h2>
+                    <div class="review-apoio-box">
+                        <div class="apoio-icone">
+                            <i class="bi bi-shield-exclamation" aria-hidden="true"></i>
+                        </div>
+                        <div class="apoio-conteudo">
+                            <h3>Antes de Marcar a Opção de Remover TPM 2.0, Saiba Disso:</h3>
+                            <p>Se o seu computador <strong>já suporta TPM 2.0 e Secure Boot</strong> (a maioria dos PCs de 2018 em diante — basta ativar <em>Intel PTT</em> ou <em>AMD fTPM</em> na BIOS), <strong>deixe essa caixinha desmarcada</strong> e use a instalação 100% padrão. Em PCs antigos onde o bypass é usado, jogos com anti-cheat rígido como <a href="/review-valorant"><strong>VALORANT (Riot Vanguard)</strong></a> podem se recusar a abrir sem TPM 2.0/Secure Boot ativos, e grandes atualizações anuais do Windows podem exigir nova atualização via ISO. Para máquinas muito antigas com 4 GB de RAM, considere também testar o <a href="/review-linux-mint"><strong>Linux Mint</strong></a>.</p>
+                            <a href="/tutorial-pc-suporta-windows-11" class="apoio-link">
+                                Conferir Como Ativar TPM 2.0 e Secure Boot na BIOS <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <h2>3 Erros Comuns no Rufus Windows 11 (e Como Resolver)</h2>
+                    <div class="passos-lista-detalhada">
+                        <div class="passo-detalhado">
+                            <h3>1. "O Windows não pode ser instalado neste disco — o disco selecionado tem tabela MBR"</h3>
+                            <p>Acontece quando você deu boot em modo UEFI (GPT), mas o SSD/HD antigo ainda estava formatado em MBR. Se você já fez backup completo de tudo naquele disco, na tela de seleção de partições do instalador basta excluir as partições antigas do SSD de destino e clicar em <em>Avançar</em> no espaço não alocado — o instalador converte para GPT automaticamente.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>2. Pendrive não aparece no menu de Boot da placa-mãe</h3>
+                            <p>Confira se o modo <strong>UEFI Boot</strong> está ativo na BIOS e se você escolheu <strong>GPT / UEFI</strong> no Rufus. Em notebooks muito antigos sem UEFI, refaça o pendrive escolhendo <em>MBR / BIOS (ou UEFI-CSM)</em>.</p>
+                        </div>
+                        <div class="passo-detalhado">
+                            <h3>3. Erro ao copiar arquivos durante a instalação (ISO corrompida ou pendrive defeituoso)</h3>
+                            <p>Sempre baixe a ISO diretamente da Microsoft e evite pendrives falsificados ou muito gastos. Se quiser carregar <em>várias</em> ISOs (Windows 11, Windows 10 e Linux Mint) no mesmo pendrive sem precisar regravar toda vez, conheça o nosso <a href="/tutorial-ventoy-multiboot"><strong>Tutorial do Ventoy Multiboot</strong></a>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="artigo-compartilhar">
+                    <span class="compartilhar-texto"><i class="bi bi-share-fill" aria-hidden="true"></i> Esse guia ajudou na formatação do Windows 11? Compartilhe:</span>
+                    <div class="compartilhar-botoes">
+                        <button type="button" class="btn-share whatsapp" onclick="compartilharWhatsApp()"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</button>
+                        <button type="button" class="btn-share twitter-x" onclick="compartilharX()"><i class="bi bi-twitter-x" aria-hidden="true"></i> Postar no X</button>
+                        <button type="button" class="btn-share copiar" onclick="copiarLinkPagina(this)"><i class="bi bi-link-45deg" aria-hidden="true"></i> Copiar Link</button>
+                    </div>
+                </div>
+
+                <section class="veja-tambem-box" aria-label="Conteúdos relacionados">
+                    <h2><i class="bi bi-compass-fill" aria-hidden="true"></i> Veja Também na Downtopia</h2>
+                    <div class="veja-tambem-grid">
+                        <a href="/review-rufus" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Download Oficial</span>
+                            <strong>Rufus Download Oficial (rufus.ie)</strong>
+                            <span class="veja-sub">Análise técnica completa, versão portátil e link oficial verificado.</span>
+                        </a>
+                        <a href="/tutorial-configurar-pc-novo-windows-11" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Pós-Formatação</span>
+                            <strong>10 Configurações Essenciais no Windows 11</strong>
+                            <span class="veja-sub">O que ajustar assim que o Windows 11 recém-instalado ligar pela primeira vez.</span>
+                        </a>
+                        <a href="/tutorial-programas-pc-novo" class="veja-tambem-card">
+                            <span class="veja-tambem-tag">Checklist Interativo</span>
+                            <strong>PC Novo ou Formatado: Top 10 Programas</strong>
+                            <span class="veja-sub">Instale apenas utilitários gratuitos e oficiais após formatar.</span>
+                        </a>
+                    </div>
+                </section>
+
+                <div class="review-footer-nav">
+                    <a href="/tutoriais" class="btn-voltar">
+                        <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar para Todos os Tutoriais
+                    </a>
+                </div>
+            </article>
+
+            <aside class="conteiner-direito">
+                <div class="sidebar-widget">
+                    <h3><i class="bi bi-megaphone-fill" aria-hidden="true"></i> Divulgue</h3>
+                    <p class="sidebar-desc">Alcance leitores apaixonados por tecnologia e games no Downtopia.</p>
+                    <a href="/anuncie" class="sidebar-cta">Conhecer Mídia Kit</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="interface">
+            <div class="footer-conteudo">
+                <p>&copy; 2026 Downtopia - Todos os direitos reservados. Mantido por Al. Soluções em Engenharia.</p>
+                <div class="footer-links">
+                    <a href="/">Início</a>
+                    <a href="/sobre">Sobre Nós</a>
+                    <a href="/politica-de-privacidade">Política de Privacidade</a>
+                    <a href="/termos-de-uso">Termos de Uso</a>
+                    <a href="/contato">Contato</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
