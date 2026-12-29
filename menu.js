@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================================
 const CATALOGO_BUSCA_DOWNTOPIA = [
     // Guias & Tutoriais
+    { titulo: 'Servidor NAS Pessoal (2026): O Que É, Nuvem Doméstica e Qual Modelo Escolher', url: '/tutorial-servidor-nas-pessoal-nuvem-domestica', tipo: 'Hardware & NAS • Novo', icone: 'bi-hdd-network-fill', tags: 'servidor nas pessoal nuvem domestica privada sem mensalidade qnap ts-464c mini nas case hd ssd raid backup rede local jonsbo truenas vitrine' },
     { titulo: 'Rufus Windows 11 (2026): Como Criar Pendrive Bootável GPT/UEFI e Conta Local', url: '/tutorial-rufus-windows-11-pendrive', tipo: 'Windows 11 • Novo', icone: 'bi-usb-drive-fill', tags: 'rufus windows 11 pendrive bootavel gpt uefi conta local offline sem conta microsoft tpm 2.0 secure boot iso formatar' },
     { titulo: 'Como Jogar Clash Royale no PC Sem Lag (2026): Atalhos 1–4 e Ajustes', url: '/tutorial-clash-royale-pc-atalhos-sem-lag', tipo: 'Supercell PC • Novo', icone: 'bi-keyboard-fill', tags: 'clash royale pc sem lag travando atalhos teclado 1 2 3 4 tela cheia f11 supercell id google play games configurar' },
     { titulo: 'Como Usar o Ventoy Passo a Passo (Pendrive Multiboot Windows 11 e Linux)', url: '/tutorial-ventoy-multiboot', tipo: 'Tutorial • Novo', icone: 'bi-layers-fill', tags: 'ventoy como usar passo a passo pendrive multiboot windows 11 linux secure boot mok manager gpt uefi mbr iso' },
@@ -125,7 +126,7 @@ const CATALOGO_BUSCA_DOWNTOPIA = [
     // Seções do Portal
     { titulo: 'Catálogo: Programas & Apps Essenciais (22 Softwares)', url: '/programas-apps', tipo: 'Categoria', icone: 'bi-grid-3x3-gap-fill', tags: 'programas apps downloads gratuitos windows catalogo' },
     { titulo: 'Gameteca Downtopia (Reviews de Jogos & Clássicos PC)', url: '/gameteca', tipo: 'Categoria', icone: 'bi-controller', tags: 'gameteca jogos games reviews classicos requisitos pc gratis' },
-    { titulo: 'Tutoriais & Guias Práticos (19 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas comparativo' },
+    { titulo: 'Tutoriais & Guias Práticos (20 Guias Ilustrados)', url: '/tutoriais', tipo: 'Categoria', icone: 'bi-journal-check', tags: 'tutoriais guias passo a passo aprender dicas comparativo' },
     { titulo: 'Vitrine Downtopia (Achados, Periféricos & Cupons)', url: '/vitrine', tipo: 'Ofertas', icone: 'bi-bag-heart-fill', tags: 'vitrine ofertas promocoes cupons aliexpress perifericos hardware gadgets setup gamer' }
 ];
 
