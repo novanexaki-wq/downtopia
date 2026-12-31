@@ -339,9 +339,10 @@ def publish_instagram():
         print("Nenhum post 'pronto' na fila para publicar.")
         return
 
-    fname = Path(target["imagemPost"]).name
+    fname = str(target["imagemPost"]).replace("\\", "/").split("/")[-1]
     image_url = f"{base_url}/Imagens/posts/vitrine/{fname}"
-    caption_path = POSTS_DIR / Path(target["legendaArquivo"]).name
+    txt_name = str(target["legendaArquivo"]).replace("\\", "/").split("/")[-1]
+    caption_path = POSTS_DIR / txt_name
     caption = caption_path.read_text(encoding="utf-8")
 
     # Wait briefly if Vercel deploy is still rolling out
