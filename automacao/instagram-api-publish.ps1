@@ -12,6 +12,7 @@
 #>
 param(
     [int]$Quantidade = 1,
+    [string]$ProductId = "",
     [switch]$Simular
 )
 
@@ -69,8 +70,13 @@ if (-not (Test-Path $filaPath)) {
     exit 1
 }
 
-$fila = @(Get-Content $filaPath -Raw -Encoding UTF8 | ConvertFrom-Json)
-$pendentes = @($fila | Where-Object { $_.status -eq "pronto" } | Select-Object -First $Quantidade)
+$rawFila = Get-Content $filaPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$fila = if ($rawFila -is [System.Array]) { $rawFila } else { @($rawFila) }
+if ($ProductId) {
+    $pendentes = @($fila | Where-Object { $_.id -eq $ProductId -and $_.status -eq "pronto" } | Select-Object -First 1)
+} else {
+    $pendentes = @($fila | Where-Object { $_.status -eq "pronto" } | Select-Object -First $Quantidade)
+}
 
 if ($pendentes.Count -eq 0) {
     Write-Output "Nenhum post com status 'pronto' na fila."
@@ -88,14 +94,24 @@ foreach ($item in $pendentes) {
         continue
     }
 
-    Write-Output "1/2 Criando container de midia no Instagram para $fileName..."
+    Write-Output "1/2 Criando container de midia no Instagram para $fileName ($imageUrl)..."
     $createUri = "$igApiHost/v22.0/$igUserId/media"
     $createBody = @{
         image_url    = $imageUrl
         caption      = $caption
         access_token = $token
     }
-    $container = Invoke-RestMethod -Uri $createUri -Method Post -Body $createBody -TimeoutSec 30
+    try {
+        $container = Invoke-RestMethod -Uri $createUri -Method Post -Body $createBody -TimeoutSec 30
+    } catch {
+        $errBody = ""
+        if ($_.Exception.Response) {
+            $sr = New-Object System.IO.StreamReader($_.Exception.Response.GetResponseStream())
+            $errBody = $sr.ReadToEnd()
+            $sr.Close()
+        }
+        throw "Erro Meta API ao criar container: $errBody | $_"
+    }
     if (-not $container.id) { throw "Falha ao criar container de midia." }
 
     Start-Sleep -Seconds 4
@@ -116,5 +132,5 @@ foreach ($item in $pendentes) {
 
 if (-not $Simular) {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-    [System.IO.File]::WriteAllText($filaPath, ($fila | ConvertTo-Json -Depth 5), $utf8NoBom)
+    [System.IO.File]::WriteAllText($filaPath, (ConvertTo-Json -InputObject $fila -Depth 5), $utf8NoBom)
 }
