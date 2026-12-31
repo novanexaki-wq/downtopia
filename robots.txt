@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /automacao/
+Disallow: /*.ps1$
+Disallow: /*.md$
+Disallow: /feed*.xml$
 
 Sitemap: https://www.downtopia.com.br/sitemap.xml
