@@ -101,36 +101,37 @@ def load_font(size: int, bold: bool = False):
 
 def render_creative(prod: dict, out_png: Path, short_code: str):
     W, H = 1080, 1080
-    img = Image.new("RGB", (W, H), (14, 11, 34))
+    # Paleta midnight-slate suave e sofisticada (alinhada aos carrosseis editoriais)
+    img = Image.new("RGB", (W, H), (22, 26, 44))
     draw = ImageDraw.Draw(img)
 
-    # Top neon strip
-    draw.rectangle([0, 0, W, 10], fill=(0, 229, 255))
+    # Subtle 6px editorial hairline top strip
+    draw.rectangle([0, 0, W, 6], fill=(134, 197, 232))
 
     # Downtopia logo
     if LOGO_PATH.exists():
         logo = Image.open(LOGO_PATH).convert("RGBA")
-        lw = 270
+        lw = 225
         lh = int(logo.height * (lw / logo.width))
         logo = logo.resize((lw, lh), Image.LANCZOS)
-        img.paste(logo, (54, 34), logo)
+        img.paste(logo, (58, 38), logo)
 
-    f_badge = load_font(20, True)
-    f_cat = load_font(18, True)
-    f_title = load_font(30, True)
-    f_strike = load_font(24, False)
-    f_price = load_font(56, True)
-    f_meta = load_font(21, True)
-    f_code = load_font(34, True)
-    f_footer = load_font(26, True)
+    f_badge = load_font(18, True)
+    f_cat = load_font(17, True)
+    f_title = load_font(29, True)
+    f_strike = load_font(22, False)
+    f_price = load_font(54, True)
+    f_meta = load_font(20, True)
+    f_code = load_font(32, True)
+    f_footer = load_font(24, True)
 
-    # Store badge
-    draw.rounded_rectangle([740, 44, 1026, 88], radius=22, fill=(230, 46, 4))
-    draw.text((883, 66), f"OFERTA {prod['loja'].upper()}", fill="white", font=f_badge, anchor="mm")
+    # Store badge (soft frosted pill)
+    draw.rounded_rectangle([730, 44, 1022, 86], radius=21, fill=(38, 46, 74), outline=(134, 197, 232), width=2)
+    draw.text((876, 65), f"VITRINE • {prod['loja'].upper()}", fill=(244, 246, 252), font=f_badge, anchor="mm")
 
-    # White product frame
+    # Clean off-white product frame
     fx, fy, fw, fh = 110, 148, 860, 445
-    draw.rounded_rectangle([fx, fy, fx + fw, fy + fh], radius=28, fill="white", outline=(0, 229, 255), width=4)
+    draw.rounded_rectangle([fx, fy, fx + fw, fy + fh], radius=26, fill=(250, 251, 255), outline=(130, 146, 185), width=2)
 
     try:
         req = urllib.request.Request(prod["imagem"], headers={"User-Agent": "Mozilla/5.0"})
@@ -144,15 +145,14 @@ def render_creative(prod: dict, out_png: Path, short_code: str):
     except Exception as e:
         print(f"Aviso imagem {prod['id']}: {e}")
 
-    # Discount badge
+    # Soft rose discount badge
     if prod.get("descontoNumerico", 0) > 0:
-        draw.rounded_rectangle([776, 168, 950, 220], radius=26, fill=(255, 42, 133))
-        draw.text((863, 194), f"-{prod['descontoNumerico']}% OFF", fill="white", font=load_font(24, True), anchor="mm")
+        draw.rounded_rectangle([776, 168, 950, 218], radius=25, fill=(214, 112, 146))
+        draw.text((863, 193), f"-{prod['descontoNumerico']}% OFF", fill="white", font=load_font(22, True), anchor="mm")
 
     # Category + title
-    draw.text((64, 622), prod["categoriaLabel"].upper(), fill=(0, 229, 255), font=f_cat)
+    draw.text((64, 622), prod["categoriaLabel"].upper(), fill=(134, 197, 232), font=f_cat)
     titulo = prod["titulo"][:74] + ("..." if len(prod["titulo"]) > 74 else "")
-    # Wrap cleanly into 2 lines
     words, lines, cur = titulo.split(), [], ""
     for w in words:
         test = (cur + " " + w).strip()
@@ -163,18 +163,18 @@ def render_creative(prod: dict, out_png: Path, short_code: str):
             cur = w
     if cur:
         lines.append(cur)
-    draw.text((64, 654), "\n".join(lines[:2]), fill="white", font=f_title, spacing=8)
+    draw.text((64, 654), "\n".join(lines[:2]), fill=(244, 246, 252), font=f_title, spacing=8)
 
-    # Price card
-    draw.rounded_rectangle([64, 756, 1016, 930], radius=22, fill=(22, 18, 48), outline=(193, 45, 230), width=2)
+    # Frosted slate price card
+    draw.rounded_rectangle([64, 756, 1016, 930], radius=22, fill=(30, 37, 60), outline=(115, 130, 170), width=2)
     if prod.get("precoOriginal") and prod["precoOriginal"] != prod["precoAtual"]:
         old_txt = f"De {prod['precoOriginal']}"
-        draw.text((94, 774), old_txt, fill=(195, 200, 225), font=f_strike)
+        draw.text((94, 774), old_txt, fill=(182, 192, 216), font=f_strike)
         bbox = draw.textbbox((94, 774), old_txt, font=f_strike)
         mid_y = (bbox[1] + bbox[3]) // 2
-        draw.line([(bbox[0], mid_y), (bbox[2], mid_y)], fill=(195, 200, 225), width=2)
+        draw.line([(bbox[0], mid_y), (bbox[2], mid_y)], fill=(182, 192, 216), width=2)
 
-    draw.text((90, 806), prod["precoAtual"], fill=(0, 245, 168), font=f_price)
+    draw.text((90, 806), prod["precoAtual"], fill=(118, 216, 182), font=f_price)
 
     meta = []
     if prod.get("vendasNumerico", 0) > 0:
@@ -183,15 +183,15 @@ def render_creative(prod: dict, out_png: Path, short_code: str):
     if prod.get("avaliacao"):
         meta.append(f"Avaliação {prod['avaliacao']}")
     if meta:
-        draw.text((94, 886), "  •  ".join(meta), fill=(255, 210, 63), font=f_meta)
+        draw.text((94, 886), "  •  ".join(meta), fill=(224, 194, 132), font=f_meta)
 
-    draw.text((986, 788), "CÓD. VITRINE", fill=(195, 200, 225), font=f_cat, anchor="ra")
-    draw.text((986, 818), short_code, fill=(0, 229, 255), font=f_code, anchor="ra")
-    draw.text((986, 868), "downtopia.com.br/vitrine", fill=(195, 200, 225), font=load_font(18, False), anchor="ra")
+    draw.text((986, 788), "CÓD. VITRINE", fill=(182, 192, 216), font=f_cat, anchor="ra")
+    draw.text((986, 818), short_code, fill=(134, 197, 232), font=f_code, anchor="ra")
+    draw.text((986, 868), "downtopia.com.br/vitrine", fill=(182, 192, 216), font=load_font(17, False), anchor="ra")
 
-    # Footer CTA pill
-    draw.rounded_rectangle([110, 962, 970, 1030], radius=34, fill=(193, 45, 230))
-    draw.text((540, 996), "LINK NA BIO • DOWNTOPIA.COM.BR/VITRINE", fill="white", font=f_footer, anchor="mm")
+    # Refined editorial footer CTA pill
+    draw.rounded_rectangle([110, 960, 970, 1024], radius=32, fill=(44, 53, 86), outline=(134, 197, 232), width=2)
+    draw.text((540, 992), "Link na bio  •  downtopia.com.br/vitrine", fill=(244, 246, 252), font=f_footer, anchor="mm")
 
     POSTS_DIR.mkdir(parents=True, exist_ok=True)
     img.save(out_png, "PNG")
