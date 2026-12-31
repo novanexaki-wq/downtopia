@@ -1,0 +1,64 @@
+name: Automacao Vitrine & Instagram (AliExpress API)
+
+on:
+  schedule:
+    # Roda automaticamente 2x por dia: 11:00 BRT (14:00 UTC) e 19:00 BRT (22:00 UTC)
+    - cron: '0 14,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vitrine-e-instagram:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python e Pillow
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias de imagem
+        run: pip install --quiet pillow
+
+      - name: Sincronizar ofertas tech AliExpress API e gerar criativos
+        env:
+          RUN_MODE: sync
+          ALIEXPRESS_APP_KEY: ${{ secrets.ALIEXPRESS_APP_KEY }}
+          ALIEXPRESS_APP_SECRET: ${{ secrets.ALIEXPRESS_APP_SECRET }}
+          ALIEXPRESS_TRACKING_ID: ${{ secrets.ALIEXPRESS_TRACKING_ID }}
+        run: python automacao/sync_cloud.py
+
+      - name: Publicar atualizacoes da Vitrine e Criativos na Vercel
+        id: push_vitrine
+        run: |
+          git config user.name "Downtopia Vitrine Bot"
+          git config user.email "actions@github.com"
+
+          if ! git diff --quiet vitrine-dados.json Imagens/posts/vitrine/ || [ -n "$(git status --porcelain Imagens/posts/vitrine/)" ]; then
+            git add vitrine-dados.json Imagens/posts/vitrine/
+            git commit -m "Atualiza Vitrine Tech e criativos automaticamente ($(date -u '+%d/%m/%Y %H:%M UTC'))"
+            git push
+            echo "Vitrine e criativos publicados com sucesso!"
+          else
+            echo "Nenhuma alteracao nova na Vitrine nesta execucao."
+          fi
+
+      - name: Publicar proximo post da fila no Instagram (@novanexaki)
+        env:
+          RUN_MODE: publish
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          SITE_BASE_URL: https://www.downtopia.com.br
+        run: python automacao/sync_cloud.py
+
+      - name: Salvar status de publicacao na fila
+        run: |
+          if ! git diff --quiet Imagens/posts/vitrine/fila-posts.json; then
+            git add Imagens/posts/vitrine/fila-posts.json
+            git commit -m "Marca post publicado no Instagram ($(date -u '+%d/%m/%Y %H:%M UTC'))"
+            git push
+          fi
