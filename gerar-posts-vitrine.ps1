@@ -108,24 +108,24 @@ foreach ($prod in $selecionados) {
     $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
     $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
 
-    # Fundo cyberpunk Downtopia
-    $bgBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush((New-Object System.Drawing.Rectangle(0,0,$size,$size)), [System.Drawing.Color]::FromArgb(255, 11, 11, 30), [System.Drawing.Color]::FromArgb(255, 34, 10, 62), 135)
+    # Fundo editorial midnight-slate suave (sofisticado e harmonico com o feed)
+    $bgBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush((New-Object System.Drawing.Rectangle(0,0,$size,$size)), [System.Drawing.Color]::FromArgb(255, 19, 23, 38), [System.Drawing.Color]::FromArgb(255, 29, 34, 56), 140)
     $g.FillRectangle($bgBrush, 0, 0, $size, $size)
-    $barBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush((New-Object System.Drawing.Rectangle(0,0,$size,10)), [System.Drawing.Color]::FromArgb(255, 0, 229, 255), [System.Drawing.Color]::FromArgb(255, 255, 42, 164), 0)
-    $g.FillRectangle($barBrush, 0, 0, $size, 10)
+    $barBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush((New-Object System.Drawing.Rectangle(0,0,$size,6)), [System.Drawing.Color]::FromArgb(255, 134, 197, 232), [System.Drawing.Color]::FromArgb(255, 178, 152, 232), 0)
+    $g.FillRectangle($barBrush, 0, 0, $size, 6)
 
-    # Logo Downtopia topo esquerdo + badge Loja/Categoria topo direito
-    $lw = 270; $lh = [int]($logoImg.Height * ($lw / $logoImg.Width))
-    $g.DrawImage($logoImg, 54, 34, $lw, $lh)
+    # Logo Downtopia topo esquerdo + badge Loja topo direito
+    $lw = 225; $lh = [int]($logoImg.Height * ($lw / $logoImg.Width))
+    $g.DrawImage($logoImg, 58, 38, $lw, $lh)
 
     $sfCenter = New-Object System.Drawing.StringFormat; $sfCenter.Alignment = [System.Drawing.StringAlignment]::Center
     $sfRight = New-Object System.Drawing.StringFormat; $sfRight.Alignment = [System.Drawing.StringAlignment]::Far
-    $whiteBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
-    $cyanBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 0, 229, 255))
-    $mutedBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 200, 206, 228))
-    $greenBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 0, 245, 168))
-    $pinkBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 255, 42, 133))
-    $yellowBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 255, 210, 63))
+    $whiteBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 244, 246, 252))
+    $cyanBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 134, 197, 232))
+    $mutedBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 182, 192, 216))
+    $greenBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 118, 216, 182))
+    $pinkBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 214, 112, 146))
+    $yellowBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 224, 194, 132))
 
     $fBadge = New-Object System.Drawing.Font("Segoe UI", 14, [System.Drawing.FontStyle]::Bold)
     $fCat = New-Object System.Drawing.Font("Segoe UI", 13, [System.Drawing.FontStyle]::Bold)
@@ -135,17 +135,17 @@ foreach ($prod in $selecionados) {
     $fMeta = New-Object System.Drawing.Font("Segoe UI", 15, [System.Drawing.FontStyle]::Bold)
     $fFooter = New-Object System.Drawing.Font("Segoe UI", 20, [System.Drawing.FontStyle]::Bold)
 
-    $lojaTexto = ("OFERTA " + $prod.loja.ToUpperInvariant())
-    $lojaBg = if ($prod.loja -eq "Shopee") { [System.Drawing.Color]::FromArgb(255, 238, 77, 45) } else { [System.Drawing.Color]::FromArgb(255, 230, 46, 4) }
-    $lojaBrush = New-Object System.Drawing.SolidBrush($lojaBg)
-    Draw-RoundRect $g $lojaBrush $null 740 44 286 44 22
-    $g.DrawString($lojaTexto, $fBadge, $whiteBrush, [float]883, [float]54, $sfCenter)
+    $lojaTexto = ("VITRINE • " + $prod.loja.ToUpperInvariant())
+    $lojaBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(180, 38, 46, 74))
+    $lojaPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(140, 134, 197, 232), 1.5)
+    Draw-RoundRect $g $lojaBrush $lojaPen 740 44 282 42 21
+    $g.DrawString($lojaTexto, $fBadge, $whiteBrush, [float]881, [float]53, $sfCenter)
 
-    # Moldura do produto
+    # Moldura suave do produto
     $frameX = 110; $frameY = 148; $frameW = 860; $frameH = 445
-    $wb = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::White)
-    $framePen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(200, 0, 229, 255), 4)
-    Draw-RoundRect $g $wb $framePen $frameX $frameY $frameW $frameH 28
+    $wb = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 250, 251, 255))
+    $framePen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(110, 165, 180, 220), 2)
+    Draw-RoundRect $g $wb $framePen $frameX $frameY $frameW $frameH 26
 
     try {
         $bytes = $wc.DownloadData($prod.imagem)
@@ -186,9 +186,9 @@ foreach ($prod in $selecionados) {
     $titleRect = [System.Drawing.RectangleF]::new([float]64, [float]648, [float]952, [float]92)
     $g.DrawString($tituloLimpo, $fTitle, $whiteBrush, $titleRect)
 
-    # Card de preco + prova social
-    $priceCardBg = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(220, 22, 18, 48))
-    $priceCardPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(165, 193, 45, 230), 2)
+    # Card de preco + prova social (slate fosco)
+    $priceCardBg = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(215, 30, 37, 60))
+    $priceCardPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(95, 165, 180, 220), 1.5)
     Draw-RoundRect $g $priceCardBg $priceCardPen 64 756 952 174 22
 
     if ($prod.precoOriginal -and $prod.precoOriginal -ne $prod.precoAtual) {
@@ -209,10 +209,11 @@ foreach ($prod in $selecionados) {
     $g.DrawString($shortCode, (New-Object System.Drawing.Font("Segoe UI", 24, [System.Drawing.FontStyle]::Bold)), $cyanBrush, [float]986, [float]814, $sfRight)
     $g.DrawString("downtopia.com.br/vitrine", (New-Object System.Drawing.Font("Segoe UI", 13, [System.Drawing.FontStyle]::Regular)), $mutedBrush, [float]986, [float]862, $sfRight)
 
-    # Botao CTA rodape
-    $pillBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush((New-Object System.Drawing.Rectangle(110, 962, 860, 68)), [System.Drawing.Color]::FromArgb(255, 193, 45, 230), [System.Drawing.Color]::FromArgb(255, 0, 180, 235), 0)
-    Draw-RoundRect $g $pillBrush $null 110 962 860 68 34
-    $g.DrawString("LINK NA BIO • DOWNTOPIA.COM.BR/VITRINE", $fFooter, $whiteBrush, [float]540, [float]979, $sfCenter)
+    # Botao CTA rodape suave
+    $pillBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush((New-Object System.Drawing.Rectangle(110, 960, 860, 64)), [System.Drawing.Color]::FromArgb(220, 44, 53, 86), [System.Drawing.Color]::FromArgb(220, 56, 48, 88), 0)
+    $pillPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(160, 134, 197, 232), 2)
+    Draw-RoundRect $g $pillBrush $pillPen 110 960 860 64 32
+    $g.DrawString("Link na bio  •  downtopia.com.br/vitrine", $fFooter, $whiteBrush, [float]540, [float]977, $sfCenter)
 
     $bmp.Save($pngFile, [System.Drawing.Imaging.ImageFormat]::Png)
     $g.Dispose(); $bmp.Dispose()
