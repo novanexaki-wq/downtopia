@@ -48,6 +48,7 @@
                 </div> 
                
                 <div class="btn-social">
+                    <a href="https://www.instagram.com/novanexaki/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Downtopia" class="social-btn" title="Siga no Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
                     <a href="mailto:novanexaki@gmail.com" aria-label="Enviar E-mail" class="social-btn" title="Fale por E-mail"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>
                     <a href="/contato" aria-label="Página de Contato" class="social-btn" title="Contato"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i></a>
                     <a href="/anuncie" aria-label="Anuncie no Downtopia" class="social-btn" title="Anuncie"><i class="bi bi-megaphone-fill" aria-hidden="true"></i></a>
@@ -278,13 +279,17 @@
             const resumoEl = document.getElementById('vitrine-resumo-contagem');
             const btnMais = document.getElementById('btn-carregar-mais');
             const termo = termoBusca.trim().toLowerCase();
+            const termoSemHash = termo.replace(/^#/, '');
 
             const filtrados = ordenarLista(todosProdutos.filter(p => {
                 const matchCat = categoriaAtual === 'todos' || p.categoria === categoriaAtual;
+                const prodId = String(p.id || '').toLowerCase();
                 const matchBusca = !termo ||
                     (p.titulo || '').toLowerCase().includes(termo) ||
                     (p.descricao || '').toLowerCase().includes(termo) ||
-                    (p.categoriaLabel || '').toLowerCase().includes(termo);
+                    (p.categoriaLabel || '').toLowerCase().includes(termo) ||
+                    (p.loja || '').toLowerCase().includes(termo) ||
+                    (termoSemHash && prodId.includes(termoSemHash));
                 return matchCat && matchBusca;
             }));
 
@@ -447,6 +452,12 @@
             });
 
             const inputBusca = document.getElementById('busca-vitrine');
+            const params = new URLSearchParams(window.location.search);
+            const qParam = params.get('q') || params.get('cod');
+            if (qParam) {
+                termoBusca = qParam;
+                inputBusca.value = qParam;
+            }
             inputBusca.addEventListener('input', (e) => {
                 termoBusca = e.target.value;
                 limiteVisivel = ITENS_POR_PAGINA;
