@@ -1,0 +1,3 @@
+# Nunca enviar credenciais reais de API para o repositorio
+.env
+*.local
