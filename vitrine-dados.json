@@ -1,6 +1,6 @@
 {
-    "atualizadoEm": "31/12/2026 09:11",
-    "total": 60,
+    "atualizadoEm": "01/01/2027 23:30",
+    "total": 61,
     "novidades": 1,
     "totalEventos": 7,
     "eventos": [
@@ -62,6 +62,31 @@
         }
     ],
     "produtos": [
+        {
+            "id": "1005006677984952",
+            "loja": "AliExpress",
+            "categoria": "gamer",
+            "categoriaLabel": "Setup Gamer & Áudio",
+            "titulo": "Lenovo XT53 fones de ouvido para jogos com visor digital LED fones de ouvido sem f...",
+            "descricao": "Lenovo XT53 fones de ouvido para jogos com visor digital LED fones de ouvido sem fio para esportes chamadas em HD baixa latência à prova d'água novo modelo GM2 PRO+",
+            "imagem": "https://ae-pic-a1.aliexpress-media.com/kf/Sfc35a231ca3c4058a0e520129ebd9cb4K.png",
+            "precoOriginal": "R$ 107,98",
+            "precoAtual": "R$ 53,99",
+            "precoNumerico": 53.99,
+            "desconto": "50%",
+            "descontoNumerico": 50,
+            "vendas": "23973",
+            "vendasNumerico": 23973,
+            "avaliacao": "98.0%",
+            "envioBrasil": false,
+            "novidade": true,
+            "loteData": "01/01/2027",
+            "url": "https://s.click.aliexpress.com/s/pyFri10M6ltAv61YZY9TfrxiDaaFXRreuZWJMeLtD8jig1wPxn51K2eq59ds8iT5Wl5L3w5KJyrl7SjOO3B0oJ0Xjwnc7n8AQA7gf5qnT4sCyU05LNms9JvyWQNFHNKtzBcoBpSguMg3UBR1FOODkmGTloXosMhqhnKgzzuJPYPxewVvzupiAiKSJA5SK0iQRxmaQ7UPG0AP2HC7uLitVpvXIfjMl7RnsnN7B8FrGfP9TWP7emQeaXV90Bp9fLEiLeKHsRf9R2jgKD32Axm5na4bRJdkhGVyv3GcDgMjmYrrZWinWctR9gnPwA4kJJZTePgwZNLsUeSHrLbryobQ35GzCaJiqNnbu6U1VExiREHf8g5Hklj7ge31L9r1QJMyjPsUMwThsM4Ts5TVgMg5vgWtJQeEQgKCdmuKMt0esrXUkQJYHtm4AJKFmwmG5K2oSaAYclSgzeHlh4mRO9JjGEymOUZBbsfJ7djMdwYg2q1TnWPnJlYef2PyN8kIj3YqAzL6xiINvIGHvFl9tUZviaxK6qQD2O30Ds9TKjRt7YUiBkkCyOK2WLhZPoVSU40H802opsrxPkv4b7goZRpjnNgMm0OSN79mRzRtTOnlGx4QgXzmlBFepfcaKtUIzMGUn9qEp5xfQB4sETdCxgFWWFWp6tUyBSK53mt2MSxVhbhg8bpPD7hPgiaGsGngHfIQaZmqhtrM30jJrPnNL0qSSSxLcpRjDTaoTTwaFRwdruqK48lmHHqtCHCSu86YzRkYNRTXfNdrnG5h0OqyxE39rXB1VT6kriZz290VzBGy8RXpKPcUKJthJSWGec9Q7YEb3CQgqZDMa2XFHqLX40BAdF3mwXgAcix3cU4KHuJziUQkrbZktJ8J4Z8zx624Sw6jsu00XLQrikGFSJh4U8I7graK9FAOgkNQWDEWZax0Lir1ry6YXFzwAQwhh5JjpaIBi0NbY6cpMUCIW43L7i9CTxpvvs5TRtTtafb5y877JqtiCtwVcLyOSLER0nqTWC0Wb9Lnn7TB",
+            "cupom": "",
+            "cupomValor": "",
+            "cupomMinimo": "",
+            "cupomValidade": ""
+        },
         {
             "id": "1005009070126028",
             "loja": "AliExpress",
