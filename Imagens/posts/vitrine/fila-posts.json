@@ -123,9 +123,11 @@
         "urlAfiliado": "https://s.click.aliexpress.com/e/_c4KQcszJ",
         "imagemPost": "D:\\Arquivos\\Documentos\\Site\\Downtopia\\Imagens\\posts\\vitrine\\produto-1005012924355277.png",
         "legendaArquivo": "d:\\Arquivos\\Documentos\\Site\\Downtopia\\Imagens\\posts\\vitrine\\produto-1005012924355277.txt",
-        "status": "pronto",
+        "status": "publicado",
         "instagramUrl": "",
-        "geradoEm": "30/12/2026 20:04"
+        "geradoEm": "30/12/2026 20:04",
+        "instagramMediaId": "18122516413831542",
+        "publicadoEm": "01/01/2027 23:31"
     },
     {
         "id": "1005008289267671",
